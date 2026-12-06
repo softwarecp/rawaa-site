@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>بوابة رواء — Rawaa Portal</title>
+<link rel="icon" href="../img/favicon.png">
+<link rel="stylesheet" href="../css/fonts.css">
+<style>
+:root{--navy:#143463;--navy2:#0f2a52;--or:#f28a0f;--ink:#16294a;--mut:#5d6b84;--bg:#fdf7f0;--soft:#fff3e4;--line:#e5e9f1;--ok:#1b7f3b;--bad:#c0392b}
+*{box-sizing:border-box}html{background:var(--bg)}
+body{margin:0;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;color:var(--ink);font-size:14px}
+h1,h2,h3{font-family:'Alexandria','IBM Plex Sans Arabic',sans-serif;margin:0;color:var(--navy)}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--or);outline-offset:1px}
+label{display:block;font-size:12px;font-weight:600;margin-bottom:10px}
+label>input,label>select,label>textarea{margin-top:5px;font-weight:400}
+.btn{border:0;border-radius:10px;padding:10px 16px;background:var(--navy);color:#fff;font-weight:700;cursor:pointer}
+.btn.or{background:var(--or)}.btn.line{background:#fff;color:var(--navy);border:1.5px solid var(--line)}.btn.red{background:var(--bad)}.btn.sm{padding:6px 11px;font-size:12px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:default}
+header{display:flex;align-items:center;gap:12px;padding:12px 20px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header img{height:34px}header .sp{flex:1}header .who{font-size:13px;color:var(--mut)}
+.role{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--soft);color:#b35f00;font-weight:700;font-size:12px}
+.wrap{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 59px)}
+nav{background:#fff;border-inline-end:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:4px}
+nav button{text-align:start;border:0;background:none;padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:600;color:var(--ink)}
+nav button.on{background:var(--navy);color:#fff}nav button:hover:not(.on){background:var(--soft)}
+nav .n{display:inline-block;min-width:20px;padding:0 6px;margin-inline-start:6px;border-radius:99px;background:var(--or);color:#fff;font-size:11px;text-align:center}
+main{padding:22px;max-width:1100px;width:100%}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 8px 24px rgba(20,52,99,.05)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.kpi small{color:var(--mut);display:block}.kpi b{font-size:24px;color:var(--navy)}
+table{width:100%;border-collapse:collapse}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}th{font-size:12px;color:var(--mut);font-weight:600}
+.tw{overflow:auto}.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:#eef2f8;color:var(--navy)}
+.tag.ok{background:#e6f5ea;color:var(--ok)}.tag.bad{background:#fdecea;color:var(--bad)}.tag.wait{background:var(--soft);color:#b35f00}
+.msg{padding:10px 14px;border-radius:10px;margin-bottom:14px;font-weight:600}.msg.ok{background:#e6f5ea;color:var(--ok)}.msg.bad{background:#fdecea;color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:150px}.row>.btn{flex:0 0 auto}
+.codes{background:var(--soft);border-radius:12px;padding:12px;margin:12px 0}.codes pre{margin:8px 0;white-space:pre-wrap;user-select:all;direction:ltr;text-align:left;font-size:14px}
+.login{max-width:400px;margin:9vh auto;padding:0 16px}.login .card{padding:26px}.login img{height:46px;display:block;margin:0 auto 14px}
+.hint{color:var(--mut);font-size:12px}.ltr{direction:ltr;text-align:left}
+.diff{font-size:13px;line-height:1.9}.diff s{color:var(--mut)}.diff b{color:var(--navy)}
+.days{display:flex;gap:8px;flex-wrap:wrap}.days label{display:flex;align-items:center;gap:5px;margin:0;font-weight:500}.days input{width:auto;margin:0}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}nav{flex-direction:row;overflow:auto;border-inline-end:0;border-bottom:1px solid var(--line)}nav button{white-space:nowrap}}
+
+/* watermark: شعار رواء كخلفية شفافة (غيّر opacity للتحكم بالشدة) */
+body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;background:url(../img/watermark.webp) center 55%/min(80vmin,640px) no-repeat;opacity:.06;mix-blend-mode:multiply}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="../config.js"></script>
+<script src="../lib/supabase.js"></script>
+<script>
+(()=>{
+const CFG=window.RW_CFG||{},$=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L=localStorage.getItem('rwp_l')||'ar';
+const T=(a,e)=>L==='ar'?a:e;
+const app=$('#app');
+if(!CFG.url||!CFG.key||!window.supabase){app.innerHTML='<div class="login"><div class="card"><h2>الإعدادات ناقصة</h2><p class="hint">ضع رابط مشروع Supabase والمفتاح العلني في config.js.</p></div></div>';return}
+const sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true}});
+let ME=null,PROF=null,TAB='',MSG=null,CODES=[],DOCROW=null;
+const ROLE={admin:['المدير','Administrator'],finance:['المالية','Finance'],support:['الدعم','Support'],doctor:['طبيب','Doctor'],patient:['مريض','Patient']};
+const SLOT=['9:00','10:30','12:00','14:00','16:00','18:30'],DAYS=[['الأحد','Sun'],['الإثنين','Mon'],['الثلاثاء','Tue'],['الأربعاء','Wed'],['الخميس','Thu'],['الجمعة','Fri'],['السبت','Sat']];
+const ERR={FORBIDDEN:['ليست لديك صلاحية.','Not allowed.'],BAD_INPUT:['تحقق من المدخلات.','Check the inputs.'],NOT_FOUND:['غير موجود.','Not found.'],CODE_EXISTS:['هذا الكود موجود.','This code exists.'],EXISTS:['هذا الحساب موجود مسبقاً.','Account already exists.'],WEAK_PASSWORD:['كلمة المرور 8 أحرف على الأقل.','Password must be 8+ characters.'],BAD_EMAIL:['البريد أو الهاتف غير صحيح.','Invalid email or phone.'],CANNOT_DEMOTE_SELF:['لا يمكنك إنزال دور حسابك.','You cannot demote yourself.'],CANNOT_DELETE_SELF:['لا يمكنك حذف حسابك.','You cannot delete yourself.'],ALREADY_DOCTOR:['هذا المستخدم طبيب مسجّل.','Already a doctor.'],BAD_NAME:['الاسم قصير.','Name too short.'],TOO_MANY_REQUESTS:['لديك 5 طلبات معلّقة. انتظر قرار الإدارة.','You have 5 pending requests.'],CREATE_FAILED:['تعذّر إنشاء الحساب.','Could not create the account.']};
+const eT=e=>{const m=String((e&&e.message)||e||'');const k=Object.keys(ERR).find(x=>m.includes(x));return k?T(ERR[k][0],ERR[k][1]):T('تعذّر تنفيذ العملية.','The operation failed.')+(m?' ('+m.slice(0,80)+')':'')};
+const say=(t,bad)=>{MSG={t,bad:!!bad}};
+const normPh=s=>{let d=String(s||'').replace(/[\s\-()]/g,'');if(d.startsWith('+218'))d='0'+d.slice(4);else if(d.startsWith('00218'))d='0'+d.slice(5);else if(d.startsWith('218'))d='0'+d.slice(3);else if(/^9\d{8}$/.test(d))d='0'+d;return d};
+const loginEmail=u=>u.includes('@')?u.trim().toLowerCase():normPh(u)+'@users.rawwa.ly';
+const fmtD=s=>s?new Date(s).toLocaleString(L==='ar'?'ar-LY-u-nu-latn':'en-GB',{dateStyle:'medium',timeStyle:'short'}):'—';
+const fmtDay=s=>s?String(s).slice(0,10):'—';
+const money=n=>(Math.round(Number(n||0)*100)/100).toFixed(2);
+const VN=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+
+/* ---------- API helpers ---------- */
+async function rpc(n,a){const r=await sb.rpc(n,a||{});if(r.error)throw r.error;return r.data}
+async function fn(body){const r=await sb.functions.invoke('admin-users',{body});if(r.error){let m='SERVER';try{m=(await r.error.context.json()).error||m}catch(e){}throw new Error(m)}if(r.data&&r.data.error)throw new Error(r.data.error);return r.data}
+async function sel(q){const r=await q;if(r.error)throw r.error;return r.data||[]}
+
+/* ---------- shell ---------- */
+const TABS={
+ admin:[['home','نظرة عامة','Overview'],['users','المستخدمون','Users'],['doctors','الأطباء','Doctors'],['changes','طلبات تعديل الأطباء','Doctor edit requests'],['codes','القسائم والخصومات','Vouchers & discounts'],['topups','شحن المحافظ','Wallet top-ups'],['appts','الحجوزات','Bookings'],['audit','سجل التدقيق','Audit log']],
+ finance:[['codes','القسائم والخصومات','Vouchers & discounts'],['topups','شحن المحافظ','Wallet top-ups'],['appts','الحجوزات والدفع','Bookings & payment']],
+ support:[['appts','الحجوزات','Bookings']],
+ doctor:[['mine','ملفي','My profile'],['dappts','مواعيدي','My appointments']],
+ patient:[]
+};
+function shell(inner){
+ const tabs=TABS[PROF.role]||[];
+ return `<header><img src="../img/logo-h.png" alt="Rawaa"><div class="sp"></div><span class="who">${esc(PROF.full_name||ME.email)} <span class="role">${esc(T(...ROLE[PROF.role]))}</span></span><button class="btn line sm" data-a="lang">${L==='ar'?'English':'العربية'}</button><button class="btn sm" data-a="out">${T('خروج','Sign out')}</button></header>
+ <div class="wrap"><nav>${tabs.map(t=>`<button class="${TAB===t[0]?'on':''}" data-a="tab" data-t="${t[0]}">${T(t[1],t[2])}${t[0]==='changes'&&window.__pend?`<span class="n">${window.__pend}</span>`:''}</button>`).join('')}</nav><main>${MSG?`<div class="msg ${MSG.bad?'bad':'ok'}">${esc(MSG.t)}</div>`:''}${inner}</main></div>`}
+function loginView(err){
+ app.innerHTML=`<div class="login"><div class="card"><img src="../img/logo-h.png" alt="Rawaa"><h2 style="text-align:center;margin-bottom:4px">${T('بوابة رواء','Rawaa Portal')}</h2><p class="hint" style="text-align:center;margin:0 0 16px">${T('للإدارة والمالية والأطباء','For administration, finance and doctors')}</p>
+ ${err?`<div class="msg bad">${esc(err)}</div>`:''}
+ <form id="lf"><label>${T('البريد الإلكتروني أو رقم الهاتف','Email or phone')}<input id="lu" class="ltr" autocomplete="username" required></label><label>${T('كلمة المرور','Password')}<input id="lp" type="password" class="ltr" autocomplete="current-password" required></label><button class="btn or" style="width:100%" id="lb">${T('تسجيل الدخول','Sign in')}</button></form>
+ <p style="text-align:center;margin:14px 0 0"><button class="btn line sm" data-a="lang">${L==='ar'?'English':'العربية'}</button></p></div></div>`;
+ $('#lf').onsubmit=async e=>{e.preventDefault();const b=$('#lb');b.disabled=true;b.textContent='…';
+  const {error}=await sb.auth.signInWithPassword({email:loginEmail($('#lu').value),password:$('#lp').value});
+  if(error){loginView(T('بيانات الدخول غير صحيحة.','Wrong login details.'));return}
+  await boot()}}
+
+/* ---------- views ---------- */
+async function viewHome(){
+ const[c1,c2,c3,c4]=await Promise.all([sb.from('profiles').select('id',{count:'exact',head:true}),sb.from('doctors').select('id',{count:'exact',head:true}).is('archived_at',null),sb.from('appointments').select('id',{count:'exact',head:true}),sb.from('web_bookings').select('id',{count:'exact',head:true})]);
+ return `<h2>${T('نظرة عامة','Overview')}</h2><div class="grid" style="margin-top:14px"><div class="kpi"><small>${T('المستخدمون','Users')}</small><b>${c1.count||0}</b></div><div class="kpi"><small>${T('الأطباء','Doctors')}</small><b>${c2.count||0}</b></div><div class="kpi"><small>${T('حجوزات التطبيق','App bookings')}</small><b>${c3.count||0}</b></div><div class="kpi"><small>${T('حجوزات الموقع','Website bookings')}</small><b>${c4.count||0}</b></div><div class="kpi"><small>${T('طلبات تعديل بانتظارك','Pending edit requests')}</small><b>${window.__pend||0}</b></div></div>`}
+
+async function viewUsers(){
+ const us=await sel(sb.from('profiles').select('id,role,full_name,phone,email,wallet,created_at').order('created_at',{ascending:false}).limit(300));
+ const roleSel=(id,r)=>`<select data-a="role" data-id="${id}" ${id===ME.id?'disabled':''}>${Object.keys(ROLE).map(k=>`<option value="${k}" ${k===r?'selected':''}>${esc(T(...ROLE[k]))}</option>`).join('')}</select>`;
+ return `<h2>${T('المستخدمون','Users')}</h2>
+ <div class="card" style="margin-top:14px"><h3 style="margin-bottom:10px">${T('إنشاء حساب جديد','Create an account')}</h3><form id="nu"><div class="row"><label>${T('الاسم','Name')}<input name="full_name" required></label><label>${T('البريد أو رقم الهاتف','Email or phone')}<input name="id" class="ltr" required placeholder="name@example.com / 09XXXXXXXX"></label><label>${T('كلمة المرور (8+)','Password (8+)')}<input name="password" class="ltr" minlength="8" required></label><label>${T('الدور','Role')}<select name="role">${Object.keys(ROLE).map(k=>`<option value="${k}">${esc(T(...ROLE[k]))}</option>`).join('')}</select></label><button class="btn or">${T('إنشاء','Create')}</button></div></form></div>
+ <div class="card tw"><table><tr><th>${T('الاسم','Name')}</th><th>${T('الحساب','Account')}</th><th>${T('الدور','Role')}</th><th>${T('المحفظة','Wallet')}</th><th>${T('التسجيل','Joined')}</th><th></th></tr>${us.map(u=>`<tr><td><b>${esc(u.full_name||'—')}</b></td><td class="ltr">${esc(u.email||u.phone||'—')}</td><td>${roleSel(u.id,u.role)}</td><td>${money(u.wallet)}</td><td>${fmtDay(u.created_at)}</td><td>${u.id===ME.id?'':`<button class="btn line sm" data-a="pw" data-id="${u.id}">${T('كلمة مرور','Password')}</button> <button class="btn red sm" data-a="deluser" data-id="${u.id}" data-n="${esc(u.full_name||u.email||'')}">${T('حذف','Delete')}</button>`}</td></tr>`).join('')}</table></div>`}
+
+async function viewDoctors(){
+ const[ds,us]=await Promise.all([sel(sb.from('doctors').select('id,user_id,name_ar,name_en,title_ar,fee,verified,active,archived_at,license_no').order('id')),sel(sb.from('profiles').select('id,full_name,email,phone,role').neq('role','admin').order('full_name'))]);
+ const uname=id=>{const u=us.find(x=>x.id===id);return u?(u.full_name||u.email||u.phone):'—'};
+ const free=us.filter(u=>!ds.some(d=>d.user_id===u.id&&!d.archived_at));
+ return `<h2>${T('الأطباء','Doctors')}</h2>
+ <div class="card" style="margin-top:14px"><h3 style="margin-bottom:10px">${T('إضافة طبيب','Add a doctor')}</h3><form id="nd">
+ <div class="row"><label>${T('حساب الطبيب','Doctor account')}<select name="user"><option value="">${T('— حساب جديد —','— new account —')}</option>${free.map(u=>`<option value="${u.id}">${esc(u.full_name||u.email||u.phone)} (${esc(T(...ROLE[u.role]))})</option>`).join('')}</select></label><label>${T('بريد/هاتف (للحساب الجديد)','Email/phone (new account)')}<input name="id" class="ltr"></label><label>${T('كلمة المرور (للحساب الجديد)','Password (new account)')}<input name="password" class="ltr"></label></div>
+ <div class="row"><label>${T('الاسم بالعربية','Arabic name')}<input name="name_ar" required></label><label>${T('الاسم بالإنجليزية','English name')}<input name="name_en" class="ltr" required></label><label>${T('اللقب بالعربية','Arabic title')}<input name="title_ar"></label><label>${T('اللقب بالإنجليزية','English title')}<input name="title_en" class="ltr"></label></div>
+ <div class="row"><label>${T('سعر الجلسة (د.ل)','Fee (LYD)')}<input name="fee" type="number" min="0" step="0.01" value="0"></label><label>${T('رقم الترخيص','License no.')}<input name="license" class="ltr"></label><button class="btn or">${T('إضافة','Add')}</button></div></form></div>
+ <div class="card tw"><table><tr><th>#</th><th>${T('الطبيب','Doctor')}</th><th>${T('الحساب','Account')}</th><th>${T('السعر','Fee')}</th><th>${T('الحالة','Status')}</th><th></th></tr>${ds.map(d=>`<tr><td>${d.id}</td><td><b>${esc(d.name_ar)}</b><br><span class="hint">${esc(d.title_ar||'')}</span></td><td>${d.user_id?esc(uname(d.user_id)):`<span class="tag wait">${T('غير مرتبط','Not linked')}</span>`}</td><td>${money(d.fee)}</td><td>${d.archived_at?`<span class="tag bad">${T('مُزال','Removed')}</span>`:`<span class="tag ok">${T('نشط','Active')}</span>`}</td><td>${d.archived_at?'':`<button class="btn red sm" data-a="deldoc" data-id="${d.id}" data-n="${esc(d.name_ar)}">${T('إزالة','Remove')}</button>`}</td></tr>`).join('')}</table></div>
+ <div class="card"><h3 style="margin-bottom:8px">${T('ربط طبيب موجود بحساب','Link an existing doctor to an account')}</h3><form id="ld"><div class="row"><label>${T('الطبيب','Doctor')}<select name="doc">${ds.filter(d=>!d.archived_at&&!d.user_id).map(d=>`<option value="${d.id}">${esc(d.name_ar)}</option>`).join('')||'<option value="">—</option>'}</select></label><label>${T('الحساب','Account')}<select name="user">${us.map(u=>`<option value="${u.id}">${esc(u.full_name||u.email||u.phone)}</option>`).join('')}</select></label><button class="btn">${T('ربط','Link')}</button></div></form></div>`}
+
+const LBL={name_ar:['الاسم بالعربية','Arabic name'],name_en:['الاسم بالإنجليزية','English name'],title_ar:['اللقب بالعربية','Arabic title'],title_en:['اللقب بالإنجليزية','English title'],fee:['سعر الجلسة','Fee'],work_days:['أيام العمل','Work days'],specialties:['التخصصات','Specialties']};
+const fv=(k,v)=>k==='work_days'?(v||[]).map(i=>T(...DAYS[i])).join('، '):Array.isArray(v)?v.join(', '):esc(v);
+async function viewChanges(){
+ const rs=await sel(sb.from('doctor_change_requests').select('*,doctors(name_ar,name_en,title_ar,title_en,fee,work_days,specialties)').order('created_at',{ascending:false}).limit(100));
+ const pend=rs.filter(r=>r.status==='pending').length;window.__pend=pend;
+ const ST={pending:['tag wait','بانتظار القرار','Pending'],approved:['tag ok','مقبول','Approved'],rejected:['tag bad','مرفوض','Rejected']};
+ return `<h2>${T('طلبات تعديل بيانات الأطباء','Doctor edit requests')}</h2><p class="hint">${T('لا يتغيّر شيء في ملف الطبيب إلا بعد قبولك.','Nothing changes in a doctor profile until you approve.')}</p>`+(rs.length?rs.map(r=>`<div class="card"><div class="row" style="align-items:center"><div><b>${esc(r.doctors?r.doctors.name_ar:r.doctor_id)}</b> <span class="${ST[r.status][0]}">${T(ST[r.status][1],ST[r.status][2])}</span><div class="hint">${fmtD(r.created_at)}</div></div></div><div class="diff">${Object.keys(r.changes).map(k=>`${esc(T(...(LBL[k]||[k,k])))}: <s>${fv(k,r.doctors&&r.doctors[k])}</s> ← <b>${fv(k,r.changes[k])}</b>`).join('<br>')}</div>
+ ${r.status==='pending'?`<div class="row" style="margin-top:10px"><label style="margin:0">${T('ملاحظة (اختيارية)','Note (optional)')}<input id="n${r.id}"></label><button class="btn sm" style="background:var(--ok)" data-a="dec" data-id="${r.id}" data-ok="1">${T('قبول وتطبيق','Approve & apply')}</button><button class="btn red sm" data-a="dec" data-id="${r.id}" data-ok="0">${T('رفض','Reject')}</button></div>`:(r.note?`<div class="hint" style="margin-top:6px">${T('ملاحظة','Note')}: ${esc(r.note)}</div>`:'')}</div>`).join(''):`<div class="card hint">${T('لا توجد طلبات.','No requests.')}</div>`)}
+
+async function viewCodes(){
+ const[vs,ds]=await Promise.all([sel(sb.from('vouchers').select('code,balance,initial,expires_at,active,note,created_at').order('created_at',{ascending:false}).limit(200)),sel(sb.from('discount_codes').select('code,percent,max_uses,used,expires_at,active,created_at').order('created_at',{ascending:false}).limit(200))]);
+ return `<h2>🎟️ ${T('القسائم وأكواد الخصم','Vouchers & discount codes')}</h2><p class="hint">${T('يدخل المريض الكود في صفحة الدفع قبل الانتقال إلى المكالمة.','The patient enters the code on the payment page before the call.')}</p>
+ ${CODES.length?`<div class="codes"><b>${T('الأكواد الجديدة (انسخها الآن)','New codes (copy them now)')}</b><pre>${CODES.map(esc).join('\n')}</pre><button class="btn or sm" data-a="copy">${T('نسخ الكل','Copy all')}</button></div>`:''}
+ <div class="grid" style="margin-top:12px"><form id="mv" class="card" style="margin:0"><h3 style="margin-bottom:10px">${T('توليد قسائم دفع','Generate vouchers')}</h3><label>${T('قيمة كل قسيمة (د.ل)','Value of each (LYD)')}<input name="a" type="number" min="0" step="0.01" value="100"></label><label>${T('العدد (1-500)','Count (1-500)')}<input name="n" type="number" min="1" max="500" value="1"></label><label>${T('تاريخ الانتهاء','Expiry')}<input name="e" type="date"></label><label>${T('ملاحظة','Note')}<input name="t" maxlength="60"></label><button class="btn or">${T('توليد','Generate')}</button></form>
+ <form id="md" class="card" style="margin:0"><h3 style="margin-bottom:10px">${T('إنشاء كود خصم','Create discount code')}</h3><label>${T('نسبة الخصم % (1-100)','Discount % (1-100)')}<input name="p" type="number" min="1" max="100" value="10"></label><label>${T('الكود (فارغ = تلقائي)','Code (empty = auto)')}<input name="c" class="ltr" maxlength="24" placeholder="WELCOME20"></label><label>${T('أقصى استخدامات','Max uses')}<input name="m" type="number" min="1"></label><label>${T('تاريخ الانتهاء','Expiry')}<input name="e" type="date"></label><button class="btn or">${T('إنشاء','Create')}</button></form></div>
+ <h3 style="margin:18px 0 8px">${T('القسائم','Vouchers')}</h3><div class="card tw"><table><tr><th>${T('الكود','Code')}</th><th>${T('الرصيد / الأصلي','Balance / initial')}</th><th>${T('ينتهي','Expires')}</th><th></th></tr>${vs.map(v=>`<tr><td class="ltr"><b>${esc(v.code)}</b></td><td>${money(v.balance)} / ${money(v.initial)}</td><td>${fmtDay(v.expires_at)}</td><td><button class="btn line sm" data-a="tog" data-k="voucher" data-c="${esc(v.code)}" data-on="${v.active?1:0}">${v.active?T('إيقاف','Disable'):T('تفعيل','Enable')}</button></td></tr>`).join('')||`<tr><td colspan="4" class="hint">${T('لا توجد قسائم.','No vouchers.')}</td></tr>`}</table></div>
+ <h3 style="margin:18px 0 8px">${T('أكواد الخصم','Discount codes')}</h3><div class="card tw"><table><tr><th>${T('الكود','Code')}</th><th>${T('الخصم','Discount')}</th><th>${T('الاستخدام','Used')}</th><th>${T('ينتهي','Expires')}</th><th></th></tr>${ds.map(d=>`<tr><td class="ltr"><b>${esc(d.code)}</b></td><td>${d.percent}%</td><td>${d.used}${d.max_uses?' / '+d.max_uses:' / ∞'}</td><td>${fmtDay(d.expires_at)}</td><td><button class="btn line sm" data-a="tog" data-k="discount" data-c="${esc(d.code)}" data-on="${d.active?1:0}">${d.active?T('إيقاف','Disable'):T('تفعيل','Enable')}</button></td></tr>`).join('')||`<tr><td colspan="5" class="hint">${T('لا توجد أكواد خصم.','No discount codes.')}</td></tr>`}</table></div>`}
+
+async function viewTopups(){
+ const rs=await sel(sb.from('topup_requests').select('id,amount,method,note,status,created_at,profiles!topup_requests_user_id_fkey(full_name,phone,email)').order('created_at',{ascending:false}).limit(100));
+ return `<h2>${T('طلبات شحن المحافظ','Wallet top-up requests')}</h2><p class="hint">${T('اقبل الطلب فقط بعد وصول المبلغ فعلاً.','Approve only after the money has really arrived.')}</p><div class="card tw"><table><tr><th>${T('المريض','Patient')}</th><th>${T('المبلغ','Amount')}</th><th>${T('ملاحظة','Note')}</th><th>${T('التاريخ','Date')}</th><th>${T('الحالة','Status')}</th><th></th></tr>${rs.map(r=>`<tr><td>${esc((r.profiles&&(r.profiles.full_name||r.profiles.email||r.profiles.phone))||'—')}</td><td>${money(r.amount)}</td><td>${esc(r.note||'')}</td><td>${fmtD(r.created_at)}</td><td><span class="tag ${r.status==='approved'?'ok':r.status==='rejected'?'bad':'wait'}">${esc(r.status)}</span></td><td>${r.status==='pending'?`<button class="btn sm" style="background:var(--ok)" data-a="topup" data-id="${r.id}" data-ok="1">${T('قبول','Approve')}</button> <button class="btn red sm" data-a="topup" data-id="${r.id}" data-ok="0">${T('رفض','Reject')}</button>`:''}</td></tr>`).join('')||`<tr><td colspan="6" class="hint">${T('لا توجد طلبات.','No requests.')}</td></tr>`}</table></div>`}
+
+async function viewAppts(){
+ const[a,w,ds]=await Promise.all([sel(sb.from('appointments').select('invoice_no,day,slot,session_type,status,payment_status,payment_method,fee,service_fee,discount_amount,doctor_id').order('created_at',{ascending:false}).limit(100)),sel(sb.from('web_bookings').select('invoice_no,day,slot,session_type,status,payment_status,payment_method,fee,service_fee,discount_amount,doctor_id,name,phone').order('created_at',{ascending:false}).limit(100)),sel(sb.from('doctors').select('id,name_ar'))]);
+ const dn=id=>(ds.find(d=>d.id===id)||{}).name_ar||id,canPay=['admin','finance'].includes(PROF.role);
+ const row=(x,web)=>`<tr><td class="ltr">${esc(x.invoice_no)}</td><td>${web?esc(x.name)+'<br><span class="hint ltr">'+esc(x.phone)+'</span>':T('تطبيق','App')}</td><td>${esc(dn(x.doctor_id))}</td><td>${fmtDay(x.day)} ${SLOT[x.slot]||''}</td><td>${x.session_type?T('فيديو','Video'):T('صوت','Voice')}</td><td>${money(Number(x.fee)+Number(x.service_fee)-Number(x.discount_amount||0))}</td><td><span class="tag ${x.payment_status==='paid'?'ok':x.payment_status==='refunded'?'bad':'wait'}">${esc(x.payment_status)}</span>${web&&canPay&&x.payment_status!=='paid'?` <button class="btn sm" data-a="paid" data-inv="${esc(x.invoice_no)}">${T('تم الدفع','Mark paid')}</button>`:''}</td><td>${esc(x.status)}</td></tr>`;
+ return `<h2>${T('الحجوزات','Bookings')}</h2><div class="card tw"><table><tr><th>${T('الفاتورة','Invoice')}</th><th>${T('المصدر','Source')}</th><th>${T('الطبيب','Doctor')}</th><th>${T('الموعد','When')}</th><th>${T('النوع','Type')}</th><th>${T('الإجمالي','Total')}</th><th>${T('الدفع','Payment')}</th><th>${T('الحالة','Status')}</th></tr>${w.map(x=>row(x,1)).join('')}${a.map(x=>row(x,0)).join('')||''}${a.length+w.length?'':`<tr><td colspan="8" class="hint">${T('لا توجد حجوزات.','No bookings.')}</td></tr>`}</table></div>`}
+
+async function viewAudit(){
+ const rs=await sel(sb.from('audit_log').select('at,actor_name,action_ar,action_en').order('at',{ascending:false}).limit(200));
+ return `<h2>${T('سجل التدقيق','Audit log')}</h2><div class="card tw"><table><tr><th>${T('الوقت','Time')}</th><th>${T('المنفّذ','Actor')}</th><th>${T('العملية','Action')}</th></tr>${rs.map(r=>`<tr><td>${fmtD(r.at)}</td><td>${esc(r.actor_name||'')}</td><td>${esc(L==='ar'?r.action_ar:r.action_en)}</td></tr>`).join('')||`<tr><td colspan="3" class="hint">—</td></tr>`}</table></div>`}
+
+async function viewMine(){
+ const[d]=await sel(sb.from('doctors').select('*').eq('user_id',ME.id).is('archived_at',null).limit(1));
+ if(!d)return `<h2>${T('ملفي','My profile')}</h2><div class="card hint">${T('حسابك غير مرتبط بملف طبيب بعد. تواصل مع الإدارة.','Your account is not linked to a doctor profile yet. Contact the administration.')}</div>`;
+ DOCROW=d;const rs=await sel(sb.from('doctor_change_requests').select('*').eq('doctor_id',d.id).order('created_at',{ascending:false}).limit(20));
+ const ST={pending:['tag wait','بانتظار الإدارة','Awaiting admin'],approved:['tag ok','مقبول','Approved'],rejected:['tag bad','مرفوض','Rejected']};
+ return `<h2>${T('ملفي','My profile')}</h2><p class="hint">${T('أي تعديل تقترحه يُرسل للإدارة، ولا يظهر للمرضى إلا بعد قبوله.','Any edit you propose goes to the administration and is shown to patients only after approval.')}</p>
+ <form id="mp" class="card" style="margin-top:12px"><div class="row"><label>${T('الاسم بالعربية','Arabic name')}<input name="name_ar" value="${esc(d.name_ar)}"></label><label>${T('الاسم بالإنجليزية','English name')}<input name="name_en" class="ltr" value="${esc(d.name_en)}"></label></div><div class="row"><label>${T('اللقب بالعربية','Arabic title')}<input name="title_ar" value="${esc(d.title_ar||'')}"></label><label>${T('اللقب بالإنجليزية','English title')}<input name="title_en" class="ltr" value="${esc(d.title_en||'')}"></label><label>${T('سعر الجلسة (د.ل)','Session fee (LYD)')}<input name="fee" type="number" min="0" step="0.01" value="${esc(d.fee)}"></label></div>
+ <label>${T('أيام العمل','Work days')}</label><div class="days">${DAYS.map((x,i)=>`<label><input type="checkbox" name="wd" value="${i}" ${(d.work_days||[]).includes(i)?'checked':''}>${T(...x)}</label>`).join('')}</div><p><button class="btn or">${T('إرسال طلب التعديل للإدارة','Send edit request to admin')}</button></p></form>
+ <h3 style="margin:16px 0 8px">${T('طلباتي','My requests')}</h3>${rs.map(r=>`<div class="card"><span class="${ST[r.status][0]}">${T(ST[r.status][1],ST[r.status][2])}</span> <span class="hint">${fmtD(r.created_at)}</span><div class="diff">${Object.keys(r.changes).map(k=>`${esc(T(...(LBL[k]||[k,k])))}: <b>${fv(k,r.changes[k])}</b>`).join('<br>')}</div>${r.note?`<div class="hint">${T('ملاحظة الإدارة','Admin note')}: ${esc(r.note)}</div>`:''}</div>`).join('')||`<div class="card hint">${T('لا توجد طلبات.','No requests.')}</div>`}`}
+
+async function viewDappts(){
+ const[a,w]=await Promise.all([sel(sb.from('appointments').select('day,slot,session_type,status,payment_status').order('day',{ascending:false}).limit(60)),sel(sb.from('web_bookings').select('day,slot,session_type,status,payment_status,name').order('day',{ascending:false}).limit(60))]);
+ const all=[...a.map(x=>({...x,who:T('مريض التطبيق','App patient')})),...w.map(x=>({...x,who:x.name}))].sort((p,q)=>String(q.day).localeCompare(p.day));
+ return `<h2>${T('مواعيدي','My appointments')}</h2><div class="card tw"><table><tr><th>${T('اليوم','Day')}</th><th>${T('الوقت','Time')}</th><th>${T('المريض','Patient')}</th><th>${T('النوع','Type')}</th><th>${T('الدفع','Payment')}</th><th>${T('الحالة','Status')}</th></tr>${all.map(x=>`<tr><td>${fmtDay(x.day)}</td><td>${SLOT[x.slot]||''}</td><td>${esc(x.who)}</td><td>${x.session_type?T('فيديو','Video'):T('صوت','Voice')}</td><td>${esc(x.payment_status)}</td><td>${esc(x.status)}</td></tr>`).join('')||`<tr><td colspan="6" class="hint">${T('لا توجد مواعيد.','No appointments.')}</td></tr>`}</table></div>`}
+
+const VIEWS={home:viewHome,users:viewUsers,doctors:viewDoctors,changes:viewChanges,codes:viewCodes,topups:viewTopups,appts:viewAppts,audit:viewAudit,mine:viewMine,dappts:viewDappts};
+
+async function render(){
+ const tabs=TABS[PROF.role]||[];
+ if(!tabs.length){app.innerHTML=shell(`<div class="card"><h2>${T('هذه البوابة للإدارة والأطباء','This portal is for staff and doctors')}</h2><p>${T('حساب المريض يُستخدم من تطبيق رواء.','Patient accounts use the Rawaa app.')}</p><a class="btn or" href="../app/">${T('فتح التطبيق','Open the app')}</a></div>`);return}
+ if(!tabs.some(t=>t[0]===TAB))TAB=tabs[0][0];
+ app.innerHTML=shell('<div class="card hint">…</div>');
+ let html;try{if(PROF.role==='admin'&&TAB!=='changes'&&window.__pend===undefined)await sel(sb.from('doctor_change_requests').select('id').eq('status','pending')).then(r=>window.__pend=r.length);html=await VIEWS[TAB]()}catch(e){html=`<div class="msg bad">${esc(eT(e))}</div>`}
+ app.innerHTML=shell(html);MSG=null}
+
+/* ---------- actions ---------- */
+async function run(f,okMsg,after){try{const r=await f();if(okMsg)say(okMsg);if(after)await after(r)}catch(e){say(eT(e),1)}await render()}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+ if(a==='lang'){L=L==='ar'?'en':'ar';localStorage.setItem('rwp_l',L);document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';return PROF?render():loginView()}
+ if(a==='out'){await sb.auth.signOut();ME=PROF=null;return loginView()}
+ if(a==='tab'){TAB=b.dataset.t;MSG=null;CODES=[];return render()}
+ if(a==='copy'){try{await navigator.clipboard.writeText(CODES.join('\n'));say(T('تم النسخ','Copied'))}catch(x){}return render()}
+ if(a==='deluser'){if(!confirm(T('حذف الحساب نهائياً؟ ','Delete this account permanently? ')+b.dataset.n))return;return run(()=>fn({action:'delete_user',user_id:id}),T('تم حذف الحساب','Account deleted'))}
+ if(a==='pw'){const p=prompt(T('كلمة المرور الجديدة (8 أحرف على الأقل):','New password (8+ chars):'));if(!p)return;return run(()=>fn({action:'reset_password',user_id:id,password:p}),T('تم تغيير كلمة المرور','Password changed'))}
+ if(a==='deldoc'){if(!confirm(T('إزالة الطبيب؟ ستُلغى مواعيده القادمة. ','Remove this doctor? Upcoming appointments will be cancelled. ')+b.dataset.n))return;return run(()=>rpc('admin_remove_doctor',{p_doctor:+id}),T('تمت إزالة الطبيب','Doctor removed'))}
+ if(a==='dec'){const ok=b.dataset.ok==='1',note=($('#n'+id)||{}).value||null;return run(()=>rpc('decide_doctor_change',{p_id:+id,p_approve:ok,p_note:note}),ok?T('تم القبول وتطبيق التعديل','Approved and applied'):T('تم الرفض'),async()=>{window.__pend=undefined})}
+ if(a==='tog'){return run(()=>rpc('admin_set_code_active',{p_kind:b.dataset.k,p_code:b.dataset.c,p_active:b.dataset.on!=='1'}))}
+ if(a==='topup'){return run(()=>rpc('decide_topup',{p_id:+id,p_approve:b.dataset.ok==='1'}),T('تم'))}
+ if(a==='paid'){return run(()=>rpc('set_web_payment',{p_invoice:b.dataset.inv,p_status:'paid'}),T('تم تسجيل الدفع','Marked as paid'))}
+});
+document.addEventListener('change',e=>{const s=e.target;if(s.dataset&&s.dataset.a==='role'){run(()=>rpc('admin_set_role',{p_user:s.dataset.id,p_role:s.value}),T('تم تغيير الدور','Role changed'))}});
+document.addEventListener('submit',async e=>{const f=e.target,fid=f.getAttribute('id'),fd=Object.fromEntries(new FormData(f));
+ if(fid==='lf')return;e.preventDefault();
+ if(fid==='nu'){const id=fd.id.trim(),isMail=id.includes('@');return run(()=>fn({action:'create_user',full_name:fd.full_name,email:isMail?id:'',phone:isMail?'':id,password:fd.password,role:fd.role}),T('تم إنشاء الحساب','Account created'))}
+ if(fid==='nd'){return run(async()=>{let uid=fd.user||null;if(!uid){const id=(fd.id||'').trim(),isMail=id.includes('@');const r=await fn({action:'create_user',full_name:fd.name_ar,email:isMail?id:'',phone:isMail?'':id,password:fd.password||'',role:'doctor'});uid=r.id}
+   return rpc('admin_add_doctor',{p_user:uid,p_name_ar:fd.name_ar,p_name_en:fd.name_en,p_title_ar:fd.title_ar||null,p_title_en:fd.title_en||null,p_specialties:[],p_fee:+fd.fee||0,p_license:fd.license||null})},T('تمت إضافة الطبيب','Doctor added'))}
+ if(fid==='ld'){if(!fd.doc)return;return run(async()=>{await sel(sb.from('doctors').update({user_id:fd.user}).eq('id',+fd.doc).select());await rpc('admin_set_role',{p_user:fd.user,p_role:'doctor'})},T('تم الربط','Linked'))}
+ if(fid==='mv'){return run(async()=>{const r=await rpc('admin_create_vouchers',{p_balance:+fd.a,p_count:Math.round(+fd.n),p_expires:fd.e||null,p_note:fd.t||null});CODES=(r||[]).map(x=>typeof x==='string'?x:Object.values(x)[0])},T('تم التوليد','Generated'))}
+ if(fid==='md'){return run(async()=>{const c=await rpc('admin_create_discount',{p_percent:Math.round(+fd.p),p_code:fd.c||null,p_max_uses:fd.m?+fd.m:null,p_expires:fd.e||null,p_note:null});CODES=[c]},T('تم إنشاء كود الخصم','Discount code created'))}
+ if(fid==='mp'){const d=DOCROW,ch={},wd=[...f.querySelectorAll('[name=wd]:checked')].map(x=>+x.value);
+  ['name_ar','name_en','title_ar','title_en'].forEach(k=>{if((fd[k]||'')!==(d[k]||''))ch[k]=fd[k]});if(+fd.fee!==+d.fee)ch.fee=+fd.fee;
+  if(wd.slice().sort().join()!==(d.work_days||[]).slice().sort().join())ch.work_days=wd;
+  if(!Object.keys(ch).length){say(T('لم تغيّر شيئاً.','Nothing changed.'),1);return render()}
+  return run(()=>rpc('request_doctor_change',{p_changes:ch}),T('أُرسل طلبك للإدارة وينتظر القبول.','Your request was sent and awaits approval.'))}
+});
+
+/* ---------- boot ---------- */
+async function boot(){
+ const {data}=await sb.auth.getSession();
+ if(!data.session){return loginView()}
+ ME=data.session.user;
+ const {data:p,error}=await sb.from('profiles').select('id,role,full_name,email').eq('id',ME.id).single();
+ if(error||!p){await sb.auth.signOut();return loginView(T('تعذّر قراءة الحساب.','Could not read the account.'))}
+ PROF=p;window.__pend=undefined;await render()}
+document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+boot();
+})();
+</script>
+</body>
+</html>

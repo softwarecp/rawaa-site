@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>جلسة رواء — Rawaa session</title><link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+:root{--or:#f28a0f;--bg:#0b1c38;--card:#10294f;--line:#2a4a78;--mut:#a9b9d3;--bad:#e5484d;--ok:#3ccf7a}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background:var(--bg);color:#fff;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+.top{position:fixed;inset:0 0 auto 0;height:58px;display:flex;align-items:center;gap:12px;padding:0 16px;z-index:5;background:linear-gradient(#0b1c38e6,#0b1c3800)}
+.top img{width:auto;height:30px}.top b{font-size:16px}.sp{flex:1}
+.pill{background:#ffffff1a;border-radius:20px;padding:5px 12px;font-size:13px;display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mut)}.dot.ok{background:var(--ok)}.dot.wait{background:var(--or);animation:b 1s infinite}.dot.bad{background:var(--bad)}@keyframes b{50%{opacity:.3}}
+.lang{background:#ffffff1a;border-radius:10px;padding:6px 10px;font-size:13px}
+/* lobby */
+#lobby{position:fixed;inset:0;display:grid;place-items:center;padding:70px 16px 16px;overflow:auto}
+.lb{width:min(920px,100%);display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center}
+.pv{position:relative;background:#000;border-radius:20px;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--line)}
+.pv video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}.pv .off{position:absolute;inset:0;display:none;place-items:center;font-size:44px;background:#0f2549}
+.pv.noc .off{display:grid}
+.pbar{position:absolute;bottom:12px;inset-inline:0;display:flex;justify-content:center;gap:10px}
+.rb{width:48px;height:48px;border-radius:50%;background:#ffffff26;font-size:20px;display:grid;place-items:center;backdrop-filter:blur(6px)}.rb.off{background:var(--bad)}.rb.end{background:var(--bad)}.rb.on{background:#fff;color:#000}
+.lb h1{font-size:28px;margin-bottom:6px}.lb p{color:var(--mut);margin-bottom:14px;line-height:1.8}
+.lb input{width:100%;padding:13px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:#fff;font:inherit;margin-bottom:12px}
+.go{width:100%;padding:14px;border-radius:12px;background:var(--or);font-weight:700;font-size:16px}.go:disabled{opacity:.5}
+.tip{margin-top:12px;font-size:12.5px;color:var(--mut);line-height:1.8}.err{color:#ff8a8d;font-size:14px;margin-bottom:10px;min-height:20px}
+/* call */
+#call{position:fixed;inset:0;display:none;background:#07142a}
+#remote{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#07142a}
+#local{position:absolute;bottom:104px;inset-inline-end:16px;width:140px;aspect-ratio:3/4;border-radius:14px;object-fit:cover;border:2px solid #ffffff40;background:#000;transform:scaleX(-1);z-index:3;box-shadow:0 8px 30px #0008}
+#local.share{transform:none}
+#wait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;z-index:2;background:radial-gradient(circle at 50% 38%,#1d4a86,#07142a 70%)}
+#wait .av{width:110px;height:110px;border-radius:50%;background:#16335f;display:grid;place-items:center;font-size:44px;margin:0 auto 14px;border:3px solid var(--or)}
+#wait h2{margin-bottom:4px}#wait p{color:var(--mut)}
+.ctl{position:absolute;bottom:22px;inset-inline:0;display:flex;justify-content:center;gap:12px;z-index:4;flex-wrap:wrap;padding:0 10px}
+.ctl .rb{width:54px;height:54px;font-size:22px}
+.badge{position:absolute;top:70px;inset-inline-start:16px;z-index:3;background:#000a;padding:5px 12px;border-radius:20px;font-size:13px;display:none}
+/* chat */
+#chat{position:absolute;top:58px;bottom:0;inset-inline-end:0;width:min(340px,100%);background:#0f151d;border-inline-start:1px solid var(--line);z-index:6;display:none;flex-direction:column}
+#chat.on{display:flex}.ch{padding:14px;font-weight:700;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+#msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:8px 12px;border-radius:14px;font-size:14px;line-height:1.7;background:#1e2733;align-self:flex-start;word-break:break-word}.m.me{background:var(--or);align-self:flex-end}
+.cin{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.cin input{flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:#fff;font:inherit}.cin button{background:var(--or);border-radius:12px;padding:0 16px;font-weight:700}
+#end{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:20px;background:var(--bg);z-index:9}
+#end .c{max-width:420px}#end h1{margin:12px 0 6px}#end p{color:var(--mut);margin-bottom:18px;line-height:1.8}
+.sec{background:transparent;border:1.5px solid var(--line);margin-top:10px;width:100%;padding:12px;border-radius:12px}
+@media(max-width:760px){.lb{grid-template-columns:1fr}#local{width:104px;bottom:96px}#chat{width:100%}}
+h1,h2,h3,.top b{font-family:'Alexandria','IBM Plex Sans Arabic',system-ui,sans-serif}.go{border-radius:14px;background:linear-gradient(135deg,#ffa22e,#f28a0f);box-shadow:0 10px 22px rgba(242,138,15,.3)}.lb input{border-radius:14px}.pv{border-radius:24px}</style></head>
+<body>
+<div class="top"><img src="img/logo-h-white.png" alt="رواء"><b hidden data-a="رواء" data-e="Rawaa">رواء</b><span class="sp"></span><span class="pill"><i class="dot" id="dot"></i><span id="st"></span></span><span class="pill" id="tm" style="display:none">00:00</span><button class="lang" id="lang">English</button></div>
+
+<div id="lobby"><div class="lb">
+ <div class="pv" id="pv"><video id="pvv" autoplay muted playsinline></video><div class="off">👤</div><div class="pbar"><button class="rb" id="lm" aria-label="mic">🎙️</button><button class="rb" id="lc" aria-label="camera">📷</button></div></div>
+ <div><h1 data-a="جاهز للانضمام؟" data-e="Ready to join?">جاهز للانضمام؟</h1><p id="who"></p>
+  <input id="nm" maxlength="40" data-pa="اسمك" data-pe="Your name"><div class="err" id="er"></div>
+  <button class="go" id="join" data-a="انضم إلى الجلسة" data-e="Join session">انضم إلى الجلسة</button>
+  <div class="tip" data-a="🔒 الاتصال مباشر ومشفّر بين الطرفين ولا يُسجَّل. استخدم سماعة في مكان هادئ. قد يطلب المتصفح إذن الكاميرا والميكروفون." data-e="🔒 The connection is direct and encrypted between both sides and is not recorded. Use headphones in a quiet place. Your browser may ask for camera and microphone permission.">🔒 الاتصال مباشر ومشفّر بين الطرفين ولا يُسجَّل. استخدم سماعة في مكان هادئ. قد يطلب المتصفح إذن الكاميرا والميكروفون.</div></div>
+</div></div>
+
+<div id="call">
+ <video id="remote" autoplay playsinline></video>
+ <div id="wait"><div><div class="av">👤</div><h2 id="wt"></h2><p id="ws"></p></div></div>
+ <div class="badge" id="rbadge"></div>
+ <video id="local" autoplay muted playsinline></video>
+ <div class="ctl"><button class="rb" id="bm" aria-label="mic">🎙️</button><button class="rb" id="bc" aria-label="camera">📷</button><button class="rb" id="bs" aria-label="share">🖥️</button><button class="rb" id="bt" aria-label="chat">💬</button><button class="rb" id="bl" aria-label="copy link">🔗</button><button class="rb end" id="be" aria-label="end">📞</button></div>
+ <aside id="chat"><div class="ch"><span data-a="الرسائل" data-e="Messages">الرسائل</span><button id="cx" style="background:none;font-size:18px">✕</button></div><div id="msgs"></div><form class="cin" id="cf"><input id="ci" maxlength="500" autocomplete="off" data-pa="اكتب رسالة" data-pe="Type a message"><button data-a="إرسال" data-e="Send">إرسال</button></form></aside>
+</div>
+<div id="end"><div class="c"><div style="font-size:48px">✅</div><h1 data-a="انتهت الجلسة" data-e="Session ended">انتهت الجلسة</h1><p id="ep"></p><button class="go" onclick="location.href='index.html'" data-a="العودة إلى الموقع" data-e="Back to the website">العودة إلى الموقع</button></div></div>
+
+<script src="config.js" onerror="void 0"></script>
+<script>
+const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),C=window.RW_SITE||{};
+let L=Q.get('l')||localStorage.getItem('rwl')||'ar';const T=(a,e)=>L==='ar'?a:e;
+const room=(Q.get('r')||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,64),role=Q.get('role')==='doctor'?'doctor':'patient',polite=role==='patient';
+const me=Math.random().toString(36).slice(2,10);
+let pend=[],chain=Promise.resolve(),lastOffer=0,local=null,pc=null,sig=null,dc=null,peer=false,making=false,ignore=false,started=0,tmr=null,sharing=false,micOn=true,camOn=true,connected=false,hb=null,ended=0;
+function lang(l){L=l;localStorage.setItem('rwl',l);document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.querySelectorAll('[data-a]').forEach(n=>n.textContent=n.dataset[l==='ar'?'a':'e']);document.querySelectorAll('[data-pa]').forEach(n=>n.placeholder=n.dataset[l==='ar'?'pa':'pe']);$('#lang').textContent=l==='ar'?'English':'العربية';$('#who').textContent=role==='doctor'?T('أنت تدخل كطبيب. سيدخل المريض عبر الرابط الخاص به.','You are joining as the doctor. The patient joins with their own link.'):T('أنت تدخل كمريض. سيبدأ الطبيب الجلسة عند دخوله.','You are joining as the patient. The doctor starts the session when they arrive.');setSt(connected?'ok':(local&&$('#call').style.display==='block'?'wait':'idle'));$('#wt').textContent=role==='doctor'?T('بانتظار المريض...','Waiting for the patient...'):T('بانتظار الطبيب...','Waiting for the doctor...');$('#ws').textContent=T('الجلسة ستبدأ تلقائياً فور دخول الطرف الآخر.','The session starts automatically when the other side joins.')}
+$('#lang').onclick=()=>lang(L==='ar'?'en':'ar');
+function setSt(s){const d=$('#dot');d.className='dot '+(s==='ok'?'ok':s==='wait'?'wait':s==='bad'?'bad':'');$('#st').textContent={ok:T('متصل','Connected'),wait:T('بانتظار الطرف الآخر','Waiting for the other side'),bad:T('انقطع الاتصال، نحاول مجدداً','Connection lost, retrying'),idle:T('غير متصل','Not connected'),conn:T('جارٍ الاتصال','Connecting')}[s]||''}
+function err(t){$('#er').textContent=t}
+/* ---------- local media ---------- */
+async function media(){try{local=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720},facingMode:'user'},audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){try{local=await navigator.mediaDevices.getUserMedia({audio:true});camOn=false}catch(e2){local=null}}
+ if(local){$('#pvv').srcObject=local;if(!local.getVideoTracks().length){camOn=false}}paint()}
+function paint(){$('#pv').classList.toggle('noc',!camOn);for(const id of['lm','bm'])$('#'+id).classList.toggle('off',!micOn);for(const id of['lc','bc'])$('#'+id).classList.toggle('off',!camOn);$('#lm').textContent=$('#bm').textContent=micOn?'🎙️':'🔇';$('#lc').textContent=$('#bc').textContent=camOn?'📷':'🚫'}
+function tgl(kind){if(!local)return;if(kind==='a'){micOn=!micOn;local.getAudioTracks().forEach(t=>t.enabled=micOn)}else{camOn=!camOn;local.getVideoTracks().forEach(t=>t.enabled=camOn)}paint()}
+$('#lm').onclick=$('#bm').onclick=()=>tgl('a');$('#lc').onclick=$('#bc').onclick=()=>tgl('v');
+/* ---------- signaling: Supabase Realtime (live) or BroadcastChannel (same-browser demo) ---------- */
+function openSig(onmsg){return new Promise(res=>{
+ const url=C.supabaseUrl,key=C.supabaseKey;
+ if(url&&key){const s=document.createElement('script');s.src='lib/supabase.js';s.onload=()=>{const sb=window.supabase.createClient(url,key),ch=sb.channel('rawaa-call-'+room,{config:{broadcast:{self:false}}});ch.on('broadcast',{event:'sig'},({payload})=>onmsg(payload)).subscribe(st=>{if(st==='SUBSCRIBED')res({send:m=>ch.send({type:'broadcast',event:'sig',payload:m}),close:()=>{try{sb.removeChannel(ch)}catch(e){}},live:true})})};s.onerror=()=>res(local_sig(onmsg));document.head.appendChild(s)}
+ else res(local_sig(onmsg))})}
+function local_sig(onmsg){const bc=new BroadcastChannel('rawaa-call-'+room);bc.onmessage=e=>onmsg(e.data);return{send:m=>bc.postMessage(m),close:()=>bc.close(),live:false}}
+/* ---------- WebRTC (perfect negotiation) ---------- */
+const ICE=Q.get('ice')==='0'?[]:C.iceServers||[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}];
+function newPC(){
+ pc=new RTCPeerConnection({iceServers:ICE});window.__pc=pc;connected=false;
+ if(local)local.getTracks().forEach(t=>pc.addTrack(t,local));
+ else{pc.addTransceiver('audio',{direction:'recvonly'});pc.addTransceiver('video',{direction:'recvonly'})}
+ pc.ontrack=e=>{const r=$('#remote');if(r.srcObject!==e.streams[0])r.srcObject=e.streams[0]};
+ pc.onicecandidate=e=>{if(e.candidate)sig.send({f:me,t:'cand',c:e.candidate.toJSON()})};
+ pc.onnegotiationneeded=async()=>{if(role!=='doctor')return;try{making=true;await pc.setLocalDescription();sig.send({f:me,t:'desc',d:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}})}catch(e){}finally{making=false}};
+ pc.oniceconnectionstatechange=()=>{const s=pc.iceConnectionState;if(s==='connected'||s==='completed'){onUp()}else if(s==='disconnected'){connected=false;setSt('bad')}else if(s==='failed'){connected=false;setSt('bad');if(role==='doctor'&&pc.restartIce)pc.restartIce()}};
+ pc.ondatachannel=e=>setDC(e.channel);
+ if(role==='doctor')setDC(pc.createDataChannel('chat'));
+}
+function onUp(){if(connected)return;connected=true;setSt('ok');$('#wait').style.display='none';clearInterval(hb);if(!started){started=Date.now();$('#tm').style.display='flex';tmr=setInterval(()=>{const s=Math.floor((Date.now()-started)/1000);$('#tm').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000)}}
+function setDC(c){dc=c;c.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.k==='chat')addMsg(m.x,0);if(m.k==='end'){finish(T('أنهى الطرف الآخر الجلسة.','The other side ended the session.'),1)}if(m.k==='st'){$('#rbadge').style.display=m.v?'block':'none';$('#rbadge').textContent=m.v}}catch(x){}}}
+async function onmsg(m){if(!m||m.f===me||ended)return;
+ if(m.t==='hello'){if(!peer){peer=true}sig.send({f:me,t:'hi'});if(role==='doctor'&&!connected&&Date.now()-lastOffer>2500&&pc.signalingState!=='have-remote-offer'){lastOffer=Date.now();try{making=true;await pc.setLocalDescription(await pc.createOffer());sig.send({f:me,t:'desc',d:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}})}catch(e){}finally{making=false}}return}
+ if(m.t==='hi'){peer=true;return}
+ if(m.t==='bye'){finish(T('أنهى الطرف الآخر الجلسة.','The other side ended the session.'),1);return}
+ try{if(m.t==='desc'){const d=m.d,coll=d.type==='offer'&&(making||pc.signalingState!=='stable');ignore=!polite&&coll;if(ignore)return;await pc.setRemoteDescription(d);while(pend.length){try{await pc.addIceCandidate(pend.shift())}catch(e){}}if(d.type==='offer'){await pc.setLocalDescription();sig.send({f:me,t:'desc',d:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}})}}
+  else if(m.t==='cand'){if(!pc.remoteDescription){pend.push(m.c)}else{try{await pc.addIceCandidate(m.c)}catch(e){if(!ignore)throw e}}}}catch(e){console.warn(e)}}
+/* ---------- flow ---------- */
+$('#join').onclick=async()=>{
+ if(!room){err(T('رابط الجلسة غير صحيح (لا يوجد رمز غرفة).','Invalid session link (no room code).'));return}
+ if(!window.RTCPeerConnection){err(T('هذا المتصفح لا يدعم المكالمات.','This browser does not support calls.'));return}
+ if(!local&&!confirm(T('لم نتمكن من الوصول للميكروفون. هل تريد الانضمام للاستماع فقط؟','Microphone is unavailable. Join as listen-only?')))return;
+ const n=$('#nm').value.trim();if(!n){err(T('اكتب اسمك.','Enter your name.'));return}err('');
+ $('#join').disabled=true;sessionStorage.setItem('rwn',n);
+ sig=await openSig(m=>{chain=chain.then(()=>onmsg(m)).catch(()=>{})});newPC();
+ $('#lobby').style.display='none';$('#call').style.display='block';const lv=$('#local');lv.srcObject=local;if(!local||!local.getVideoTracks().length)lv.style.display='none';setSt('wait');lang(L);
+ hb=setInterval(()=>{if(!connected)sig.send({f:me,t:'hello',r:role})},1500);sig.send({f:me,t:'hello',r:role});
+ if(!sig.live)$('#ws').textContent+=' '+T('(وضع التجربة: الطرفان في نفس المتصفح فقط. لربط جهازين فعّل Supabase في config.js.)','(Demo mode: both sides must be in the same browser. Enable Supabase in config.js to connect two devices.)');
+ window.addEventListener('beforeunload',()=>{try{sig.send({f:me,t:'bye'})}catch(e){}})};
+$('#be').onclick=()=>{try{dc&&dc.readyState==='open'&&dc.send(JSON.stringify({k:'end'}));sig.send({f:me,t:'bye'})}catch(e){}finish(T('تم إنهاء الجلسة.','The session has ended.'))};
+function finish(txt,remote){if(ended)return;ended=1;clearInterval(tmr);clearInterval(hb);try{pc.close()}catch(e){}try{local&&local.getTracks().forEach(t=>t.stop())}catch(e){}try{sig.close()}catch(e){}
+ const s=started?Math.floor((Date.now()-started)/1000):0;$('#call').style.display='none';$('#end').style.display='grid';$('#ep').textContent=txt+(s?' '+T('المدة: ','Duration: ')+Math.floor(s/60)+T(' دقيقة ',' min ')+(s%60)+T(' ثانية',' s'):'')}
+/* chat */
+function addMsg(x,me){const d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=x;$('#msgs').appendChild(d);$('#msgs').scrollTop=1e9;if(!me&&!$('#chat').classList.contains('on'))$('#bt').textContent='🔴'}
+$('#bt').onclick=()=>{$('#chat').classList.toggle('on');$('#bt').textContent='💬'};$('#cx').onclick=()=>$('#chat').classList.remove('on');
+$('#cf').onsubmit=e=>{e.preventDefault();const x=$('#ci').value.trim();if(!x)return;if(!dc||dc.readyState!=='open'){addMsg(T('لا يمكن الإرسال قبل اكتمال الاتصال.','Cannot send until connected.'),0);return}dc.send(JSON.stringify({k:'chat',x}));addMsg(x,1);$('#ci').value=''};
+/* screen share */
+$('#bs').onclick=async()=>{if(!pc)return;const snd=pc.getSenders().find(s=>s.track&&s.track.kind==='video');
+ if(sharing){await stopShare();return}
+ if(!navigator.mediaDevices.getDisplayMedia){alert(T('مشاركة الشاشة غير مدعومة في هذا المتصفح.','Screen sharing is not supported in this browser.'));return}
+ try{const ss=await navigator.mediaDevices.getDisplayMedia({video:true});const tr=ss.getVideoTracks()[0];if(snd)await snd.replaceTrack(tr);else pc.addTrack(tr,ss);sharing=true;$('#bs').classList.add('on');$('#local').classList.add('share');$('#local').srcObject=ss;dc&&dc.readyState==='open'&&dc.send(JSON.stringify({k:'st',v:T('يشارك شاشته','Sharing screen')}));tr.onended=stopShare}catch(e){}};
+async function stopShare(){sharing=false;$('#bs').classList.remove('on');$('#local').classList.remove('share');$('#local').srcObject=local;const cam=local&&local.getVideoTracks()[0],snd=pc.getSenders().find(s=>s.track&&s.track.kind==='video');if(snd&&cam)await snd.replaceTrack(cam);dc&&dc.readyState==='open'&&dc.send(JSON.stringify({k:'st',v:''}))}
+$('#bl').onclick=async()=>{const u=new URL(location.href);u.searchParams.set('role',role==='doctor'?'patient':'doctor');u.searchParams.delete('l');try{await navigator.clipboard.writeText(u.toString());$('#bl').textContent='✅';setTimeout(()=>$('#bl').textContent='🔗',1500)}catch(e){prompt(T('انسخ الرابط','Copy the link'),u.toString())}};
+$('#nm').value=sessionStorage.getItem('rwn')||'';lang(L);media().then(()=>{lang(L)});
+if(!room)err(T('رابط الجلسة غير صحيح (لا يوجد رمز غرفة).','Invalid session link (no room code).'));
+</script></body></html>
