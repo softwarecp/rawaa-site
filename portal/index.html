@@ -133,9 +133,9 @@ async function aiMic(b,ta){
 
 /* ---------- shell ---------- */
 const TABS={
- admin:[['home','نظرة عامة','Overview'],['users','المستخدمون','Users'],['doctors','الأطباء','Doctors'],['changes','طلبات تعديل الأطباء','Doctor edit requests'],['codes','القسائم والخصومات','Vouchers & discounts'],['topups','شحن المحافظ','Wallet top-ups'],['appts','الحجوزات','Bookings'],['inbox','الرسائل والطلبات','Messages & requests'],['support','الشكاوى والتذاكر','Complaints & tickets'],['payouts','دفعات الأطباء','Doctor payouts'],['settings','الإعدادات','Settings'],['audit','سجل التدقيق','Audit log'],['logins','سجل الدخول','Login history']],
+ admin:[['home','نظرة عامة','Overview'],['users','المستخدمون','Users'],['doctors','الأطباء','Doctors'],['changes','طلبات تعديل الأطباء','Doctor edit requests'],['codes','القسائم والخصومات','Vouchers & discounts'],['topups','شحن المحافظ','Wallet top-ups'],['appts','الحجوزات','Bookings'],['inbox','الرسائل والطلبات','Messages & requests'],['support','الشكاوى والتذاكر','Complaints & tickets'],['payouts','دفعات الأطباء','Doctor payouts'],['settings','الإعدادات','Settings'],['audit','سجل التدقيق','Audit log'],['logins','سجل الدخول','Login history'],['kb','معرفة المساعد الآلي','Assistant knowledge'],['botlog','محادثات المساعد','Assistant chats']],
  finance:[['codes','القسائم والخصومات','Vouchers & discounts'],['topups','شحن المحافظ','Wallet top-ups'],['payouts','دفعات الأطباء','Doctor payouts'],['appts','الحجوزات والدفع','Bookings & payment']],
- support:[['support','الشكاوى والتذاكر','Complaints & tickets'],['inbox','الرسائل والطلبات','Messages & requests'],['appts','الحجوزات','Bookings']],
+ support:[['support','الشكاوى والتذاكر','Complaints & tickets'],['kb','معرفة المساعد الآلي','Assistant knowledge'],['botlog','محادثات المساعد','Assistant chats'],['inbox','الرسائل والطلبات','Messages & requests'],['appts','الحجوزات','Bookings']],
  doctor:[['mine','ملفي','My profile'],['dappts','مواعيدي','My appointments'],['off','أيام الإجازة','Days off'],['payacc','حساب الأرباح','Payout account']],
  patient:[]
 };
@@ -290,7 +290,32 @@ async function viewPayacc(){
  <div class="row"><label>${T('المصرف','Bank')}<input name="bank" value="${esc(x.bank||'')}"></label><label>${T('رقم الحساب','Account no.')}<input name="acc" class="ltr" value="${esc(x.acc||'')}"></label><label>IBAN<input name="iban" class="ltr" value="${esc(x.iban||'')}"></label></div>
  <div class="row"><label>SWIFT (${T('دولي','intl')})<input name="swift" class="ltr" value="${esc(x.swift||'')}"></label><label>${T('الدولة (دولي)','Country (intl)')}<input name="country" value="${esc(x.country||'')}"></label><button class="btn or">${T('حفظ','Save')}</button></div></form>`}
 
-const VIEWS={inbox:viewInbox,support:viewSupport,payouts:viewPayouts,settings:viewSettings,off:viewOff,payacc:viewPayacc,home:viewHome,users:viewUsers,doctors:viewDoctors,changes:viewChanges,codes:viewCodes,topups:viewTopups,appts:viewAppts,audit:viewAudit,logins:viewLogins,mine:viewMine,dappts:viewDappts};
+async function viewKb(){
+ const rows=await sel(sb.from('faq_kb').select('*').order('sort').order('id'));
+ const card=r=>`<form class="card" data-f="kbsave" data-id="${r.id}"><div class="row" style="align-items:center"><b>#${r.id}</b> <span class="tag ${r.active?'ok':'wait'}">${r.active?T('مفعّل','Active'):T('متوقف','Off')}</span></div>
+ <label>${T('السؤال (عربي)','Question (Arabic)')}<input name="q_ar" value="${esc(r.q_ar)}" required maxlength="300"></label>
+ <label>${T('الجواب (عربي)','Answer (Arabic)')}<textarea name="a_ar" rows="3" required maxlength="1500">${esc(r.a_ar)}</textarea></label>
+ <label>${T('السؤال (إنجليزي)','Question (English)')}<input name="q_en" value="${esc(r.q_en)}" maxlength="300"></label>
+ <label>${T('الجواب (إنجليزي)','Answer (English)')}<textarea name="a_en" rows="2" maxlength="1500">${esc(r.a_en)}</textarea></label>
+ <div class="row"><label style="flex:0 0 110px">${T('الترتيب','Order')}<input name="sort" type="number" value="${r.sort}"></label><button class="btn sm">${T('حفظ','Save')}</button><button type="button" class="btn line sm" data-a="kbtog" data-id="${r.id}" data-on="${r.active?1:0}">${r.active?T('إيقاف','Turn off'):T('تفعيل','Turn on')}</button><button type="button" class="btn line sm" data-a="kbdel" data-id="${r.id}">${T('حذف','Delete')}</button></div></form>`;
+ return `<h2>${T('معرفة المساعد الآلي','Assistant knowledge')}</h2><p class="hint">${T('المساعد الآلي يجيب مرضاك عن الأسئلة الإدارية فقط، ومن هذه القائمة وحدها. إن لم يجد الجواب هنا يحوّل السؤال إلى فريق الدعم. اكتب هنا الأسعار والمواعيد والسياسات كما تريدها بالضبط، ولا تضع نصائح طبية. راجع كل جواب قبل تفعيله.','The automated assistant answers patients\' administrative questions only, from this list alone. If the answer is not here it hands the question to the support team. Write prices, hours and policies exactly as you want them said; no medical advice. Review every answer before turning it on.')}</p>
+ <form class="card" data-f="kbadd"><h3 style="margin:0 0 6px">${T('إضافة سؤال وجواب','Add a question and answer')}</h3>
+ <label>${T('السؤال (عربي)','Question (Arabic)')}<input name="q_ar" required maxlength="300"></label>
+ <label>${T('الجواب (عربي)','Answer (Arabic)')}<textarea name="a_ar" rows="3" required maxlength="1500"></textarea></label>
+ <label>${T('السؤال (إنجليزي، اختياري)','Question (English, optional)')}<input name="q_en" maxlength="300"></label>
+ <label>${T('الجواب (إنجليزي، اختياري)','Answer (English, optional)')}<textarea name="a_en" rows="2" maxlength="1500"></textarea></label>
+ <div class="row"><button class="btn sm">${T('إضافة','Add')}</button></div></form>`+(rows.map(card).join('')||`<div class="card hint">${T('القائمة فارغة.','The list is empty.')}</div>`)}
+async function viewBotlog(){
+ const rs=await sel(sb.from('bot_log').select('id,at,user_id,lang,q,a,intent,flagged,handoff,ticket_ref').order('at',{ascending:false}).limit(200));
+ const ids=[...new Set(rs.map(r=>r.user_id).filter(Boolean))];
+ const us=ids.length?await sel(sb.from('profiles').select('id,full_name,email,phone').in('id',ids)):[];
+ const nm=id=>{if(!id)return T('زائر','Guest');const u=us.find(x=>x.id===id);return u?(u.full_name||u.email||u.phone||'—'):'—'};
+ const IT={faq:['تم الرد','Answered'],smalltalk:['تحية','Greeting'],medical:['سؤال طبي','Medical'],handoff:['تحويل للدعم','Handoff'],crisis:['خطر','Crisis'],crisis_model:['خطر','Crisis'],error:['خطأ','Error']};
+ const fl=rs.filter(r=>r.flagged);
+ return `<h2>${T('محادثات المساعد الآلي','Assistant chats')}</h2><p class="hint">${T('آخر 200 رسالة. الأرقام والبريد محذوفة من النصوص المخزّنة. تُحذف السجلات تلقائياً بعد 90 يوماً تقريباً. الرسائل المعلّمة بالأحمر قد تدل على خطر، وتُفتح لها تذكرة عاجلة تلقائياً إن كان صاحبها مسجّلاً.','Last 200 messages. Phone numbers and emails are stripped from stored text. Records are deleted automatically after about 90 days. Rows marked red may indicate danger; an urgent ticket is opened automatically when the user is signed in.')}</p>
+ ${fl.length?`<div class="card" style="border:1px solid #d64545"><b style="color:#d64545">${T('تحتاج متابعة','Needs follow-up')}: ${fl.length}</b></div>`:''}
+ <div class="card tw"><table><tr><th>${T('الوقت','Time')}</th><th>${T('المستخدم','User')}</th><th>${T('النوع','Type')}</th><th>${T('السؤال','Question')}</th><th>${T('الرد','Reply')}</th></tr>${rs.map(r=>`<tr${r.flagged?' style="background:#fdecec"':''}><td>${fmtD(r.at)}</td><td>${esc(nm(r.user_id))}</td><td>${esc(T(...(IT[r.intent]||[r.intent||'—',r.intent||'—'])))}${r.ticket_ref?`<br><span class="hint ltr">${esc(r.ticket_ref)}</span>`:''}</td><td style="white-space:pre-wrap">${esc(r.q)}</td><td style="white-space:pre-wrap">${esc(r.a)}</td></tr>`).join('')||`<tr><td colspan="5" class="hint">—</td></tr>`}</table></div>`}
+const VIEWS={inbox:viewInbox,support:viewSupport,payouts:viewPayouts,settings:viewSettings,off:viewOff,payacc:viewPayacc,home:viewHome,users:viewUsers,doctors:viewDoctors,changes:viewChanges,codes:viewCodes,topups:viewTopups,appts:viewAppts,audit:viewAudit,logins:viewLogins,kb:viewKb,botlog:viewBotlog,mine:viewMine,dappts:viewDappts};
 
 /* mobile helpers: label table cells for stacked-card layout, keep active tab visible */
 function mob(){try{app.querySelectorAll('table').forEach(t=>{const rows=[...t.querySelectorAll('tr')];const hr=rows.find(r=>r.querySelector('th'));const hs=hr?[...hr.children].map(h=>h.textContent.trim()):[];rows.forEach(r=>{if(r.querySelector('th')){r.classList.add('hd');return}const c=[...r.children];c.forEach((x,i)=>x.setAttribute('data-l',c.length===1?'':(hs[i]||'')))})});app.querySelectorAll('input[title]').forEach(i=>{if(!i.placeholder)i.placeholder=i.title});const on=app.querySelector('nav button.on');if(on&&on.scrollIntoView)on.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
@@ -329,6 +354,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  if(a==='paydoc'){if(!confirm(T('تحويل '+b.dataset.v+' د.ل إلى ','Pay out '+b.dataset.v+' LYD to ')+b.dataset.n+'؟'))return;return run(()=>rpc('pay_doctor',{p_doctor:+id}),T('تم تسجيل التحويل','Payout recorded'))}
  if(a==='dpa'){return run(()=>rpc('decide_payout_account',{p_doctor:+id,p_approve:b.dataset.ok==='1'}),T('تم','Done'))}
  if(a==='deloff'){e.preventDefault();return run(async()=>{const r=await sb.from('doctor_off_days').delete().eq('doctor_id',DOCROW.id).eq('day',b.dataset.day);if(r.error)throw r.error},T('تم حذف الإجازة','Day off removed'))}
+ if(a==='kbtog'){return run(async()=>{const r=await sb.from('faq_kb').update({active:b.dataset.on!=='1',updated_at:new Date().toISOString()}).eq('id',+id).select('id');if(r.error)throw r.error;if(!r.data.length)throw new Error('FORBIDDEN')})}
+ if(a==='kbdel'){if(!confirm(T('حذف هذا السؤال نهائياً؟','Delete this question permanently?')))return;return run(async()=>{const r=await sb.from('faq_kb').delete().eq('id',+id).select('id');if(r.error)throw r.error;if(!r.data.length)throw new Error('FORBIDDEN')},T('تم الحذف','Deleted'))}
  if(a==='paid'){return run(()=>rpc('set_web_payment',{p_invoice:b.dataset.inv,p_status:'paid'}),T('تم تسجيل الدفع','Marked as paid'))}
 });
 document.addEventListener('change',e=>{const s=e.target;if(s.dataset&&s.dataset.a==='rqs'){run(()=>rpc('set_booking_request_status',{p_id:+s.dataset.id,p_status:s.value}));return}if(s.dataset&&s.dataset.a==='role'){run(()=>rpc('admin_set_role',{p_user:s.dataset.id,p_role:s.value}),T('تم تغيير الدور','Role changed'))}});
@@ -336,6 +363,8 @@ document.addEventListener('submit',async e=>{const f=e.target,fid=f.getAttribute
  if(fid==='lf')return;e.preventDefault();
 
  if(f.dataset.f==='docfin'){return run(async()=>{const r=await sb.from('doctors').update({fee:+fd.fee,commission:+fd.commission}).eq('id',+f.dataset.id).select('id');if(r.error)throw r.error;if(!r.data.length)throw new Error('FORBIDDEN')},T('تم حفظ السعر والعمولة','Fee and commission saved'))}
+ if(f.dataset.f==='kbadd'){return run(async()=>{const r=await sb.from('faq_kb').insert({q_ar:fd.q_ar.trim(),a_ar:fd.a_ar.trim(),q_en:(fd.q_en||'').trim(),a_en:(fd.a_en||'').trim(),sort:999,active:false}).select('id');if(r.error)throw r.error},T('أُضيف الجواب وهو متوقف حتى تفعّله بعد المراجعة','Added as OFF; turn it on after reviewing it'))}
+ if(f.dataset.f==='kbsave'){return run(async()=>{const r=await sb.from('faq_kb').update({q_ar:fd.q_ar.trim(),a_ar:fd.a_ar.trim(),q_en:(fd.q_en||'').trim(),a_en:(fd.a_en||'').trim(),sort:+fd.sort||0,updated_at:new Date().toISOString()}).eq('id',+f.dataset.id).select('id');if(r.error)throw r.error;if(!r.data.length)throw new Error('FORBIDDEN')},T('تم الحفظ','Saved'))}
  if(f.dataset.f==='reply'){return run(()=>rpc('reply_ticket',{p_id:+f.dataset.id,p_body:fd.body,p_resolve:!!fd.res}),T('أُرسل الرد','Reply sent'))}
  if(fid==='st'){return run(async()=>{const v={service_fee:+fd.service_fee,default_commission:+fd.default_commission,cancel_window_hours:+fd.cancel_window_hours,sos_number:String(fd.sos_number||'').trim(),enabled_payment_methods:String(fd.enabled_payment_methods||'').split(',').map(x=>x.trim()).filter(Boolean).map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<=14)};if(!v.enabled_payment_methods.length)throw new Error('BAD_INPUT');for(const k of Object.keys(v)){const r=await sb.from('app_settings').update({value:v[k]}).eq('key',k).select('key');if(r.error)throw r.error}},T('تم حفظ الإعدادات','Settings saved'))}
  if(fid==='of'){return run(async()=>{const r=await sb.from('doctor_off_days').insert({doctor_id:DOCROW.id,day:fd.day});if(r.error)throw r.error},T('أُضيف يوم الإجازة','Day off added'))}
