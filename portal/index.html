@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>بوابة رواء — Rawaa Portal</title>
 <link rel="icon" href="../img/favicon.png">
@@ -42,7 +42,44 @@ table{width:100%;border-collapse:collapse}th,td{padding:9px 8px;border-bottom:1p
 .hint{color:var(--mut);font-size:12px}.ltr{direction:ltr;text-align:left}
 .diff{font-size:13px;line-height:1.9}.diff s{color:var(--mut)}.diff b{color:var(--navy)}
 .days{display:flex;gap:8px;flex-wrap:wrap}.days label{display:flex;align-items:center;gap:5px;margin:0;font-weight:500}.days input{width:auto;margin:0}
-@media(max-width:760px){.wrap{grid-template-columns:1fr}nav{flex-direction:row;overflow:auto;border-inline-end:0;border-bottom:1px solid var(--line)}nav button{white-space:nowrap}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent;overflow-wrap:anywhere}
+td,th{overflow-wrap:break-word}
+@media(max-width:760px){
+ body{font-size:15px}
+ header{position:static;flex-wrap:wrap;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+ header img{height:28px}
+ header .who{order:9;flex:1 0 100%;min-width:0;font-size:13px;display:flex;align-items:center;gap:8px}
+ header .who .role{flex:0 0 auto}
+ .wrap{display:block;min-height:0}
+ nav{position:sticky;top:0;z-index:6;flex-direction:row;gap:6px;overflow-x:auto;overflow-y:hidden;padding:8px 12px;border-inline-end:0;border-bottom:1px solid var(--line);scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+ nav::-webkit-scrollbar{display:none}
+ nav button{flex:0 0 auto;white-space:nowrap;padding:8px 14px;border:1.5px solid var(--line);border-radius:99px;font-size:13px;scroll-snap-align:center}
+ nav button.on{border-color:var(--navy)}
+ main{padding:12px 12px calc(28px + env(safe-area-inset-bottom));max-width:none}
+ h2{font-size:19px}
+ .card{padding:14px;border-radius:14px;margin-bottom:12px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .kpi{padding:12px}.kpi b{font-size:21px}
+ input,select,textarea{font-size:16px;padding:11px 12px}
+ .btn{min-height:42px;padding:10px 16px}.btn.sm{min-height:36px;padding:7px 12px}
+ .row{gap:8px}.row>*{flex:1 1 100%;min-width:0}.row>.btn{flex:1 1 100%}
+ .card.tw{padding:0;background:none;border:0;box-shadow:none;overflow:visible}
+ .tw{overflow:visible}
+ main table,main tbody{display:block;width:100%}
+ main tr.hd{display:none}
+ main tr{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 12px;margin-bottom:10px;box-shadow:0 4px 14px rgba(20,52,99,.05)}
+ main td{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);text-align:end}
+ main td:last-child{border-bottom:0}
+ main td::before{content:attr(data-l);flex:0 0 34%;max-width:40%;text-align:start;color:var(--mut);font-size:12px;font-weight:600}
+ main td[data-l=""]{justify-content:flex-start;flex-wrap:wrap;text-align:start}
+ main td[data-l=""]::before{display:none}
+ main td select,main td input{width:auto;max-width:62%}
+ .codes pre{font-size:13px}
+ .login{margin:5vh auto}
+ .days{gap:6px}.days label{padding:6px 10px;border:1.5px solid var(--line);border-radius:99px}
+}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
 
 /* watermark: شعار رواء كخلفية شفافة (غيّر opacity للتحكم بالشدة) */
 body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;background:url(../img/watermark.webp) center 55%/min(80vmin,640px) no-repeat;opacity:.06;mix-blend-mode:multiply}
@@ -221,13 +258,15 @@ async function viewPayacc(){
 
 const VIEWS={inbox:viewInbox,support:viewSupport,payouts:viewPayouts,settings:viewSettings,off:viewOff,payacc:viewPayacc,home:viewHome,users:viewUsers,doctors:viewDoctors,changes:viewChanges,codes:viewCodes,topups:viewTopups,appts:viewAppts,audit:viewAudit,mine:viewMine,dappts:viewDappts};
 
+/* mobile helpers: label table cells for stacked-card layout, keep active tab visible */
+function mob(){try{app.querySelectorAll('table').forEach(t=>{const rows=[...t.querySelectorAll('tr')];const hr=rows.find(r=>r.querySelector('th'));const hs=hr?[...hr.children].map(h=>h.textContent.trim()):[];rows.forEach(r=>{if(r.querySelector('th')){r.classList.add('hd');return}const c=[...r.children];c.forEach((x,i)=>x.setAttribute('data-l',c.length===1?'':(hs[i]||'')))})});app.querySelectorAll('input[title]').forEach(i=>{if(!i.placeholder)i.placeholder=i.title});const on=app.querySelector('nav button.on');if(on&&on.scrollIntoView)on.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
 async function render(){
  const tabs=TABS[PROF.role]||[];
  if(!tabs.length){app.innerHTML=shell(`<div class="card"><h2>${T('هذه البوابة للإدارة والأطباء','This portal is for staff and doctors')}</h2><p>${T('حساب المريض يُستخدم من تطبيق رواء.','Patient accounts use the Rawaa app.')}</p><a class="btn or" href="../app/">${T('فتح التطبيق','Open the app')}</a></div>`);return}
  if(!tabs.some(t=>t[0]===TAB))TAB=tabs[0][0];
  app.innerHTML=shell('<div class="card hint">…</div>');
  let html;try{if(PROF.role==='admin'&&TAB!=='changes'&&window.__pend===undefined)await sel(sb.from('doctor_change_requests').select('id').eq('status','pending')).then(r=>window.__pend=r.length);html=await VIEWS[TAB]()}catch(e){html=`<div class="msg bad">${esc(eT(e))}</div>`}
- app.innerHTML=shell(html);MSG=null}
+ app.innerHTML=shell(html);MSG=null;mob()}
 
 /* ---------- actions ---------- */
 async function run(f,okMsg,after){try{const r=await f();if(okMsg)say(okMsg);if(after)await after(r)}catch(e){say(eT(e),1)}await render()}
