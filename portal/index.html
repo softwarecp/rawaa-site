@@ -55,7 +55,7 @@ body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;b
 <script>if(!window.supabase||!window.supabase.createClient)document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"><\/script>')</script>
 <script>
 (()=>{
-const CFG=window.RW_CFG||(window.RW_SITE?{url:window.RW_SITE.supabaseUrl,key:window.RW_SITE.supabaseKey}:{}),$=s=>document.querySelector(s);
+const CFG=window.RW_CFG||(window.RW_SITE?{url:window.RW_SITE.supabaseUrl,key:window.RW_SITE.supabaseKey}:{url:'https://tqzfjpqzjwydfurhwopb.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRxemZqcHF6and5ZGZ1cmh3b3BiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NDc0NjMsImV4cCI6MjExMjEyMzQ2M30.aSF2MKXXa-KaOBCH3sa30noPyFV5tpoWNqyjAGe1FPI'}),$=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let L=localStorage.getItem('rwp_l')||'ar';
 const T=(a,e)=>L==='ar'?a:e;
