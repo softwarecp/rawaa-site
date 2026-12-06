@@ -4830,6 +4830,7 @@ const run=()=>{if(busy)return;busy=1;try{fix(document.body)}finally{busy=0}};new
  const _r=window.render;if(typeof _r==='function'){window.render=function(){_r.apply(this,arguments);if(document.getElementById('ins14')){const f=!dp;show(f)}row()}}
  window.addEventListener('load',()=>{
   row();
+  try{if(/[?&]install=1/.test(location.search)&&!standalone())setTimeout(()=>{if(!document.getElementById('ins14'))show(!dp)},900)}catch(e){}
   if(!standalone()&&!dismissed()&&(iOS||android)){setTimeout(()=>{if(!dp&&!document.getElementById('ins14')&&!dismissed())show(true)},3500)}
   try{const g=new URLSearchParams(location.search).get('go');if(g!==null&&g!==''&&!isNaN(+g)&&typeof go==='function')setTimeout(()=>go(+g),350)}catch(e){}
   if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
