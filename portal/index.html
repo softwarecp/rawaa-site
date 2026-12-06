@@ -52,14 +52,15 @@ body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;b
 <div id="app"></div>
 <script src="../config.js"></script>
 <script src="../lib/supabase.js"></script>
+<script>if(!window.supabase||!window.supabase.createClient)document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"><\/script>')</script>
 <script>
 (()=>{
-const CFG=window.RW_CFG||{},$=s=>document.querySelector(s);
+const CFG=window.RW_CFG||(window.RW_SITE?{url:window.RW_SITE.supabaseUrl,key:window.RW_SITE.supabaseKey}:{}),$=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let L=localStorage.getItem('rwp_l')||'ar';
 const T=(a,e)=>L==='ar'?a:e;
 const app=$('#app');
-if(!CFG.url||!CFG.key||!window.supabase){app.innerHTML='<div class="login"><div class="card"><h2>الإعدادات ناقصة</h2><p class="hint">ضع رابط مشروع Supabase والمفتاح العلني في config.js.</p></div></div>';return}
+if(!CFG.url||!CFG.key||!window.supabase){const miss=[!CFG.url||!CFG.key?'config.js (../config.js)':'',!window.supabase?'lib/supabase.js':''].filter(Boolean).join(' + ');app.innerHTML='<div class="login"><div class="card"><h2>تعذّر تحميل ملفات البوابة</h2><p class="hint">الملف الناقص: '+miss+'. حدّث الصفحة بقوة (Ctrl+F5) وتأكد أن مجلد portal/ داخل نفس الموقع مع config.js و lib/.</p></div></div>';return}
 const sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true}});
 let ME=null,PROF=null,TAB='',MSG=null,CODES=[],DOCROW=null;
 const ROLE={admin:['المدير','Administrator'],finance:['المالية','Finance'],support:['الدعم','Support'],doctor:['طبيب','Doctor'],patient:['مريض','Patient']};
