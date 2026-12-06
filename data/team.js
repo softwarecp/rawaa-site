@@ -266,6 +266,53 @@ window.RW_TEAM={
     ]
    ],
    "img": "img/team/d4.jpg"
+  },
+  {
+   "id": 5,
+   "ar": "د. ندى مهران",
+   "en": "Dr. Nada Mehran",
+   "rar": "أخصائية صحة نفسية — إرشاد تربوي وأسري",
+   "ren": "Mental Health Specialist — Educational & Family Counselling",
+   "fee": 0,
+   "rate": 0,
+   "cnt": 0,
+   "sp": [
+    [
+     "الإرشاد التربوي والأسري",
+     "Educational & family counselling"
+    ],
+    [
+     "العنف الأسري والتنمر",
+     "Domestic violence & bullying"
+    ],
+    [
+     "الصحة النفسية",
+     "Mental health"
+    ]
+   ],
+   "about": [
+    "أخصائية نفسية ومعالجة في الصحة النفسية، حاصلة على الماجستير، وباحثة في علم النفس في مجال العنف الأسري والتنمر. خبرة 4 سنوات في الطب النفسي.",
+    "Psychologist and mental health therapist with a master degree, and a researcher in psychology focusing on domestic violence and bullying. 4 years of experience in psychiatry."
+   ],
+   "cred": [
+    [
+     "ماجستير — جامعة ستانفورد البريطانية، أكاديمية القاهرة",
+     "Master degree — Stanford British University, Cairo Academy"
+    ],
+    [
+     "أخصائية نفسية في الإرشاد التربوي والأسري ومعالجة في الصحة النفسية",
+     "Psychologist in educational and family counselling; mental health therapist"
+    ],
+    [
+     "باحثة في علم النفس: العنف الأسري والتنمر",
+     "Researcher in psychology: domestic violence and bullying"
+    ],
+    [
+     "خبرة 4 سنوات في الطب النفسي",
+     "4 years of experience in psychiatry"
+    ]
+   ],
+   "img": "img/team/d5.jpg"
   }
  ]
 };
