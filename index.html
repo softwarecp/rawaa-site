@@ -336,7 +336,7 @@ $('#lc').onsubmit=async e=>{e.preventDefault();const u=$('#lu').value.trim(),p=$
   const pr=await fetch(base+'/rest/v1/profiles?select=role&id=eq.'+encodeURIComponent(s.user.id),{headers:H}).then(x=>x.ok?x.json():[]).catch(()=>[]);
   const role=pr[0]&&pr[0].role,okRole=LG.role==='admin'?['admin','finance','support'].includes(role):role===LG.role;
   const staff=LG.role!=='patient'&&okRole;
-  if(staff){try{localStorage.setItem('sb-'+new URL(base).hostname.split('.')[0]+'-auth-token',JSON.stringify(s))}catch(_){}}else fetch(base+'/auth/v1/logout?scope=local',{method:'POST',headers:H}).catch(()=>{});
+  if(staff){try{localStorage.setItem('rwp_act',String(Date.now()))}catch(_){}try{localStorage.setItem('sb-'+new URL(base).hostname.split('.')[0]+'-auth-token',JSON.stringify(s))}catch(_){}}else fetch(base+'/auth/v1/logout?scope=local',{method:'POST',headers:H}).catch(()=>{});
   if(!okRole){lgMsg(T('هذا الحساب ليس حساب '+({patient:'مريض',doctor:'طبيب',admin:'مسؤول'})[LG.role]+'. اختر الصفة الصحيحة.','This account is not a '+LG.role+' account. Pick the right role.'));return}
   fetch(base+'/functions/v1/log-login',{method:'POST',keepalive:true,headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({src:'site'})}).catch(()=>{});
   location.href=lgDest(u)}

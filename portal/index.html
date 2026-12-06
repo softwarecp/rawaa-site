@@ -154,11 +154,11 @@ function loginView(err){
  $('#lf').onsubmit=async e=>{e.preventDefault();const b=$('#lb');b.disabled=true;b.textContent='…';
   const {error}=await sb.auth.signInWithPassword({email:loginEmail($('#lu').value),password:$('#lp').value});
   if(error){loginView(T('بيانات الدخول غير صحيحة.','Wrong login details.'));return}
-  logLogin();
+  touch();logLogin();
   try{if(BS&&$('#lr')&&$('#lr').checked)BS.B.save($('#lu').value.trim(),$('#lp').value)}catch(e){}
   await boot()};
  if(BS&&BS.has&&!window.__bioAuto&&!err){window.__bioAuto=1;setTimeout(()=>{try{BS.B.unlock()}catch(e){}},350)}}
-window.__bioOk=async(u,p)=>{const {error}=await sb.auth.signInWithPassword({email:loginEmail(u),password:p});if(error){try{window.RawaaApp.clear()}catch(e){}loginView(T('كلمة المرور المحفوظة لم تعد صالحة. سجّل الدخول وفعّل البصمة من جديد.','The saved password is no longer valid. Sign in and enable fingerprint again.'));return}logLogin();await boot()};
+window.__bioOk=async(u,p)=>{const {error}=await sb.auth.signInWithPassword({email:loginEmail(u),password:p});if(error){try{window.RawaaApp.clear()}catch(e){}loginView(T('كلمة المرور المحفوظة لم تعد صالحة. سجّل الدخول وفعّل البصمة من جديد.','The saved password is no longer valid. Sign in and enable fingerprint again.'));return}touch();logLogin();await boot()};
 window.__bioErr=()=>loginView(T('تعذّر استخدام البصمة. سجّل الدخول بكلمة المرور وفعّل البصمة من جديد.','Fingerprint unavailable. Sign in with your password and enable it again.'));
 window.__bioSaved=()=>{say(T('تم تفعيل الدخول بالبصمة على هذا الجهاز.','Fingerprint login enabled on this device.'));if(PROF)render()};
 
@@ -354,9 +354,18 @@ document.addEventListener('submit',async e=>{const f=e.target,fid=f.getAttribute
 });
 
 /* ---------- boot ---------- */
+/* ---------- auto sign-out after 5 minutes without activity ---------- */
+const IDLE_MS=5*60*1000,AK='rwp_act';let lastAct=+localStorage.getItem(AK)||0;
+function touch(){lastAct=Date.now();try{localStorage.setItem(AK,String(lastAct))}catch(e){}}
+const markAct=()=>{if(Date.now()-lastAct>1000)touch()};
+['pointerdown','keydown','touchstart','scroll','wheel','input'].forEach(ev=>addEventListener(ev,markAct,{passive:true,capture:true}));
+async function idleOut(){try{await sb.auth.signOut({scope:'local'})}catch(e){}ME=PROF=null;window.__bioAuto=1;loginView(T('تم تسجيل خروجك بعد 5 دقائق دون نشاط. سجّل الدخول من جديد.','You were signed out after 5 minutes of inactivity. Please sign in again.'))}
+async function idleChk(){if(!ME||!PROF||REC)return;let a=lastAct;try{a=Math.max(a,+localStorage.getItem(AK)||0)}catch(e){}if(a&&Date.now()-a>IDLE_MS)await idleOut()}
+setInterval(idleChk,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)idleChk()});
 async function boot(){
  const {data}=await sb.auth.getSession();
  if(!data.session){return loginView()}
+ try{const a=+localStorage.getItem(AK)||0;if(a&&Date.now()-a>IDLE_MS){await sb.auth.signOut({scope:'local'});window.__bioAuto=1;return loginView(T('انتهت الجلسة بعد 5 دقائق دون نشاط. سجّل الدخول من جديد.','Session ended after 5 minutes of inactivity. Please sign in again.'))}}catch(e){}
  ME=data.session.user;
  const {data:p,error}=await sb.from('profiles').select('id,role,full_name,email').eq('id',ME.id).single();
  if(error||!p){await sb.auth.signOut({scope:'local'});return loginView(T('تعذّر قراءة الحساب.','Could not read the account.'))}

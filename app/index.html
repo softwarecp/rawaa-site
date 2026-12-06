@@ -4023,7 +4023,7 @@ async function pullDevs(){if(!SB||!ME)return;const{data}=await SB.from('devices'
 async function regDevice(){if(!SB||!ME)return;const t=thisDev();
  if(DEVID){const{error}=await SB.from('devices').update({last_seen:new Date().toISOString(),label:t.n}).eq('id',DEVID);if(!error)return}
  const{data}=await SB.from('devices').insert({user_id:ME.id,label:t.n,city:cityN(ACC.city)}).select().single();if(data){DEVID=data.id;LS15('rwdev',DEVID)}}
-async function afterLogin(session){ME=session.user;guest=0;LGERR=0;try{SB.functions.invoke('log-login',{body:{src:'app'}}).catch(()=>{})}catch(_){}await pullProfile();pay=ACC.pm;await Promise.all([pullApps(),regDevice()]);pullDevs()}
+async function afterLogin(session){ME=session.user;guest=0;LGERR=0;try{localStorage.setItem('rw_act',String(Date.now()))}catch(_){}try{SB.functions.invoke('log-login',{body:{src:'app'}}).catch(()=>{})}catch(_){}await pullProfile();pay=ACC.pm;await Promise.all([pullApps(),regDevice()]);pullDevs()}
 function clearLocal(){ME=null;LIVEAPP=[];LIVETK=null;DEV=[];NEWB.length=0;const k=ACC0();Object.keys(k).forEach(x=>ACC[x]=k[x]);Object.assign(ACC,{name:'مستخدم',ne:'User',phone:'',code:'—',wal:0,pm:1,pass:''});syncA()}
 
 /* ---- server sync of profile edits ---- */
@@ -4113,6 +4113,16 @@ function hookLogin(){const _x=xClick;xClick=function(t){
    if(!okPh(ph)){LGERR=1;xR10();return true}
    SB.auth.signInWithPassword({email:ph+'@users.rawwa.ly',password:pw}).then(async r=>{if(r.error||!r.data.session){LGERR=1;xR10();return}await afterLogin(r.data.session);go(1)});return true}
   return _x(t)}}
+
+/* ---- auto sign-out after 5 minutes without activity (live accounts only) ---- */
+(function(){const LIM=5*60*1000,K='rw_act';let last=+localStorage.getItem(K)||0;
+ const mark=()=>{const n=Date.now();if(n-last>1000){last=n;try{localStorage.setItem(K,String(n))}catch(e){}}};
+ ['pointerdown','keydown','touchstart','scroll','wheel','input'].forEach(ev=>addEventListener(ev,mark,{passive:true,capture:true}));
+ let busy=0;
+ async function chk(){if(busy||!window.RW_LIVE||typeof ME==='undefined'||!ME)return;let t=last;try{t=Math.max(t,+localStorage.getItem(K)||0)}catch(e){}
+  if(t&&Date.now()-t>LIM){busy=1;try{await W.dologout()}catch(e){}setTimeout(()=>{try{toast15(tr('تم تسجيل خروجك بعد 5 دقائق دون نشاط.','You were signed out after 5 minutes of inactivity.'),1)}catch(e){}busy=0},400)}}
+ setInterval(chk,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setTimeout(chk,2000);setTimeout(chk,5000);
+})();
 
 /* ---- wiring ---- */
 function hookGo(){const _g=go;go=function(n){
