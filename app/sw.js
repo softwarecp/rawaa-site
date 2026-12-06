@@ -1,5 +1,5 @@
 /* Rawaa service worker — offline-first app shell */
-const V='rawaa-v13';
+const V='rawaa-v14';
 const SHELL=['./','index.html','watermark.webp','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/favicon-32.png','fonts/0d5c8bf746.woff2','fonts/106e7890fb.woff2','fonts/27e6612f40.woff2','fonts/39be73fb4a.woff2','fonts/4b9fe9de15.woff2','fonts/512096345f.woff2','fonts/5d42876fdf.woff2','fonts/60476d985a.woff2','fonts/9b492f0308.woff2','fonts/ad3f1f0bd7.woff2','fonts/af9642d59f.woff2','fonts/ef8a93b169.woff2','fonts/f092ff05cd.woff2','fonts/f98e53b455.woff2','fonts/fdcf69f950.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

@@ -499,6 +499,7 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
  .phone{width:400px!important;height:min(860px,calc(100dvh - 40px))!important;border-radius:38px!important;padding:8px!important;background:#10294f!important;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px #24324a!important;margin:0 auto!important}
  .scr{border-radius:30px!important}}
 
+.dcbox22{margin-top:6px}.dcr22 b[dir=ltr]{letter-spacing:.5px}.dcl22{margin:0 0 12px}.dcl22 small{display:block;color:#5b6678;font-size:12px;margin-bottom:6px}.dcl22 div{display:flex;flex-wrap:wrap;gap:6px}.dcc22{border:1.5px dashed #f28a0f;background:#fff6ea;color:#143463;border-radius:99px;padding:6px 12px;font:inherit;font-weight:700;font-size:12.5px}.dcc22.on{background:#f28a0f;color:#fff;border-style:solid}
 body:has(#p0.on)::after{display:none}
 /* watermark: شعار رواء كخلفية شفافة (غيّر opacity للتحكم بالشدة) */
 body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;background:url(watermark.webp) center 55%/min(80vmin,640px) no-repeat;opacity:.06;mix-blend-mode:multiply}
@@ -4595,6 +4596,28 @@ const HX21={
   F21.msg='';await load21()},
  copy:()=>{try{navigator.clipboard.writeText(F21.made.join('\n'));toast15(tr('تم النسخ','Copied'))}catch(e){}}};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-h21]');if(!b)return;const f=HX21[b.dataset.h21];if(f){e.preventDefault();e.stopPropagation();f(b)}},true);
+/* ---- v22: personal discount codes — save to the customer's wallet, use once, show status ---- */
+var MYD22=null,LOADING22=0,AT22=0;
+async function load22(){try{if(window.RW_LIVE&&ME){const{data,error}=await SB.rpc('my_discounts');if(error)throw error;MYD22=Array.isArray(data)?data:[]}
+ else{const c=JSON.parse(LS15('rwmd')||'[]');MYD22=c.map(k=>{const x=demoDisc21(k);return{code:k,percent:x?x.pct:0,status:x?'valid':'expired',expires_at:(x&&x.exp)||null}})}}catch(e){MYD22=MYD22||[]}AT22=Date.now()}
+const stale22=()=>MYD22===null||Date.now()-AT22>20000;
+const card22=()=>{const L22=MYD22||[],ST={valid:[tr('صالح','Valid'),'#1f9d55'],used:[tr('مستخدم','Used'),'#8a94a6'],expired:[tr('منتهي','Expired'),'#d64545']};
+ return `<div class="dcbox22"><p class="sh" style="margin-top:14px">${tr('أكواد الخصم','Discount codes')}</p><div class="vrow21"><input id="dc22" dir="ltr" placeholder="${tr('أدخل كود الخصم','Enter discount code')}" maxlength="24" autocomplete="off" autocapitalize="characters"><button type="button" data-h22="claim">${tr('تطبيق','Apply')}</button></div><p class="vm21">${tr('يُحفظ الكود في حسابك ويُستخدم مرة واحدة عند الحجز.','The code is saved to your account and can be used once when booking.')}</p>`
+ +(L22.length?L22.map(x=>`<div class="cr dcr22"><span><b dir="ltr">${esc14(x.code)}</b> · ${x.percent}%<small>${x.expires_at?tr('ينتهي','Expires')+' '+esc14(String(x.expires_at).slice(0,10)):tr('بلا تاريخ انتهاء','No expiry')}</small></span><b style="color:${ST[x.status][1]}">${ST[x.status][0]}</b></div>`).join(''):`<p class="sub" style="font-size:12px">${tr('لا توجد أكواد محفوظة بعد.','No saved codes yet.')}</p>`)+`</div>`};
+{const _p=SUBS.pay;SUBS.pay=()=>{const h=_p();if(stale22()&&!LOADING22){LOADING22=1;load22().then(()=>{LOADING22=0;try{keepScroll(sub15)}catch(e){}})}
+ const i=h.indexOf('<p class="sh">');return i<0?h+card22():h.slice(0,i)+card22()+h.slice(i)}}
+{const _f=fillPay;fillPay=function(){_f.apply(this,arguments);const box=$('#pays');if(!box)return;
+ if(stale22()){if(!LOADING22){LOADING22=1;load22().then(()=>{LOADING22=0;try{fillPay()}catch(e){}})}return}
+ const vs=MYD22.filter(x=>x.status==='valid');if(vs.length)box.insertAdjacentHTML('afterbegin',`<div class="dcl22"><small>${tr('أكوادك المحفوظة','Your saved codes')}</small><div>${vs.map(x=>`<button type="button" class="dcc22${VN21(DC21.code)===VN21(x.code)?' on':''}" data-h22="use" data-c="${esc14(x.code)}">${esc14(x.code)} · ${x.percent}%</button>`).join('')}</div></div>`)}}
+if(typeof ERRM==='object'){ERRM.DISCOUNT_USED=['استخدمت هذا الكود من قبل.','You have already used this code.']}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-h22]');if(!b)return;e.preventDefault();e.stopPropagation();
+ if(b.dataset.h22==='use'){DC21.code=b.dataset.c;DC21.res=null;dchk21();return}
+ if(b.dataset.h22==='claim'){const c=VN21(($('#dc22')||{}).value);if(c.length<4){toast15(tr('أدخل كود الخصم.','Enter the discount code.'));return}
+  try{if(window.RW_LIVE&&ME){const{error}=await SB.rpc('claim_discount',{p_code:c});if(error)throw error}
+   else{if(!demoDisc21(c))throw new Error('DISCOUNT_INVALID');const a=JSON.parse(LS15('rwmd')||'[]');if(!a.includes(c)){a.push(c);LS15('rwmd',JSON.stringify(a))}}
+   toast15(tr('تم حفظ الكود في حسابك.','Code saved to your account.'))}catch(err){toast15(errT(err))}
+  MYD22=null;await load22();try{keepScroll(sub15)}catch(x){}}},true);
+
 
 }
 }
