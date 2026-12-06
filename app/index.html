@@ -4078,8 +4078,8 @@ const LIVEW={
  async dodelete(){if(!ME)return ORIG.dodelete.call(this);
   const r=FD.reason>=0?DR15[FD.reason][0]:null,{error}=await SB.rpc('delete_my_account',{p_reason:r});
   if(error){toast15(errT(error),1);return}
-  try{await SB.auth.signOut()}catch(e){}LS15('rwdev',null);DEVID='';clearLocal();LS15('rw15',null);un='';pw='';guest=0;LOCKED=false;SUB='deleted';BACK=0;go(17)},
- async dologout(){if(ME){try{await SB.auth.signOut()}catch(e){}clearLocal()}return ORIG.dologout.call(this)},
+  try{await SB.auth.signOut({scope:'local'})}catch(e){}LS15('rwdev',null);DEVID='';clearLocal();LS15('rw15',null);un='';pw='';guest=0;LOCKED=false;SUB='deleted';BACK=0;go(17)},
+ async dologout(){if(ME){try{await SB.auth.signOut({scope:'local'})}catch(e){}clearLocal()}return ORIG.dologout.call(this)},
  cfsend(){const snap={doc:CF.doc,cat:CF.cat,txt:CF.txt,anon:CF.anon,date:CF.date};ORIG.cfsend.call(this);
   if(ME&&CF.sent){const id=DOCID[snap.doc];if(id)SB.rpc('submit_complaint',{p_doctor:id,p_cat:snap.cat,p_text:snap.txt,p_anon:!!snap.anon,p_date:snap.date||null}).then(r=>{if(r.error)toast15(errT(r.error),1);else if(r.data&&r.data.ref){CF.sent=r.data.ref;comp16()}})}},
  ctsend(){const cat=FD.cat,msg=(FD.msg||'').trim();ORIG.ctsend.call(this);

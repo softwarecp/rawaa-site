@@ -50,8 +50,8 @@ body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;b
 </head>
 <body>
 <div id="app"></div>
-<script src="../config.js"></script>
-<script src="../lib/supabase.js"></script>
+<script src="../config.js?v=3"></script>
+<script src="../lib/supabase.js?v=3"></script>
 <script>if(!window.supabase||!window.supabase.createClient)document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"><\/script>')</script>
 <script>
 (()=>{
@@ -187,7 +187,7 @@ async function render(){
 async function run(f,okMsg,after){try{const r=await f();if(okMsg)say(okMsg);if(after)await after(r)}catch(e){say(eT(e),1)}await render()}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
  if(a==='lang'){L=L==='ar'?'en':'ar';localStorage.setItem('rwp_l',L);document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';return PROF?render():loginView()}
- if(a==='out'){await sb.auth.signOut();ME=PROF=null;return loginView()}
+ if(a==='out'){await sb.auth.signOut({scope:'local'});ME=PROF=null;return loginView()}
  if(a==='tab'){TAB=b.dataset.t;MSG=null;CODES=[];return render()}
  if(a==='copy'){try{await navigator.clipboard.writeText(CODES.join('\n'));say(T('تم النسخ','Copied'))}catch(x){}return render()}
  if(a==='deluser'){if(!confirm(T('حذف الحساب نهائياً؟ ','Delete this account permanently? ')+b.dataset.n))return;return run(()=>fn({action:'delete_user',user_id:id}),T('تم حذف الحساب','Account deleted'))}
@@ -220,7 +220,7 @@ async function boot(){
  if(!data.session){return loginView()}
  ME=data.session.user;
  const {data:p,error}=await sb.from('profiles').select('id,role,full_name,email').eq('id',ME.id).single();
- if(error||!p){await sb.auth.signOut();return loginView(T('تعذّر قراءة الحساب.','Could not read the account.'))}
+ if(error||!p){await sb.auth.signOut({scope:'local'});return loginView(T('تعذّر قراءة الحساب.','Could not read the account.'))}
  PROF=p;window.__pend=undefined;await render()}
 document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
 boot();
