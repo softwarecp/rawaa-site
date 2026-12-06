@@ -93,7 +93,13 @@ function openSig(onmsg){return new Promise(res=>{
  else res(local_sig(onmsg))})}
 function local_sig(onmsg){const bc=new BroadcastChannel('rawaa-call-'+room);bc.onmessage=e=>onmsg(e.data);return{send:m=>bc.postMessage(m),close:()=>bc.close(),live:false}}
 /* ---------- WebRTC (perfect negotiation) ---------- */
-const ICE=Q.get('ice')==='0'?[]:C.iceServers||[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}];
+let ICE=Q.get('ice')==='0'?[]:C.iceServers||[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}];
+/* TURN: short-lived credentials from edge function turn-creds (Cloudflare). Falls back to STUN only if unavailable. */
+async function loadTurn(){
+ if(Q.get('ice')==='0'||C.iceServers||!C.supabaseUrl||!C.supabaseKey)return;
+ try{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),4000);
+  const r=await fetch(C.supabaseUrl+'/functions/v1/turn-creds',{method:'POST',headers:{apikey:C.supabaseKey,Authorization:'Bearer '+C.supabaseKey,'Content-Type':'application/json'},body:'{}',signal:ac.signal});clearTimeout(t);
+  const d=await r.json();if(d&&Array.isArray(d.iceServers)&&d.iceServers.length)ICE=d.iceServers.concat(ICE.filter(x=>JSON.stringify(x.urls).indexOf('google')>-1))}catch(e){}}
 function newPC(){
  pc=new RTCPeerConnection({iceServers:ICE});window.__pc=pc;connected=false;
  if(local)local.getTracks().forEach(t=>pc.addTrack(t,local));
@@ -120,7 +126,7 @@ $('#join').onclick=async()=>{
  if(!local&&!confirm(T('لم نتمكن من الوصول للميكروفون. هل تريد الانضمام للاستماع فقط؟','Microphone is unavailable. Join as listen-only?')))return;
  const n=$('#nm').value.trim();if(!n){err(T('اكتب اسمك.','Enter your name.'));return}err('');
  $('#join').disabled=true;sessionStorage.setItem('rwn',n);
- sig=await openSig(m=>{chain=chain.then(()=>onmsg(m)).catch(()=>{})});newPC();
+ await loadTurn();sig=await openSig(m=>{chain=chain.then(()=>onmsg(m)).catch(()=>{})});newPC();
  $('#lobby').style.display='none';$('#call').style.display='block';const lv=$('#local');lv.srcObject=local;if(!local||!local.getVideoTracks().length)lv.style.display='none';setSt('wait');lang(L);
  hb=setInterval(()=>{if(!connected)sig.send({f:me,t:'hello',r:role})},1500);sig.send({f:me,t:'hello',r:role});
  if(!sig.live)$('#ws').textContent+=' '+T('(وضع التجربة: الطرفان في نفس المتصفح فقط. لربط جهازين فعّل Supabase في config.js.)','(Demo mode: both sides must be in the same browser. Enable Supabase in config.js to connect two devices.)');
