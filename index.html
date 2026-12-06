@@ -104,7 +104,7 @@ footer .bt{border-top:1px solid #ffffff1c;padding-top:18px;display:flex;justify-
 <main id="home">
 <div class="hero"><svg class="wv" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#dfe8f6" stop-opacity=".55"/></linearGradient></defs><path d="M300 150C470 70 640 100 820 150s360 40 460 -20v110H300z" fill="url(#mist)"/><path d="M0 170C220 110 420 100 660 160s480 80 780-10v90H0z" fill="#143463"/><path d="M0 200C300 150 540 205 800 215s450-10 640-80v105H0z" fill="#1d4a86" opacity=".5"/><path d="M1060 240C1210 150 1330 100 1440 76v164z" fill="#f28a0f"/></svg>
 <div class="wrap hg">
-<div class="hl"><form class="lc" id="lc" novalidate autocomplete="on"><h3 data-a="تسجيل الدخول" data-e="Sign in">تسجيل الدخول</h3><p class="lsub" data-a="مرحباً بك مجدداً" data-e="Welcome back">مرحباً بك مجدداً</p>
+<div class="hl"><form class="lc" id="lc" novalidate autocomplete="on"><h3 data-a="تسجيل الدخول" data-e="Sign in">تسجيل الدخول</h3><p class="lsub" data-a="مرحباً بك مجدداً، سنوجّهك تلقائياً حسب نوع حسابك" data-e="Welcome back. We route you automatically by account type.">مرحباً بك مجدداً، سنوجّهك تلقائياً حسب نوع حسابك</p>
 <div class="rt" role="tablist" aria-label="role"><button type="button" role="tab" class="on" data-r="patient"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.7-4 3.7-6 7.5-6s6.8 2 7.5 6"/></svg><span data-a="مريض" data-e="Patient">مريض</span></button><button type="button" role="tab" data-r="doctor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 008 0V3"/><path d="M10 13v2a4 4 0 008 0v-1"/><circle cx="18" cy="12" r="2"/></svg><span data-a="طبيب" data-e="Doctor">طبيب</span></button><button type="button" role="tab" data-r="admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z"/><path d="M9 12h6M12 9v6"/></svg><span data-a="مسؤول" data-e="Admin">مسؤول</span></button></div>
 <label class="fi"><span class="sr" id="lul"></span><input id="lu" name="username" autocomplete="username" maxlength="120" required><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></label>
 <label class="fi"><span class="sr" data-a="كلمة المرور" data-e="Password">كلمة المرور</span><input id="lpw" name="password" type="password" autocomplete="current-password" maxlength="120" required><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><button type="button" class="eye" id="leye" aria-label="show"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button></label>
@@ -313,12 +313,12 @@ syncDocs();
 
 /* ===== sign-in card: patient / doctor / admin ===== */
 const LG={role:'patient'},normPh=s=>{let d=String(s||'').replace(/[\s\-()]/g,'');if(d.startsWith('+218'))d='0'+d.slice(4);else if(d.startsWith('00218'))d='0'+d.slice(5);else if(d.startsWith('218'))d='0'+d.slice(3);else if(/^9\d{8}$/.test(d))d='0'+d;return d};
-const LGPH={patient:['رقم الهاتف أو اسم المستخدم','Phone number or username'],doctor:['البريد الإلكتروني للطبيب','Doctor email'],admin:['البريد الإلكتروني للمسؤول','Admin email']};
+const LGU=['رقم الهاتف أو البريد الإلكتروني','Phone number or email'],LGPH={patient:LGU,doctor:LGU,admin:LGU};
 const appBase=()=>{let b=String(C.appBase||'').trim();if(b&&!/\/$/.test(b))b+='/';return b};
 function lgDest(u){const b=appBase();return LG.role==='patient'?b+'app/?login=1&u='+encodeURIComponent(u):LG.role==='doctor'?b+'portal/?view=dr':b+'portal/?view=cp'}
 function lgMsg(t,k){const m=$('#lm');m.textContent=t||'';m.className='lmsg'+(t?' '+(k||'err'):'')}
 function lgSync(){const r=LG.role;document.querySelectorAll('.rt button').forEach(b=>{const on=b.dataset.r===r;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
- const p=LGPH[r][L==='ar'?0:1];$('#lu').placeholder=p;$('#lul').textContent=p;$('#lu').setAttribute('inputmode',r==='patient'?'text':'email');
+ const p=LGPH[r][L==='ar'?0:1];$('#lu').placeholder=p;$('#lul').textContent=p;$('#lu').setAttribute('inputmode','text');
  $('#lalt').innerHTML=r==='patient'?T('ليس لديك حساب؟ <a href="'+appBase()+'app/?login=1&signup=1">إنشاء حساب جديد</a>','No account yet? <a href="'+appBase()+'app/?login=1&signup=1">Create a new account</a>'):r==='doctor'?T('أنت مختص؟ <a href="#contact">انضم إلى فريقنا</a>','Are you a specialist? <a href="#contact">Join our team</a>'):'';
  if(!live())lgMsg(T('النسخة التجريبية: لا يوجد تحقق من كلمة المرور، وسيفتح التطبيق التجريبي مباشرة.','Demo mode: passwords are not checked; the demo app opens directly.'),'inf');else if($('#lm').classList.contains('inf'))lgMsg('')}
 document.querySelectorAll('.rt button').forEach(b=>b.onclick=()=>{LG.role=b.dataset.r;lgSync();$('#lu').focus()});
@@ -334,10 +334,11 @@ $('#lc').onsubmit=async e=>{e.preventDefault();const u=$('#lu').value.trim(),p=$
   if(!r.ok){lgMsg(T('بيانات الدخول غير صحيحة.','Incorrect sign-in details.'));return}
   const s=await r.json(),H={apikey:C.supabaseKey,Authorization:'Bearer '+s.access_token};
   const pr=await fetch(base+'/rest/v1/profiles?select=role&id=eq.'+encodeURIComponent(s.user.id),{headers:H}).then(x=>x.ok?x.json():[]).catch(()=>[]);
-  const role=pr[0]&&pr[0].role,okRole=LG.role==='admin'?['admin','finance','support'].includes(role):role===LG.role;
-  const staff=LG.role!=='patient'&&okRole;
+  const role=pr[0]&&pr[0].role;
+  if(!role){fetch(base+'/auth/v1/logout?scope=local',{method:'POST',headers:H}).catch(()=>{});lgMsg(T('تعذّر تحديد نوع الحساب. حاول مرة أخرى.','Could not determine the account type. Try again.'));return}
+  LG.role=role==='doctor'?'doctor':role==='patient'?'patient':['admin','finance','support'].includes(role)?'admin':'patient';lgSync();
+  const staff=LG.role!=='patient';
   if(staff){try{localStorage.setItem('rwp_act',String(Date.now()))}catch(_){}try{localStorage.setItem('sb-'+new URL(base).hostname.split('.')[0]+'-auth-token',JSON.stringify(s))}catch(_){}}else fetch(base+'/auth/v1/logout?scope=local',{method:'POST',headers:H}).catch(()=>{});
-  if(!okRole){lgMsg(T('هذا الحساب ليس حساب '+({patient:'مريض',doctor:'طبيب',admin:'مسؤول'})[LG.role]+'. اختر الصفة الصحيحة.','This account is not a '+LG.role+' account. Pick the right role.'));return}
   fetch(base+'/functions/v1/log-login',{method:'POST',keepalive:true,headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({src:'site'})}).catch(()=>{});
   location.href=lgDest(u)}
  catch(x){lgMsg(T('تعذّر الاتصال. حاول مرة أخرى.','Could not connect. Please try again.'))}
