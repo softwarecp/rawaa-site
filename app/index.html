@@ -533,6 +533,12 @@ body:has(#p0.on)::after{display:none}
 }
 /* watermark: شعار رواء كخلفية شفافة (غيّر opacity للتحكم بالشدة) */
 body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;background:url(watermark.webp) center 55%/min(80vmin,640px) no-repeat;opacity:.06;mix-blend-mode:multiply}
+
+/* v24 live chat files */
+.bb img.lci{display:block;max-width:100%;max-height:220px;border-radius:8px;margin-bottom:3px;cursor:zoom-in;background:#0001}
+.bb a.flx{color:inherit;text-decoration:none}
+.bb .lcw{font-size:11px;opacity:.7}
+.lcn{padding:12px 14px;font-size:12.5px;text-align:center;color:#5a6b85;background:#fff;border-radius:12px;margin:6px 10px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Alexandria:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&family=Arvo:wght@400;700&display=swap" rel="stylesheet">
 </head>
@@ -3410,6 +3416,7 @@ const NX={
  cpho:()=>{pop='';deliver({me:1,type:'file',ext:'IMG',name:tr('صورة.jpg','photo.jpg'),size:'240 KB',time:nowT(),st:0},'استلمت الصورة.','I received the photo.');barR()},
  cfile:()=>{pop='';deliver({me:1,type:'file',ext:'PDF',name:tr('تقرير.pdf','report.pdf'),size:'120 KB',time:nowT(),st:0},'استلمت الملف وسأطّلع عليه قبل الجلسة.','I received the file and will review it before the session.');barR()},
  vplay:t=>{const w=t.parentElement.querySelector('.wf'),on=w.classList.toggle('pl');t.textContent=on?'❚❚':'▶';if(on)setTimeout(()=>{w.classList.remove('pl');t.textContent='▶'},3000)}};
+window.RW_CH={NX,barR,get draft(){return draft},set draft(v){draft=v},get pop(){return pop},set pop(v){pop=v}};
 const _xc=xClick;
 xClick=function(t){const x=t.dataset.x;if(x&&NX[x]){NX[x](t);return true}return _xc(t)};
 document.addEventListener('input',e=>{if(e.target.id==='chatIn'){const had=draft.trim().length>0;draft=e.target.value;if(had!==(draft.trim().length>0)){const b=$('#cbar .snd');if(b)b.innerHTML=svg(draft.trim()?'send':'mic')}}});
@@ -4023,6 +4030,8 @@ let SB=null,ME=null,LIVEAPP=[],LIVETK=null,DEVID=LS15('rwdev')||'';
 const DOCID=[1,2,3,4];          // UI doctor index → doctors.id (seed order)
 const docIdx=id=>DOCID.indexOf(id);
 const ERRM={
+ NO_APPOINTMENT:['المراسلة متاحة بعد حجز موعد مع الطبيب.','Messaging opens after you book a session.'],
+ BAD_FILE:['تعذّر قبول الملف. المسموح: صور وPDF وWord حتى 10 ميغابايت.','File not accepted. Images, PDF, Word up to 10 MB.'],
  SLOT_TAKEN:['هذا الموعد حُجز للتو. اختر وقتاً آخر.','That slot was just booked. Pick another time.'],
  INSUFFICIENT_WALLET:['رصيد المحفظة لا يكفي. اشحن المحفظة أو اختر طريقة دفع أخرى.','Wallet balance is too low. Top up or choose another method.'],
  DOCTOR_OFF:['الطبيب لا يعمل في هذا اليوم.','The doctor is off on this day.'],
@@ -4058,7 +4067,7 @@ async function regDevice(){if(!SB||!ME)return;const t=thisDev();
  if(DEVID){const{error}=await SB.from('devices').update({last_seen:new Date().toISOString(),label:t.n}).eq('id',DEVID);if(!error)return}
  const{data}=await SB.from('devices').insert({user_id:ME.id,label:t.n,city:cityN(ACC.city)}).select().single();if(data){DEVID=data.id;LS15('rwdev',DEVID)}}
 async function afterLogin(session){ME=session.user;guest=0;LGERR=0;try{localStorage.setItem('rw_act',String(Date.now()))}catch(_){}try{SB.functions.invoke('log-login',{body:{src:'app'}}).catch(()=>{})}catch(_){}await pullProfile();pay=ACC.pm;await Promise.all([pullApps(),regDevice()]);pullDevs()}
-function clearLocal(){ME=null;if(window.RW_BOT){const B=window.RW_BOT;B.tk=null;B.tid=null;B.ticket=null;B.h=[];B.lastQ='';B.human=0}try{SC.length=1;MYT.length=0}catch(_){}LIVEAPP=[];LIVETK=null;DEV=[];NEWB.length=0;const k=ACC0();Object.keys(k).forEach(x=>ACC[x]=k[x]);Object.assign(ACC,{name:'مستخدم',ne:'User',phone:'',code:'—',wal:0,pm:1,pass:''});syncA()}
+function clearLocal(){ME=null;if(window.RW_BOT){const B=window.RW_BOT;B.tk=null;B.tid=null;B.ticket=null;B.h=[];B.lastQ='';B.human=0}try{SC.length=1;MYT.length=0}catch(_){}LIVEAPP=[];LIVETK=null;try{LC.msgs=[];LC.urls={};LC.sig='';lcStop()}catch(_){}DEV=[];NEWB.length=0;const k=ACC0();Object.keys(k).forEach(x=>ACC[x]=k[x]);Object.assign(ACC,{name:'مستخدم',ne:'User',phone:'',code:'—',wal:0,pm:1,pass:''});syncA()}
 
 /* ---- server sync of profile edits ---- */
 function profPayload(){return{full_name:ACC.name,name_en:ACC.ne,email:ACC.email||null,dob:ACC.dob||null,gender:ACC.gender,city:ACC.city,em_name:ACC.emn||null,em_phone:ACC.emp||null,photo:ACC.photo||null,pref_pm:ACC.pm,pm_numbers:ACC.pmn,settings:{remH:ACC.remH,quiet:ACC.quiet,disc:ACC.disc,share:ACC.share,mkt:ACC.mkt,hide:ACC.hide,rate:ACC.rate,rtag:ACC.rtag,rtxt:ACC.rtxt}}}
@@ -4145,7 +4154,7 @@ const LIVEW={
   if(ERR){keepScroll(sub15);return}
   modal15({icon:'🗑',cls:'bad',t:tr('هل أنت متأكد من حذف حسابك؟','Are you sure you want to delete your account?'),msg:tr('سيُحذف حسابك وكل بياناتك نهائياً ولا يمكن التراجع.','Your account and all your data will be permanently deleted. This cannot be undone.'),ok:tr('نعم، احذف حسابي','Yes, delete my account'),no:tr('تراجع','Go back'),act:W.dodelete})},
  async dodelete(){if(!ME)return ORIG.dodelete.call(this);
-  const r=FD.reason>=0?DR15[FD.reason][0]:null,{error}=await SB.rpc('delete_my_account',{p_reason:r});
+  await lcPurge();const r=FD.reason>=0?DR15[FD.reason][0]:null,{error}=await SB.rpc('delete_my_account',{p_reason:r});
   if(error){toast15(errT(error),1);return}
   try{await SB.auth.signOut({scope:'local'})}catch(e){}LS15('rwdev',null);DEVID='';clearLocal();LS15('rw15',null);un='';pw='';guest=0;LOCKED=false;SUB='deleted';BACK=0;go(17)},
  async dologout(){if(ME){try{await SB.auth.signOut({scope:'local'})}catch(e){}clearLocal()}return ORIG.dologout.call(this)},
@@ -4193,6 +4202,70 @@ function hookLogin(){const _x=xClick;xClick=function(t){
 })();
 
 /* ---- wiring ---- */
+
+/* ---------- live doctor chat + attachments ---------- */
+const LC={msgs:[],urls:{},t:null,sig:'',busy:0};
+const LCOK=['image/jpeg','image/png','image/webp','image/heic','image/heif','application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document','text/plain'];
+const LCEXT={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',heic:'image/heic',heif:'image/heif',pdf:'application/pdf',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',txt:'text/plain'};
+const lcE=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lcDoc=()=>DOCID[doc];
+const lcCan=()=>{const id=lcDoc();return !!(window.RW_LIVE&&ME&&id&&LIVEAPP.some(a=>DOCID[a.doc]===id&&(a.st===3||a.st===0)))};
+function lcErr(e){const m=(e&&e.message)||'';
+ if(m.includes('DOCTOR_UNAVAILABLE'))return tr('المراسلة مع هذا الطبيب غير مفعّلة بعد.','Messaging with this doctor is not enabled yet.');
+ if(m.includes('NO_APPOINTMENT'))return tr('المراسلة متاحة بعد حجز موعد مع الطبيب.','Messaging opens after you book a session with the doctor.');
+ if(m.includes('BAD_FILE'))return tr('تعذّر قبول الملف. المسموح: صور وPDF وWord حتى 10 ميغابايت.','File not accepted. Allowed: images, PDF, Word up to 10 MB.');
+ if(m.includes('RATE'))return tr('رسائل كثيرة خلال وقت قصير. حاول بعد قليل.','Too many messages. Try again shortly.');
+ return errT(e)}
+async function lcSign(rows){const need=rows.filter(r=>r.file_path&&!LC.urls[r.file_path]).map(r=>r.file_path);if(!need.length)return;
+ const{data}=await SB.storage.from('chat-files').createSignedUrls(need,3600);(data||[]).forEach(x=>{if(x.signedUrl)LC.urls[x.path]=x.signedUrl})}
+async function lcLoad(force){const id=lcDoc();if(!window.RW_LIVE||!ME||!id||!lcCan())return;
+ const{data,error}=await SB.from('chat_messages').select('*').eq('doctor_id',id).eq('patient_id',ME.id).order('created_at',{ascending:true}).limit(300);
+ if(error||!data)return;const sig=data.length+':'+(data.length?data[data.length-1].id:0);
+ if(!force&&sig===LC.sig)return;LC.sig=sig;await lcSign(data);LC.msgs=data;if(step===11)chatR()}
+function lcStop(){clearInterval(LC.t);LC.t=null}
+function lcStart(){lcStop();LC.sig='';LC.msgs=[];lcLoad(1);LC.t=setInterval(()=>{if(step!==11||document.hidden){if(step!==11)lcStop();return}lcLoad()},5000)}
+function lcTime(iso){const d=new Date(iso);return pad(d.getHours())+':'+pad(d.getMinutes())}
+function lcBubble(m){const me=m.sender==='patient',u=m.file_path&&LC.urls[m.file_path];let body='';
+ if(m.file_path){const img=/^image\//.test(m.file_type||'');
+  if(img&&u)body+=`<a href="${u}" target="_blank" rel="noopener"><img class="lci" src="${u}" alt="${lcE(m.file_name)}" loading="lazy"></a>`;
+  else{const ext=((m.file_name||'').split('.').pop()||'FILE').slice(0,4).toUpperCase();body+=`<a class="flx" ${u?`href="${u}" target="_blank" rel="noopener"`:''}><span class="fix">${img?'IMG':lcE(ext)}</span><span><b>${lcE(m.file_name)}</b><small>${m.file_size?Math.max(1,Math.round(m.file_size/1024))+' KB':''}</small></span></a>`}}
+ if(m.body)body+=`<div>${lcE(m.body)}</div>`;
+ return `<div class="bb${me?' me':''}">${body}<div class="mt"><span>${lcTime(m.created_at)}</span>${me?'<span class="tk">✓</span>':''}</div></div>`}
+async function lcPrep(f){let type=f.type||LCEXT[(f.name.split('.').pop()||'').toLowerCase()]||'';
+ if(!LCOK.includes(type))throw{message:'BAD_FILE'};
+ if(/^image\/(jpeg|png|webp)$/.test(type)&&f.size>600*1024){try{const bm=await createImageBitmap(f),k=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+   const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));if(b&&b.size<f.size){return{blob:b,type:'image/jpeg',name:f.name.replace(/\.\w+$/,'')+'.jpg'}}}catch(_){}}
+ if(f.size>10*1024*1024)throw{message:'BAD_FILE'};
+ return{blob:f,type,name:f.name}}
+async function lcSend(body,file){if(LC.busy)return;const id=lcDoc();if(!lcCan()){toast15(lcErr({message:'NO_APPOINTMENT'}),1);return}
+ LC.busy=1;let path=null;
+ try{let p={p_doctor:id,p_patient:null,p_body:body||null,p_path:null,p_name:null,p_type:null,p_size:null};
+  if(file){toast15(tr('جارٍ رفع الملف…','Uploading…'));const x=await lcPrep(file);
+   path=ME.id+'/'+id+'/'+(crypto.randomUUID?crypto.randomUUID():Date.now()+''+Math.random().toString(36).slice(2))+'-'+(x.name.replace(/[^A-Za-z0-9._-]+/g,'_').slice(-60)||'file');
+   const up=await SB.storage.from('chat-files').upload(path,x.blob,{contentType:x.type,upsert:false});if(up.error){path=null;throw up.error}
+   Object.assign(p,{p_path:path,p_name:x.name.slice(0,200),p_type:x.type,p_size:x.blob.size})}
+  const{error}=await SB.rpc('send_chat_message',p);
+  if(error){if(path)SB.storage.from('chat-files').remove([path]);throw error}
+  await lcLoad(1)}
+ catch(e){toast15(lcErr(e),1)}
+ LC.busy=0}
+function lcPick(accept){let i=$('#lcFile');if(!i){i=document.createElement('input');i.type='file';i.id='lcFile';i.style.display='none';document.body.appendChild(i);
+  i.addEventListener('change',()=>{const f=i.files&&i.files[0];i.value='';if(f)lcSend('',f)})}
+ i.accept=accept;i.click()}
+async function lcPurge(){try{const b=SB.storage.from('chat-files'),{data:ds}=await b.list(ME.id);for(const d of ds||[]){const{data:fs}=await b.list(ME.id+'/'+d.name);if(fs&&fs.length)await b.remove(fs.map(f=>ME.id+'/'+d.name+'/'+f.name))}}catch(_){}}
+function hookChat(){
+ const _x=xR11;xR11=function(){_x.apply(this,arguments);if(!window.RW_LIVE)return;
+  const s=$('#chSt');if(s){s.className='';s.textContent=tr('محادثة آمنة','Secure chat')}
+  if(!ME||!lcCan()){const b=$('#cbar');if(b)b.innerHTML=`<div class="lcn" style="flex:1">${ME?tr('المراسلة متاحة بعد حجز موعد مع الطبيب.','Messaging opens after you book a session with the doctor.'):tr('سجّل الدخول لمراسلة طبيبك.','Sign in to message your doctor.')}</div>`;const q=$('.qr2');if(q)q.style.display='none';return}
+  lcStart()};
+ chatR=function(){const c=$('#chatL');if(!c)return;
+  c.innerHTML=`<div class="sysm">🔒 ${tr('هذه المحادثة خاصة بينك وبين طبيبك.','This chat is private between you and your doctor.')}</div>`+(LC.msgs.length?LC.msgs.map(lcBubble).join(''):`<div class="lcn">${tr('ابدأ المحادثة، يمكنك إرسال رسالة أو صورة أو ملف. يردّ الطبيب عند توفره وليست للحالات الطارئة.','Start the conversation: send a message, photo or file. The doctor replies when available; not for emergencies.')}</div>`);c.scrollTop=c.scrollHeight};
+ const H=window.RW_CH;
+ sendChat=function(txt){const v=(txt||H.draft||'').trim();if(!v)return;if(!lcCan()){toast15(lcErr({message:'NO_APPOINTMENT'}),1);return}H.draft='';H.pop='';H.barR();lcSend(v.slice(0,4000))};
+ H.NX.csnd=()=>{if(H.draft.trim())sendChat();else toast15(tr('الرسائل الصوتية غير متاحة حالياً.','Voice messages are not available yet.'))};
+ H.NX.cpho=()=>{H.pop='';H.barR();lcPick('image/*')};
+ H.NX.cfile=()=>{H.pop='';H.barR();lcPick('.pdf,.doc,.docx,.txt,image/*')}}
+
 function hookGo(){const _g=go;go=function(n){
   if(n===10&&window.RW_LIVE&&ME&&!guest){return _g.call(this,1)}   // already signed in
   _g.apply(this,arguments);
@@ -4204,7 +4277,7 @@ function startLive(){
  SB=window.supabase.createClient(CFG16.url,CFG16.key,{auth:{persistSession:true,autoRefreshToken:true}});
  window.RW_SB=SB;ORIG=Object.assign({},W);Object.assign(W,LIVEW);
  window.RW_BOT={ok:(()=>{try{return localStorage.getItem('rw_botc')==='1'}catch(_){return false}})(),human:0,busy:0,h:[],tk:null,tid:null,ticket:null,lastQ:''};
- window.RW_LIVE=true;hookSave();hookUI();hookData();hookLogin();hookGo();
+ window.RW_LIVE=true;hookSave();hookUI();hookData();hookLogin();hookGo();hookChat();
  ACC.pass='';
  SB.auth.getSession().then(async({data})=>{if(data&&data.session){await afterLogin(data.session)}else{clearLocal()}setR();if(step===10)xR10()});
  SB.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT'&&ME){clearLocal();setR()}});
