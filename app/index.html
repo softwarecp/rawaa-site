@@ -502,6 +502,35 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
 
 .dcbox22{margin-top:6px}.dcr22 b[dir=ltr]{letter-spacing:.5px}.dcl22{margin:0 0 12px}.dcl22 small{display:block;color:#5b6678;font-size:12px;margin-bottom:6px}.dcl22 div{display:flex;flex-wrap:wrap;gap:6px}.dcc22{border:1.5px dashed #f28a0f;background:#fff6ea;color:#143463;border-radius:99px;padding:6px 12px;font:inherit;font-weight:700;font-size:12.5px}.dcc22.on{background:#f28a0f;color:#fff;border-style:solid}
 body:has(#p0.on)::after{display:none}
+/* ===== v23: layouts by screen size. Phone = unchanged. Tablet = clean centered card. Computer = side navigation + wide content ===== */
+@media (min-width:700px){
+ .phone{width:min(580px,calc(100vw - 32px))!important;height:calc(100dvh - 32px)!important;border-radius:24px!important;padding:0!important;background:#fff!important;box-shadow:0 20px 60px rgba(16,41,79,.16),0 0 0 1px #e2e8f0!important}
+ .scr{border-radius:24px!important}
+ .notch{display:none!important}
+ .sb{display:none!important}
+ .sos{inset-inline-start:auto!important;inset-inline-end:16px!important;top:14px!important}
+ .pg:not(.dark)>*{max-width:640px;width:100%;margin-inline:auto}
+}
+@media (min-width:700px) and (max-width:999px){.pg{padding-top:48px!important}}
+@media (min-width:1000px){
+ .phone{width:min(1180px,calc(100vw - 48px))!important}
+ .scr{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ .scr:has(#nav[style*="flex"]){grid-template-columns:230px minmax(0,1fr)}
+ .scr:has(#nav[style*="flex"]) .nav{grid-column:1;grid-row:1}
+ .scr:has(#nav[style*="flex"]) .pg{grid-column:2;grid-row:1}
+ .scr:not(:has(#nav[style*="flex"])) .pg{grid-column:1;grid-row:1}
+ .pg{padding:28px 36px 24px!important;min-height:0}
+ .pg:not(.dark)>*{max-width:760px}
+ .pg:not(.dark)>*{align-self:center}
+ #p10>*,#p10 form{max-width:440px!important}
+ #p0 .bt20{inset-inline:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%);width:min(420px,86%)}
+ .nav{flex-direction:column!important;justify-content:flex-start!important;align-items:stretch;gap:6px;border-top:0!important;border-inline-end:1px solid #e8edf4;background:#f8fafc;padding:76px 14px 20px!important;font-size:14px!important}
+ .nav button{display:flex!important;align-items:center;gap:10px;text-align:start;padding:13px 14px!important;border-radius:12px;font-size:14.5px;font-weight:600;width:100%}
+ .nav button:hover{background:#eef2f8}
+ .nav button.on{background:#fff0e0;color:var(--or)!important;box-shadow:inset 0 0 0 1px #ffd5a8}
+ .sos{top:20px!important;inset-inline-end:auto!important;inset-inline-start:20px!important;z-index:7}
+ .scr:not(:has(#nav[style*="flex"])) .sos{inset-inline-start:auto!important;inset-inline-end:20px!important}
+}
 /* watermark: شعار رواء كخلفية شفافة (غيّر opacity للتحكم بالشدة) */
 body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;background:url(watermark.webp) center 55%/min(80vmin,640px) no-repeat;opacity:.06;mix-blend-mode:multiply}
 </style>
