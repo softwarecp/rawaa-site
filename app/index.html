@@ -4023,7 +4023,7 @@ async function pullDevs(){if(!SB||!ME)return;const{data}=await SB.from('devices'
 async function regDevice(){if(!SB||!ME)return;const t=thisDev();
  if(DEVID){const{error}=await SB.from('devices').update({last_seen:new Date().toISOString(),label:t.n}).eq('id',DEVID);if(!error)return}
  const{data}=await SB.from('devices').insert({user_id:ME.id,label:t.n,city:cityN(ACC.city)}).select().single();if(data){DEVID=data.id;LS15('rwdev',DEVID)}}
-async function afterLogin(session){ME=session.user;guest=0;LGERR=0;await pullProfile();pay=ACC.pm;await Promise.all([pullApps(),regDevice()]);pullDevs()}
+async function afterLogin(session){ME=session.user;guest=0;LGERR=0;try{SB.functions.invoke('log-login',{body:{src:'app'}}).catch(()=>{})}catch(_){}await pullProfile();pay=ACC.pm;await Promise.all([pullApps(),regDevice()]);pullDevs()}
 function clearLocal(){ME=null;LIVEAPP=[];LIVETK=null;DEV=[];NEWB.length=0;const k=ACC0();Object.keys(k).forEach(x=>ACC[x]=k[x]);Object.assign(ACC,{name:'مستخدم',ne:'User',phone:'',code:'—',wal:0,pm:1,pass:''});syncA()}
 
 /* ---- server sync of profile edits ---- */

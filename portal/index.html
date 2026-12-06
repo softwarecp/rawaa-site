@@ -119,7 +119,7 @@ async function sel(q){const r=await q;if(r.error)throw r.error;return r.data||[]
 
 /* ---------- shell ---------- */
 const TABS={
- admin:[['home','نظرة عامة','Overview'],['users','المستخدمون','Users'],['doctors','الأطباء','Doctors'],['changes','طلبات تعديل الأطباء','Doctor edit requests'],['codes','القسائم والخصومات','Vouchers & discounts'],['topups','شحن المحافظ','Wallet top-ups'],['appts','الحجوزات','Bookings'],['inbox','الرسائل والطلبات','Messages & requests'],['support','الشكاوى والتذاكر','Complaints & tickets'],['payouts','دفعات الأطباء','Doctor payouts'],['settings','الإعدادات','Settings'],['audit','سجل التدقيق','Audit log']],
+ admin:[['home','نظرة عامة','Overview'],['users','المستخدمون','Users'],['doctors','الأطباء','Doctors'],['changes','طلبات تعديل الأطباء','Doctor edit requests'],['codes','القسائم والخصومات','Vouchers & discounts'],['topups','شحن المحافظ','Wallet top-ups'],['appts','الحجوزات','Bookings'],['inbox','الرسائل والطلبات','Messages & requests'],['support','الشكاوى والتذاكر','Complaints & tickets'],['payouts','دفعات الأطباء','Doctor payouts'],['settings','الإعدادات','Settings'],['audit','سجل التدقيق','Audit log'],['logins','سجل الدخول','Login history']],
  finance:[['codes','القسائم والخصومات','Vouchers & discounts'],['topups','شحن المحافظ','Wallet top-ups'],['payouts','دفعات الأطباء','Doctor payouts'],['appts','الحجوزات والدفع','Bookings & payment']],
  support:[['support','الشكاوى والتذاكر','Complaints & tickets'],['inbox','الرسائل والطلبات','Messages & requests'],['appts','الحجوزات','Bookings']],
  doctor:[['mine','ملفي','My profile'],['dappts','مواعيدي','My appointments'],['off','أيام الإجازة','Days off'],['payacc','حساب الأرباح','Payout account']],
@@ -129,15 +129,24 @@ function shell(inner){
  const tabs=TABS[PROF.role]||[];
  return `<header><img src="../img/logo-h.png" alt="Rawaa"><div class="sp"></div><span class="who">${esc(PROF.full_name||ME.email)} <span class="role">${esc(T(...ROLE[PROF.role]))}</span></span><button class="btn line sm" data-a="lang">${L==='ar'?'English':'العربية'}</button><button class="btn sm" data-a="out">${T('خروج','Sign out')}</button></header>
  <div class="wrap"><nav>${tabs.map(t=>`<button class="${TAB===t[0]?'on':''}" data-a="tab" data-t="${t[0]}">${T(t[1],t[2])}${t[0]==='changes'&&window.__pend?`<span class="n">${window.__pend}</span>`:''}</button>`).join('')}</nav><main>${MSG?`<div class="msg ${MSG.bad?'bad':'ok'}">${esc(MSG.t)}</div>`:''}${inner}</main></div>`}
+const logLogin=()=>{try{sb.functions.invoke('log-login',{body:{src:'portal',app:!!window.RawaaApp}}).catch(()=>{})}catch(e){}};
+function bioState(){try{const B=window.RawaaApp;return B&&B.can()?{B,has:B.has()}:null}catch(e){return null}}
 function loginView(err){
+ const BS=bioState();
  app.innerHTML=`<div class="login"><div class="card"><img src="../img/logo-h.png" alt="Rawaa"><h2 style="text-align:center;margin-bottom:4px">${T('بوابة رواء','Rawaa Portal')}</h2><p class="hint" style="text-align:center;margin:0 0 16px">${T('للإدارة والمالية والأطباء','For administration, finance and doctors')}</p>
  ${err?`<div class="msg bad">${esc(err)}</div>`:''}
- <form id="lf"><label>${T('البريد الإلكتروني أو رقم الهاتف','Email or phone')}<input id="lu" class="ltr" autocomplete="username" required></label><label>${T('كلمة المرور','Password')}<input id="lp" type="password" class="ltr" autocomplete="current-password" required></label><button class="btn or" style="width:100%" id="lb">${T('تسجيل الدخول','Sign in')}</button></form>
+ <form id="lf"><label>${T('البريد الإلكتروني أو رقم الهاتف','Email or phone')}<input id="lu" class="ltr" autocomplete="username" required></label><label>${T('كلمة المرور','Password')}<input id="lp" type="password" class="ltr" autocomplete="current-password" required></label>${BS&&!BS.has?`<label style="display:flex;align-items:center;gap:8px;font-weight:500"><input type="checkbox" id="lr" style="width:auto;margin:0">${T('تذكّرني وفعّل الدخول بالبصمة','Remember me & enable fingerprint login')}</label>`:''}<button class="btn or" style="width:100%" id="lb">${T('تسجيل الدخول','Sign in')}</button></form>${BS&&BS.has?`<button type="button" class="btn line" style="width:100%;margin-top:10px" data-a="bio">🔐 ${T('الدخول بالبصمة','Sign in with fingerprint')}</button><p style="text-align:center;margin:8px 0 0"><a href="#" class="hint" data-a="biodel">${T('إزالة البصمة وكلمة المرور المحفوظة','Remove saved fingerprint login')}</a></p>`:''}
  <p style="text-align:center;margin:14px 0 0"><button class="btn line sm" data-a="lang">${L==='ar'?'English':'العربية'}</button></p></div></div>`;
  $('#lf').onsubmit=async e=>{e.preventDefault();const b=$('#lb');b.disabled=true;b.textContent='…';
   const {error}=await sb.auth.signInWithPassword({email:loginEmail($('#lu').value),password:$('#lp').value});
   if(error){loginView(T('بيانات الدخول غير صحيحة.','Wrong login details.'));return}
-  await boot()}}
+  logLogin();
+  try{if(BS&&$('#lr')&&$('#lr').checked)BS.B.save($('#lu').value.trim(),$('#lp').value)}catch(e){}
+  await boot()};
+ if(BS&&BS.has&&!window.__bioAuto&&!err){window.__bioAuto=1;setTimeout(()=>{try{BS.B.unlock()}catch(e){}},350)}}
+window.__bioOk=async(u,p)=>{const {error}=await sb.auth.signInWithPassword({email:loginEmail(u),password:p});if(error){try{window.RawaaApp.clear()}catch(e){}loginView(T('كلمة المرور المحفوظة لم تعد صالحة. سجّل الدخول وفعّل البصمة من جديد.','The saved password is no longer valid. Sign in and enable fingerprint again.'));return}logLogin();await boot()};
+window.__bioErr=()=>loginView(T('تعذّر استخدام البصمة. سجّل الدخول بكلمة المرور وفعّل البصمة من جديد.','Fingerprint unavailable. Sign in with your password and enable it again.'));
+window.__bioSaved=()=>{say(T('تم تفعيل الدخول بالبصمة على هذا الجهاز.','Fingerprint login enabled on this device.'));if(PROF)render()};
 
 /* ---------- views ---------- */
 async function viewHome(){
@@ -194,6 +203,17 @@ async function viewAppts(){
 async function viewAudit(){
  const rs=await sel(sb.from('audit_log').select('at,actor_name,action_ar,action_en').order('at',{ascending:false}).limit(200));
  return `<h2>${T('سجل التدقيق','Audit log')}</h2><div class="card tw"><table><tr><th>${T('الوقت','Time')}</th><th>${T('المنفّذ','Actor')}</th><th>${T('العملية','Action')}</th></tr>${rs.map(r=>`<tr><td>${fmtD(r.at)}</td><td>${esc(r.actor_name||'')}</td><td>${esc(L==='ar'?r.action_ar:r.action_en)}</td></tr>`).join('')||`<tr><td colspan="3" class="hint">—</td></tr>`}</table></div>`}
+
+async function viewLogins(){
+ const rs=await sel(sb.from('login_history').select('id,user_id,at,ip,city,region,country,device,os,browser,is_app,source').order('at',{ascending:false}).limit(300));
+ const ids=[...new Set(rs.map(r=>r.user_id))];
+ const us=ids.length?await sel(sb.from('profiles').select('id,full_name,email,phone,role').in('id',ids)):[];
+ const nm=id=>{const u=us.find(x=>x.id===id);return u?(u.full_name||u.email||u.phone||'—'):'—'};
+ const rl=id=>{const u=us.find(x=>x.id===id);return u&&ROLE[u.role]?T(...ROLE[u.role]):''};
+ const place=r=>[r.city,r.region&&r.region!==r.city?r.region:'',r.country].filter(Boolean).join('، ')||'—';
+ const src=r=>r.source==='portal'?T('البوابة','Portal'):r.source==='app'?T('تطبيق المريض','Patient app'):r.source==='site'?T('الموقع','Website'):'';
+ return `<h2>${T('سجل الدخول','Login history')}</h2><p class="hint">${T('آخر 300 عملية دخول: الوقت ونوع الجهاز والموقع التقريبي وعنوان الـIP.','Last 300 sign-ins: time, device, approximate location and IP address.')}</p>
+ <div class="card tw"><table><tr><th>${T('الوقت','Time')}</th><th>${T('المستخدم','User')}</th><th>${T('الجهاز','Device')}</th><th>${T('النظام / المتصفح','OS / Browser')}</th><th>${T('المكان','Location')}</th><th>IP</th><th>${T('من','From')}</th></tr>${rs.map(r=>`<tr><td>${fmtD(r.at)}</td><td><b>${esc(nm(r.user_id))}</b><br><span class="hint">${esc(rl(r.user_id))}</span></td><td>${esc(r.device||'—')}</td><td>${esc([r.os,r.browser].filter(Boolean).join(' · ')||'—')}</td><td>${esc(place(r))}</td><td class="ltr">${esc(r.ip||'—')}</td><td>${esc(src(r))}</td></tr>`).join('')||`<tr><td colspan="7" class="hint">—</td></tr>`}</table></div>`}
 
 async function viewMine(){
  const[d]=await sel(sb.from('doctors').select('*').eq('user_id',ME.id).is('archived_at',null).limit(1));
@@ -256,7 +276,7 @@ async function viewPayacc(){
  <div class="row"><label>${T('المصرف','Bank')}<input name="bank" value="${esc(x.bank||'')}"></label><label>${T('رقم الحساب','Account no.')}<input name="acc" class="ltr" value="${esc(x.acc||'')}"></label><label>IBAN<input name="iban" class="ltr" value="${esc(x.iban||'')}"></label></div>
  <div class="row"><label>SWIFT (${T('دولي','intl')})<input name="swift" class="ltr" value="${esc(x.swift||'')}"></label><label>${T('الدولة (دولي)','Country (intl)')}<input name="country" value="${esc(x.country||'')}"></label><button class="btn or">${T('حفظ','Save')}</button></div></form>`}
 
-const VIEWS={inbox:viewInbox,support:viewSupport,payouts:viewPayouts,settings:viewSettings,off:viewOff,payacc:viewPayacc,home:viewHome,users:viewUsers,doctors:viewDoctors,changes:viewChanges,codes:viewCodes,topups:viewTopups,appts:viewAppts,audit:viewAudit,mine:viewMine,dappts:viewDappts};
+const VIEWS={inbox:viewInbox,support:viewSupport,payouts:viewPayouts,settings:viewSettings,off:viewOff,payacc:viewPayacc,home:viewHome,users:viewUsers,doctors:viewDoctors,changes:viewChanges,codes:viewCodes,topups:viewTopups,appts:viewAppts,audit:viewAudit,logins:viewLogins,mine:viewMine,dappts:viewDappts};
 
 /* mobile helpers: label table cells for stacked-card layout, keep active tab visible */
 function mob(){try{app.querySelectorAll('table').forEach(t=>{const rows=[...t.querySelectorAll('tr')];const hr=rows.find(r=>r.querySelector('th'));const hs=hr?[...hr.children].map(h=>h.textContent.trim()):[];rows.forEach(r=>{if(r.querySelector('th')){r.classList.add('hd');return}const c=[...r.children];c.forEach((x,i)=>x.setAttribute('data-l',c.length===1?'':(hs[i]||'')))})});app.querySelectorAll('input[title]').forEach(i=>{if(!i.placeholder)i.placeholder=i.title});const on=app.querySelector('nav button.on');if(on&&on.scrollIntoView)on.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
@@ -271,8 +291,10 @@ async function render(){
 /* ---------- actions ---------- */
 async function run(f,okMsg,after){try{const r=await f();if(okMsg)say(okMsg);if(after)await after(r)}catch(e){say(eT(e),1)}await render()}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+ if(a==='bio'){try{window.RawaaApp.unlock()}catch(x){}return}
+ if(a==='biodel'){e.preventDefault();try{window.RawaaApp.clear()}catch(x){}return loginView()}
  if(a==='lang'){L=L==='ar'?'en':'ar';localStorage.setItem('rwp_l',L);document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';return PROF?render():loginView()}
- if(a==='out'){await sb.auth.signOut({scope:'local'});ME=PROF=null;return loginView()}
+ if(a==='out'){window.__bioAuto=1;await sb.auth.signOut({scope:'local'});ME=PROF=null;return loginView()}
  if(a==='tab'){TAB=b.dataset.t;MSG=null;CODES=[];return render()}
  if(a==='copy'){try{await navigator.clipboard.writeText(CODES.join('\n'));say(T('تم النسخ','Copied'))}catch(x){}return render()}
  if(a==='deluser'){if(!confirm(T('حذف الحساب نهائياً؟ ','Delete this account permanently? ')+b.dataset.n))return;return run(()=>fn({action:'delete_user',user_id:id}),T('تم حذف الحساب','Account deleted'))}
