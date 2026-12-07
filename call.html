@@ -126,6 +126,15 @@ async function onmsg(m){if(!m||m.f===me||ended)return;
 $('#join').onclick=async()=>{
  if(!room){err(T('رابط الجلسة غير صحيح (لا يوجد رمز غرفة).','Invalid session link (no room code).'));return}
  if(!window.RTCPeerConnection){err(T('هذا المتصفح لا يدعم المكالمات.','This browser does not support calls.'));return}
+ if(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(room)&&C.supabaseUrl&&C.supabaseKey){
+  try{const r=await fetch(C.supabaseUrl+'/rest/v1/rpc/room_window',{method:'POST',headers:{apikey:C.supabaseKey,Authorization:'Bearer '+C.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify({p_room:room})});
+   const j=await r.json(),w=Array.isArray(j)?j[0]:null;
+   if(w){const st=new Date(w.start_at).getTime(),now=Date.now(),loc=L==='en'?'en-GB':'ar-LY',tz={timeZone:'Africa/Tripoli'},
+     when=new Date(st).toLocaleString(loc,{...tz,weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+    if(w.status==='cancelled'){err(T('هذه الجلسة ملغاة.','This session was cancelled.'));return}
+    if(now<st-3*60000){err(T('موعد جلستك: '+when+'. يفتح الدخول قبل الموعد بـ 3 دقائق.','Your session is on '+when+'. Entry opens 3 minutes before the start.'));return}
+    if(now>st+2*3600000){err(T('انتهى وقت هذه الجلسة.','This session time has ended.'));return}}
+  }catch(e){}}
  if(!local&&!confirm(T('لم نتمكن من الوصول للميكروفون. هل تريد الانضمام للاستماع فقط؟','Microphone is unavailable. Join as listen-only?')))return;
  const n=$('#nm').value.trim();if(!n){err(T('اكتب اسمك.','Enter your name.'));return}err('');
  $('#join').disabled=true;sessionStorage.setItem('rwn',n);

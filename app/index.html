@@ -539,6 +539,9 @@ body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;b
 .bb a.flx{color:inherit;text-decoration:none}
 .bb .lcw{font-size:11px;opacity:.7}
 .lcn{padding:12px 14px;font-size:12.5px;text-align:center;color:#5a6b85;background:#fff;border-radius:12px;margin:6px 10px}
+
+/* v26: no demo 'start call' after booking in live mode */
+body.rwlive #p5 [data-t=callJoin]{display:none!important}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Alexandria:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&family=Arvo:wght@400;700&display=swap" rel="stylesheet">
 </head>
@@ -4140,9 +4143,14 @@ const LIVEW={
  async signup(){const n=(FD.name||'').trim(),ph=normPh(FD.ph),pw=FD.nw||'';
   if(n.length<3)ERR=tr('أدخل اسمك الكامل.','Enter your full name.');else if(!okPh(ph))ERR=tr('أدخل رقماً ليبياً صحيحاً (09XXXXXXXX).','Enter a valid Libyan number (09XXXXXXXX).');else if(pw.length<8||!/[A-Za-z]/.test(pw)||!/\d/.test(pw))ERR=tr('كلمة السر ضعيفة: 8 أحرف على الأقل مع حرف ورقم.','Password too weak: 8+ characters with a letter and a number.');else if(pw!==FD.con)ERR=tr('تأكيد كلمة السر غير مطابق.','The confirmation does not match.');else if(!FD.ok)ERR=tr('وافق على الشروط للمتابعة.','Accept the terms to continue.');else ERR='';
   if(ERR){keepScroll(sub15);return}
-  const{data,error}=await SB.auth.signUp({email:ph+'@users.rawwa.ly',password:pw,options:{data:{full_name:n,phone:ph}}});
-  if(error){ERR=/already|registered/i.test(error.message)?tr('هذا الرقم مسجّل مسبقاً. سجّل الدخول.','This number is already registered. Sign in.'):errT(error);keepScroll(sub15);return}
-  if(!data.session){ERR=tr('تم إنشاء الحساب لكن تأكيد البريد مفعّل في Supabase. عطّله من إعدادات Authentication.','Account created but email confirmation is enabled in Supabase. Disable it in Authentication settings.');keepScroll(sub15);return}
+  let sr=null,se=null;try{const r=await SB.functions.invoke('signup-phone',{body:{name:n,phone:ph,password:pw}});sr=r.data;se=r.error;if(se&&se.context&&se.context.json){try{sr=await se.context.json()}catch(_){}}}catch(e){se=e}
+  const sc=sr&&sr.code;
+  if(sc==='EXISTS'){ERR=tr('هذا الرقم مسجّل مسبقاً. سجّل الدخول.','This number is already registered. Sign in.');keepScroll(sub15);return}
+  if(sc==='RATE'){ERR=tr('محاولات كثيرة. حاول بعد ساعة.','Too many attempts. Try again in an hour.');keepScroll(sub15);return}
+  if(sc==='WEAK'||sc==='PHONE'||sc==='NAME'){ERR=tr('تحقق من البيانات المدخلة.','Please check the entered details.');keepScroll(sub15);return}
+  if(!(sr&&sr.ok)){ERR=errT(se||{});keepScroll(sub15);return}
+  const{data,error}=await SB.auth.signInWithPassword({email:ph+'@users.rawwa.ly',password:pw});
+  if(error||!data.session){ERR=tr('تم إنشاء الحساب. سجّل الدخول الآن.','Account created. Please sign in now.');keepScroll(sub15);return}
   await afterLogin(data.session);SUB='';BACK=8;go(1);toast15(tr('مرحباً بك في رواء','Welcome to Rawaa'))},
  phsupport(){SUB='';go(15);setTimeout(()=>{const i=$('[data-wf=hmsg]');if(i){i.value=tr('أرغب بتغيير رقم هاتف حسابي إلى: ','I would like to change my account phone number to: ');FD.hm=i.value}},50)},
  async savepass(t){if(!ME)return ORIG.savepass.call(this,t);const nw=FD.nw||'';
@@ -4305,7 +4313,7 @@ function startLive(){
  SB=window.supabase.createClient(CFG16.url,CFG16.key,{auth:{persistSession:true,autoRefreshToken:true}});
  window.RW_SB=SB;ORIG=Object.assign({},W);Object.assign(W,LIVEW);
  window.RW_BOT={ok:(()=>{try{return localStorage.getItem('rw_botc')==='1'}catch(_){return false}})(),human:0,busy:0,h:[],tk:null,tid:null,ticket:null,lastQ:''};
- window.RW_LIVE=true;hookSave();hookUI();hookData();hookLogin();hookGo();hookChat();
+ document.body.classList.add('rwlive');window.RW_LIVE=true;hookSave();hookUI();hookData();hookLogin();hookGo();hookChat();
  ACC.pass='';
  SB.auth.getSession().then(async({data})=>{if(data&&data.session){await afterLogin(data.session)}else{clearLocal()}setR();if(step===10)xR10()});
  SB.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT'&&ME){clearLocal();setR()}});
@@ -4607,7 +4615,7 @@ document.addEventListener('input',e=>{if(e.target&&e.target.id==='bnT19')BN19=e.
 const mkRoom19=()=>'RW-'+Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[x%31]).join('');
 const callUrl19=(r,role)=>{const u=new URL(/\/(app|portal)(\/|$)/.test(location.pathname)?'../call.html':'call.html',location.href);u.searchParams.set('r',r);u.searchParams.set('role',role);u.searchParams.set('l',L);return u.toString()};
 function roomBox19(r){const p=$('#p5');if(!p||!r)return;const o=$('#rb19');if(o)o.remove();
- p.insertAdjacentHTML('beforeend',`<div id="rb19" class="rb19"><b>🎥 ${tr('رابط غرفة جلستك','Your session room')}</b><small>${tr('ادخل الغرفة في موعد جلستك من أي متصفح، فيديو وصوت ومحادثة.','Enter the room at your session time from any browser: video, voice and chat.')}</small><code dir="ltr">${esc14(r)}</code><div class="rb19a"><a class="btn" target="_blank" rel="noopener" href="${callUrl19(r,'patient')}">${tr('دخول الغرفة','Enter room')}</a><button class="btn alt" data-h19="cprm" data-r="${esc14(r)}">${tr('نسخ الرابط','Copy link')}</button></div></div>`)}
+ p.insertAdjacentHTML('beforeend',`<div id="rb19" class="rb19"><b>🎥 ${tr('رابط غرفة جلستك','Your session room')}</b><small>${tr('تُفتح الغرفة قبل موعد جلستك بـ 3 دقائق، من أي متصفح: فيديو وصوت ومحادثة.','The room opens 3 minutes before your session, from any browser: video, voice and chat.')}</small><code dir="ltr">${esc14(r)}</code><div class="rb19a"><a class="btn" target="_blank" rel="noopener" href="${callUrl19(r,'patient')}">${tr('دخول الغرفة','Enter room')}</a><button class="btn alt" data-h19="cprm" data-r="${esc14(r)}">${tr('نسخ الرابط','Copy link')}</button></div></div>`)}
 /* ---------- 2) doctor: new bookings with the patient's note + notes on patients ---------- */
 function drPost19(){const dm=$('#dmain');if(!dm)return;
  if(dS===0){const l=NEWB.filter(s=>s.doc===dD&&s.st===3);
