@@ -3426,7 +3426,7 @@ const NX={
  cpho:()=>{pop='';deliver({me:1,type:'file',ext:'IMG',name:tr('صورة.jpg','photo.jpg'),size:'240 KB',time:nowT(),st:0},'استلمت الصورة.','I received the photo.');barR()},
  cfile:()=>{pop='';deliver({me:1,type:'file',ext:'PDF',name:tr('تقرير.pdf','report.pdf'),size:'120 KB',time:nowT(),st:0},'استلمت الملف وسأطّلع عليه قبل الجلسة.','I received the file and will review it before the session.');barR()},
  vplay:t=>{const w=t.parentElement.querySelector('.wf'),on=w.classList.toggle('pl');t.textContent=on?'❚❚':'▶';if(on)setTimeout(()=>{w.classList.remove('pl');t.textContent='▶'},3000)}};
-window.RW_CH={NX,barR,get draft(){return draft},set draft(v){draft=v},get pop(){return pop},set pop(v){pop=v}};
+window.RW_CH={NX,barR,CS,mm,stopRec,get draft(){return draft},set draft(v){draft=v},get pop(){return pop},set pop(v){pop=v},get rec(){return rec},set rec(v){rec=v},get recS(){return recS},set recS(v){recS=v}};
 const _xc=xClick;
 xClick=function(t){const x=t.dataset.x;if(x&&NX[x]){NX[x](t);return true}return _xc(t)};
 document.addEventListener('input',e=>{if(e.target.id==='chatIn'){const had=draft.trim().length>0;draft=e.target.value;if(had!==(draft.trim().length>0)){const b=$('#cbar .snd');if(b)b.innerHTML=svg(draft.trim()?'send':'mic')}}});
@@ -4232,12 +4232,13 @@ async function lcLoad(force){const id=lcDoc();if(!window.RW_LIVE||!ME||!id||!lcC
  const{data,error}=await SB.from('chat_messages').select('*').eq('doctor_id',id).eq('patient_id',ME.id).order('created_at',{ascending:true}).limit(300);
  if(error||!data)return;const sig=data.length+':'+(data.length?data[data.length-1].id:0);
  if(!force&&sig===LC.sig)return;LC.sig=sig;await lcSign(data);LC.msgs=data;if(step===11)chatR()}
-function lcStop(){clearInterval(LC.t);LC.t=null}
+function lcStop(){clearInterval(LC.t);LC.t=null;try{if(VR)vStop(0)}catch(_){}}
 function lcStart(){lcStop();LC.sig='';LC.msgs=[];lcLoad(1);LC.t=setInterval(()=>{if(step!==11||document.hidden){if(step!==11)lcStop();return}lcLoad()},5000)}
 function lcTime(iso){const d=new Date(iso);return pad(d.getHours())+':'+pad(d.getMinutes())}
 function lcBubble(m){const me=m.sender==='patient',u=m.file_path&&LC.urls[m.file_path];let body='';
- if(m.file_path){const img=/^image\//.test(m.file_type||'');
-  if(img&&u)body+=`<a href="${u}" target="_blank" rel="noopener"><img class="lci" src="${u}" alt="${lcE(m.file_name)}" loading="lazy"></a>`;
+ if(m.file_path){const img=/^image\//.test(m.file_type||''),aud=/^audio\//.test(m.file_type||'');
+  if(aud)body+=u?`<audio controls preload="metadata" src="${u}" style="width:210px;max-width:100%"></audio>`+(m.audio_secs?`<div class="lcw">🎤 ${pad(Math.floor(m.audio_secs/60))}:${pad(m.audio_secs%60)}</div>`:''):'<div class="lcw">🎤</div>';
+  else if(img&&u)body+=`<a href="${u}" target="_blank" rel="noopener"><img class="lci" src="${u}" alt="${lcE(m.file_name)}" loading="lazy"></a>`;
   else{const ext=((m.file_name||'').split('.').pop()||'FILE').slice(0,4).toUpperCase();body+=`<a class="flx" ${u?`href="${u}" target="_blank" rel="noopener"`:''}><span class="fix">${img?'IMG':lcE(ext)}</span><span><b>${lcE(m.file_name)}</b><small>${m.file_size?Math.max(1,Math.round(m.file_size/1024))+' KB':''}</small></span></a>`}}
  if(m.body)body+=`<div>${lcE(m.body)}</div>`;
  return `<div class="bb${me?' me':''}">${body}<div class="mt"><span>${lcTime(m.created_at)}</span>${me?'<span class="tk">✓</span>':''}</div></div>`}
@@ -4247,18 +4248,34 @@ async function lcPrep(f){let type=f.type||LCEXT[(f.name.split('.').pop()||'').to
    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));if(b&&b.size<f.size){return{blob:b,type:'image/jpeg',name:f.name.replace(/\.\w+$/,'')+'.jpg'}}}catch(_){}}
  if(f.size>10*1024*1024)throw{message:'BAD_FILE'};
  return{blob:f,type,name:f.name}}
-async function lcSend(body,file){if(LC.busy)return;const id=lcDoc();if(!lcCan()){toast15(lcErr({message:'NO_APPOINTMENT'}),1);return}
+async function lcSend(body,file,voice){if(LC.busy)return;const id=lcDoc();if(!lcCan()){toast15(lcErr({message:'NO_APPOINTMENT'}),1);return}
  LC.busy=1;let path=null;
- try{let p={p_doctor:id,p_patient:null,p_body:body||null,p_path:null,p_name:null,p_type:null,p_size:null};
-  if(file){toast15(tr('جارٍ رفع الملف…','Uploading…'));const x=await lcPrep(file);
+ try{let p={p_doctor:id,p_patient:null,p_body:body||null,p_path:null,p_name:null,p_type:null,p_size:null,p_secs:null};
+  if(file||voice){toast15(voice?tr('جارٍ إرسال الرسالة الصوتية…','Sending voice message…'):tr('جارٍ رفع الملف…','Uploading…'));
+   const x=voice?{blob:voice.blob,type:voice.type,name:'voice.'+(voice.type.includes('mp4')?'m4a':voice.type.includes('ogg')?'ogg':'webm')}:await lcPrep(file);
+   if(voice&&voice.blob.size>5*1024*1024)throw{message:'BAD_FILE'};
    path=ME.id+'/'+id+'/'+(crypto.randomUUID?crypto.randomUUID():Date.now()+''+Math.random().toString(36).slice(2))+'-'+(x.name.replace(/[^A-Za-z0-9._-]+/g,'_').slice(-60)||'file');
    const up=await SB.storage.from('chat-files').upload(path,x.blob,{contentType:x.type,upsert:false});if(up.error){path=null;throw up.error}
-   Object.assign(p,{p_path:path,p_name:x.name.slice(0,200),p_type:x.type,p_size:x.blob.size})}
+   Object.assign(p,{p_path:path,p_name:x.name.slice(0,200),p_type:x.type,p_size:x.blob.size,p_secs:voice?voice.secs:null})}
   const{error}=await SB.rpc('send_chat_message',p);
   if(error){if(path)SB.storage.from('chat-files').remove([path]);throw error}
   await lcLoad(1)}
  catch(e){toast15(lcErr(e),1)}
  LC.busy=0}
+let VR=null;
+async function vStart(){if(VR)return;
+ if(!navigator.mediaDevices||!window.MediaRecorder){toast15(tr('المتصفح لا يدعم التسجيل الصوتي.','This browser does not support voice recording.'),1);return}
+ const H=window.RW_CH;let st;
+ try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast15(tr('تعذّر الوصول إلى الميكروفون. اسمحي بالإذن من إعدادات المتصفح.','Microphone access was blocked. Allow it in your browser settings.'),1);return}
+ const mt=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
+ const mr=mt?new MediaRecorder(st,{mimeType:mt}):new MediaRecorder(st),ch=[];
+ mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+ VR={mr,st,ch,send:0,secs:0};mr.start();
+ H.rec=1;H.recS=0;H.pop='';H.barR();
+ H.CS.rt2=setInterval(()=>{H.recS++;const e=$('#recT');if(e)e.textContent=H.mm(H.recS);if(H.recS>=120)vStop(1)},1000)}
+function vStop(send){const H=window.RW_CH,v=VR;if(!v)return;VR=null;clearInterval(H.CS.rt2);const secs=Math.max(H.recS,1);H.rec=0;H.barR();
+ v.mr.onstop=()=>{v.st.getTracks().forEach(t=>t.stop());if(!send||!v.ch.length)return;const type=((v.mr.mimeType||v.ch[0].type||'audio/webm').split(';')[0]);lcSend('',null,{blob:new Blob(v.ch,{type}),type,secs})};
+ try{v.mr.stop()}catch(_){v.st.getTracks().forEach(t=>t.stop())}}
 function lcPick(accept){let i=$('#lcFile');if(!i){i=document.createElement('input');i.type='file';i.id='lcFile';i.style.display='none';document.body.appendChild(i);
   i.addEventListener('change',()=>{const f=i.files&&i.files[0];i.value='';if(f)lcSend('',f)})}
  i.accept=accept;i.click()}
@@ -4272,7 +4289,8 @@ function hookChat(){
   c.innerHTML=`<div class="sysm">🔒 ${tr('هذه المحادثة خاصة بينك وبين طبيبك.','This chat is private between you and your doctor.')}</div>`+(LC.msgs.length?LC.msgs.map(lcBubble).join(''):`<div class="lcn">${tr('ابدأ المحادثة، يمكنك إرسال رسالة أو صورة أو ملف. يردّ الطبيب عند توفره وليست للحالات الطارئة.','Start the conversation: send a message, photo or file. The doctor replies when available; not for emergencies.')}</div>`);c.scrollTop=c.scrollHeight};
  const H=window.RW_CH;
  sendChat=function(txt){const v=(txt||H.draft||'').trim();if(!v)return;if(!lcCan()){toast15(lcErr({message:'NO_APPOINTMENT'}),1);return}H.draft='';H.pop='';H.barR();lcSend(v.slice(0,4000))};
- H.NX.csnd=()=>{if(H.draft.trim())sendChat();else toast15(tr('الرسائل الصوتية غير متاحة حالياً.','Voice messages are not available yet.'))};
+ H.NX.csnd=()=>{if(H.rec){vStop(1);return}if(H.draft.trim()){sendChat();return}if(!lcCan()){toast15(lcErr({message:'NO_APPOINTMENT'}),1);return}vStart()};
+ H.NX.crecx=()=>{vStop(0)};
  H.NX.cpho=()=>{H.pop='';H.barR();lcPick('image/*')};
  H.NX.cfile=()=>{H.pop='';H.barR();lcPick('.pdf,.doc,.docx,.txt,image/*')}}
 

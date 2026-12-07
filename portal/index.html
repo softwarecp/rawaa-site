@@ -99,7 +99,7 @@ const T=(a,e)=>L==='ar'?a:e;
 const app=$('#app');
 if(!CFG.url||!CFG.key||!window.supabase){const miss=[!CFG.url||!CFG.key?'config.js (../config.js)':'',!window.supabase?'lib/supabase.js':''].filter(Boolean).join(' + ');app.innerHTML='<div class="login"><div class="card"><h2>تعذّر تحميل ملفات البوابة</h2><p class="hint">الملف الناقص: '+miss+'. حدّث الصفحة بقوة (Ctrl+F5) وتأكد أن مجلد portal/ داخل نفس الموقع مع config.js و lib/.</p></div></div>';return}
 const sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true}});
-let ME=null,PROF=null,TAB='',MSG=null,CODES=[],DOCROW=null,MT=null;
+let ME=null,PROF=null,TAB='',MSG=null,CODES=[],DOCROW=null,MT=null,MV=null,MR=null;
 const ROLE={admin:['المدير','Administrator'],finance:['المالية','Finance'],support:['الدعم','Support'],doctor:['طبيب','Doctor'],patient:['مريض','Patient']};
 const SLOT=['9:00','10:30','12:00','14:00','16:00','18:30'],DAYS=[['الأحد','Sun'],['الإثنين','Mon'],['الثلاثاء','Tue'],['الأربعاء','Wed'],['الخميس','Thu'],['الجمعة','Fri'],['السبت','Sat']];
 const ERR={NO_APPOINTMENT:['لا يوجد موعد بينك وبين هذا المريض.','No session with this patient.'],BAD_FILE:['الملف غير مقبول (صور وPDF وWord حتى 10 ميغابايت).','File not accepted (images, PDF, Word up to 10 MB).'],FORBIDDEN:['ليست لديك صلاحية.','Not allowed.'],BAD_INPUT:['تحقق من المدخلات.','Check the inputs.'],NOT_FOUND:['غير موجود.','Not found.'],CODE_EXISTS:['هذا الكود موجود.','This code exists.'],EXISTS:['هذا الحساب موجود مسبقاً.','Account already exists.'],WEAK_PASSWORD:['كلمة المرور 8 أحرف على الأقل.','Password must be 8+ characters.'],BAD_EMAIL:['البريد أو الهاتف غير صحيح.','Invalid email or phone.'],CANNOT_DEMOTE_SELF:['لا يمكنك إنزال دور حسابك.','You cannot demote yourself.'],CANNOT_DELETE_SELF:['لا يمكنك حذف حسابك.','You cannot delete yourself.'],ALREADY_DOCTOR:['هذا المستخدم طبيب مسجّل.','Already a doctor.'],BAD_NAME:['الاسم قصير.','Name too short.'],TOO_MANY_REQUESTS:['لديك 5 طلبات معلّقة. انتظر قرار الإدارة.','You have 5 pending requests.'],NOTHING_DUE:['لا مستحقات للتحويل.','Nothing is due.'],NO_APPROVED_PAYOUT_ACCOUNT:['حساب استلام الطبيب غير معتمد.','The doctor payout account is not approved.'],HOLDER_REQUIRED:['اسم صاحب الحساب مطلوب.','Account holder name is required.'],BAD_ACCOUNT:['رقم الحساب أو المصرف غير صحيح.','Bank or account number is invalid.'],BAD_IBAN:['رقم IBAN الليبي غير صحيح.','Libyan IBAN is invalid.'],BAD_INTL:['بيانات التحويل الدولي غير مكتملة.','International transfer details are incomplete.'],CREATE_FAILED:['تعذّر إنشاء الحساب.','Could not create the account.']};
@@ -324,16 +324,17 @@ async function viewMsgs(){
  if(paths.length){const{data}=await sb.storage.from('chat-files').createSignedUrls(paths,3600);(data||[]).forEach(x=>{if(x.signedUrl)U[x.path]=x.signedUrl})}
  const tm=i=>{const d=new Date(i);return d.toLocaleString(L==='ar'?'ar-LY':'en-GB',{dateStyle:'short',timeStyle:'short'})};
  const bub=m=>{const me=m.sender==='doctor',u=m.file_path&&U[m.file_path];let b='';
-  if(m.file_path){if(/^image\//.test(m.file_type||'')&&u)b+=`<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${esc(m.file_name)}" style="max-width:100%;max-height:240px;border-radius:8px;display:block;margin-bottom:4px"></a>`;else b+=`<div>📎 ${u?`<a href="${u}" target="_blank" rel="noopener">${esc(m.file_name)}</a>`:esc(m.file_name)} <small class="hint">${m.file_size?Math.max(1,Math.round(m.file_size/1024))+' KB':''}</small></div>`}
+  if(m.file_path){if(/^audio\//.test(m.file_type||''))b+=u?`<audio controls preload="metadata" src="${u}" style="width:240px;max-width:100%"></audio>${m.audio_secs?`<div class="hint" style="font-size:11px">🎤 ${Math.floor(m.audio_secs/60)}:${String(m.audio_secs%60).padStart(2,'0')}</div>`:''}`:'🎤';else if(/^image\//.test(m.file_type||'')&&u)b+=`<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${esc(m.file_name)}" style="max-width:100%;max-height:240px;border-radius:8px;display:block;margin-bottom:4px"></a>`;else b+=`<div>📎 ${u?`<a href="${u}" target="_blank" rel="noopener">${esc(m.file_name)}</a>`:esc(m.file_name)} <small class="hint">${m.file_size?Math.max(1,Math.round(m.file_size/1024))+' KB':''}</small></div>`}
   if(m.body)b+=`<div style="white-space:pre-wrap">${esc(m.body)}</div>`;
   return `<div style="max-width:78%;align-self:${me?'flex-start':'flex-end'};background:${me?'#FFE2C7':'#eef2f8'};padding:8px 10px;border-radius:12px;margin:3px 0;font-size:14px">${b}<div class="hint" style="font-size:11px;margin-top:2px">${tm(m.created_at)}</div></div>`};
  return `<div class="row" style="align-items:center;gap:8px"><button class="btn line sm" data-a="mback">${T('← الرجوع','← Back')}</button><h2 style="margin:0">${esc(MT.n)}</h2></div>
  <div class="card" id="mthr" style="display:flex;flex-direction:column;max-height:55vh;overflow:auto">${rows.map(bub).join('')||`<div class="hint">${T('لا رسائل بعد. اكتب أول رسالة.','No messages yet.')}</div>`}</div>
  <form class="card" data-f="msend"><label>${T('رسالتك','Your message')}<textarea name="body" rows="3" maxlength="4000"></textarea></label>
  <label>${T('إرفاق صورة أو ملف (حتى 10 ميغابايت)','Attach photo or file (up to 10 MB)')}<input type="file" name="file" accept="image/*,.pdf,.doc,.docx,.txt"></label>
+ <div class="row" style="align-items:center;gap:8px;margin:6px 0"><button type="button" class="btn line sm" id="mrecb" data-a="mrec">🎤 ${T('تسجيل صوتي','Record voice')}</button><span id="mrecs" class="hint"></span><span id="mrecp"></span></div>
  <button class="btn or">${T('إرسال','Send')}</button></form>`}
 
-setInterval(()=>{if(TAB==='msgs'&&MT&&!document.hidden&&!document.activeElement.matches('textarea,input')){const t=document.querySelector('textarea[name=body]');if(t&&t.value)return;render()}},10000);
+setInterval(()=>{if(TAB==='msgs'&&MT&&!MR&&!MV&&!document.hidden&&!document.activeElement.matches('textarea,input')){const t=document.querySelector('textarea[name=body]');if(t&&t.value)return;render()}},10000);
 const VIEWS={msgs:viewMsgs,inbox:viewInbox,support:viewSupport,payouts:viewPayouts,settings:viewSettings,off:viewOff,payacc:viewPayacc,home:viewHome,users:viewUsers,doctors:viewDoctors,changes:viewChanges,codes:viewCodes,topups:viewTopups,appts:viewAppts,audit:viewAudit,logins:viewLogins,kb:viewKb,botlog:viewBotlog,mine:viewMine,dappts:viewDappts};
 
 /* mobile helpers: label table cells for stacked-card layout, keep active tab visible */
@@ -373,8 +374,20 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  if(a==='paydoc'){if(!confirm(T('تحويل '+b.dataset.v+' د.ل إلى ','Pay out '+b.dataset.v+' LYD to ')+b.dataset.n+'؟'))return;return run(()=>rpc('pay_doctor',{p_doctor:+id}),T('تم تسجيل التحويل','Payout recorded'))}
  if(a==='dpa'){return run(()=>rpc('decide_payout_account',{p_doctor:+id,p_approve:b.dataset.ok==='1'}),T('تم','Done'))}
  if(a==='deloff'){e.preventDefault();return run(async()=>{const r=await sb.from('doctor_off_days').delete().eq('doctor_id',DOCROW.id).eq('day',b.dataset.day);if(r.error)throw r.error},T('تم حذف الإجازة','Day off removed'))}
+ if(a==='mrec'){const bt=document.getElementById('mrecb'),st=document.getElementById('mrecs'),pv=document.getElementById('mrecp');
+  if(MR){MR.stop=1;try{MR.mr.stop()}catch(_){}return}
+  if(!navigator.mediaDevices||!window.MediaRecorder){say(T('المتصفح لا يدعم التسجيل الصوتي','Voice recording not supported'),1);return}
+  let stm;try{stm=await navigator.mediaDevices.getUserMedia({audio:true})}catch(_){say(T('تعذّر الوصول إلى الميكروفون. اسمح بالإذن من المتصفح.','Microphone blocked. Allow it in the browser.'),1);return}
+  const mt=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'].find(t=>MediaRecorder.isTypeSupported(t))||'',mr=mt?new MediaRecorder(stm,{mimeType:mt}):new MediaRecorder(stm),ch=[];let n=0;
+  MV=null;if(pv)pv.innerHTML='';
+  MR={mr,stop:0,t:setInterval(()=>{n++;if(st)st.textContent='● '+Math.floor(n/60)+':'+String(n%60).padStart(2,'0');if(n>=120){MR&&MR.mr.state!=='inactive'&&MR.mr.stop()}},1000)};
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+  mr.onstop=()=>{clearInterval(MR.t);stm.getTracks().forEach(t=>t.stop());MR=null;if(bt)bt.textContent='🎤 '+T('تسجيل صوتي','Record voice');
+   if(!ch.length){if(st)st.textContent='';return}const type=(mr.mimeType||ch[0].type||'audio/webm').split(';')[0],blob=new Blob(ch,{type});MV={blob,type,secs:Math.max(n,1)};
+   if(st)st.textContent=T('جاهز للإرسال','Ready to send');if(pv)pv.innerHTML='<audio controls src="'+URL.createObjectURL(blob)+'" style="height:32px;max-width:200px"></audio>'};
+  mr.start();if(bt)bt.textContent='⏹ '+T('إيقاف','Stop');if(st)st.textContent='● 0:00';return}
  if(a==='mopen'){MT={id:id,d:+b.dataset.d,n:b.dataset.n};return render()}
- if(a==='mback'){MT=null;return render()}
+ if(a==='mback'){MT=null;MV=null;return render()}
  if(a==='kbtog'){return run(async()=>{const r=await sb.from('faq_kb').update({active:b.dataset.on!=='1',updated_at:new Date().toISOString()}).eq('id',+id).select('id');if(r.error)throw r.error;if(!r.data.length)throw new Error('FORBIDDEN')})}
  if(a==='kbdel'){if(!confirm(T('حذف هذا السؤال نهائياً؟','Delete this question permanently?')))return;return run(async()=>{const r=await sb.from('faq_kb').delete().eq('id',+id).select('id');if(r.error)throw r.error;if(!r.data.length)throw new Error('FORBIDDEN')},T('تم الحذف','Deleted'))}
  if(a==='paid'){return run(()=>rpc('set_web_payment',{p_invoice:b.dataset.inv,p_status:'paid'}),T('تم تسجيل الدفع','Marked as paid'))}
@@ -384,14 +397,16 @@ document.addEventListener('submit',async e=>{const f=e.target,fid=f.getAttribute
  if(fid==='lf')return;e.preventDefault();
 
  if(f.dataset.f==='docfin'){return run(async()=>{const r=await sb.from('doctors').update({fee:+fd.fee,commission:+fd.commission}).eq('id',+f.dataset.id).select('id');if(r.error)throw r.error;if(!r.data.length)throw new Error('FORBIDDEN')},T('تم حفظ السعر والعمولة','Fee and commission saved'))}
- if(f.dataset.f==='msend'){const file=fd.file&&fd.file.size?fd.file:null,body=String(fd.body||'').trim();if(!body&&!file){say(T('اكتب رسالة أو أرفق ملفاً','Write a message or attach a file'),1);return}
-  return run(async()=>{let p={p_doctor:MT.d,p_patient:MT.id,p_body:body||null,p_path:null,p_name:null,p_type:null,p_size:null},path=null;
-   if(file){const ext=(file.name.split('.').pop()||'').toLowerCase(),M={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',heic:'image/heic',heif:'image/heif',pdf:'application/pdf',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',txt:'text/plain'},type=file.type||M[ext]||'';
+ if(f.dataset.f==='msend'){if(MR){say(T('أوقف التسجيل أولاً','Stop the recording first'),1);return}const voice=MV,file=fd.file&&fd.file.size?fd.file:null,body=String(fd.body||'').trim();if(!body&&!file&&!voice){say(T('اكتب رسالة أو أرفق ملفاً','Write a message or attach a file'),1);return}
+  return run(async()=>{let p={p_doctor:MT.d,p_patient:MT.id,p_body:body||null,p_path:null,p_name:null,p_type:null,p_size:null,p_secs:null},path=null;
+   if(voice){if(voice.blob.size>5242880)throw new Error('BAD_FILE');const ex=voice.type.includes('mp4')?'m4a':voice.type.includes('ogg')?'ogg':'webm';path=MT.id+'/'+MT.d+'/'+(crypto.randomUUID?crypto.randomUUID():Date.now()+'')+'-voice.'+ex;
+    const up=await sb.storage.from('chat-files').upload(path,voice.blob,{contentType:voice.type,upsert:false});if(up.error)throw up.error;Object.assign(p,{p_path:path,p_name:'voice.'+ex,p_type:voice.type,p_size:voice.blob.size,p_secs:voice.secs})}
+   else if(file){const ext=(file.name.split('.').pop()||'').toLowerCase(),M={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',heic:'image/heic',heif:'image/heif',pdf:'application/pdf',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',txt:'text/plain'},type=file.type||M[ext]||'';
     if(!Object.values(M).includes(type)||file.size>10485760)throw new Error('BAD_FILE');
     path=MT.id+'/'+MT.d+'/'+(crypto.randomUUID?crypto.randomUUID():Date.now()+'')+'-'+(file.name.replace(/[^A-Za-z0-9._-]+/g,'_').slice(-60)||'file');
     const up=await sb.storage.from('chat-files').upload(path,file,{contentType:type,upsert:false});if(up.error)throw up.error;
     Object.assign(p,{p_path:path,p_name:file.name.slice(0,200),p_type:type,p_size:file.size})}
-   const r=await sb.rpc('send_chat_message',p);if(r.error){if(path)sb.storage.from('chat-files').remove([path]);throw r.error}},T('أُرسلت الرسالة','Message sent'))}
+   const r=await sb.rpc('send_chat_message',p);if(r.error){if(path)sb.storage.from('chat-files').remove([path]);throw r.error}MV=null},T('أُرسلت الرسالة','Message sent'))}
  if(f.dataset.f==='kbadd'){return run(async()=>{const r=await sb.from('faq_kb').insert({q_ar:fd.q_ar.trim(),a_ar:fd.a_ar.trim(),q_en:(fd.q_en||'').trim(),a_en:(fd.a_en||'').trim(),sort:999,active:false}).select('id');if(r.error)throw r.error},T('أُضيف الجواب وهو متوقف حتى تفعّله بعد المراجعة','Added as OFF; turn it on after reviewing it'))}
  if(f.dataset.f==='kbsave'){return run(async()=>{const r=await sb.from('faq_kb').update({q_ar:fd.q_ar.trim(),a_ar:fd.a_ar.trim(),q_en:(fd.q_en||'').trim(),a_en:(fd.a_en||'').trim(),sort:+fd.sort||0,updated_at:new Date().toISOString()}).eq('id',+f.dataset.id).select('id');if(r.error)throw r.error;if(!r.data.length)throw new Error('FORBIDDEN')},T('تم الحفظ','Saved'))}
  if(f.dataset.f==='reply'){return run(()=>rpc('reply_ticket',{p_id:+f.dataset.id,p_body:fd.body,p_resolve:!!fd.res}),T('أُرسل الرد','Reply sent'))}
