@@ -21,7 +21,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .pv video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}.pv .off{position:absolute;inset:0;display:none;place-items:center;font-size:44px;background:#0f2549}
 .pv.noc .off{display:grid}
 .pbar{position:absolute;bottom:12px;inset-inline:0;display:flex;justify-content:center;gap:10px}
-.rb{width:48px;height:48px;border-radius:50%;background:#ffffff26;font-size:20px;display:grid;place-items:center;backdrop-filter:blur(6px)}.rb.off{background:var(--bad)}.rb.end{background:var(--bad)}.rb.on{background:#fff;color:#000}
+.rb{width:48px;height:48px;border-radius:50%;background:#ffffff33;border:1.5px solid #ffffff59;font-size:20px;display:grid;place-items:center;backdrop-filter:blur(6px)}.rb.off{background:var(--bad)}.rb.end{background:var(--bad)}.rb.on{background:#fff;color:#000}
 .lb h1{font-size:28px;margin-bottom:6px}.lb p{color:var(--mut);margin-bottom:14px;line-height:1.8}
 .lb input{width:100%;padding:13px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:#fff;font:inherit;margin-bottom:12px}
 .go{width:100%;padding:14px;border-radius:12px;background:var(--or);font-weight:700;font-size:16px}.go:disabled{opacity:.5}
@@ -42,11 +42,14 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 #chat.on{display:flex}.ch{padding:14px;font-weight:700;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
 #msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
 .m{max-width:85%;padding:8px 12px;border-radius:14px;font-size:14px;line-height:1.7;background:#1e2733;align-self:flex-start;word-break:break-word}.m.me{background:var(--or);align-self:flex-end}
-.cin{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.cin input{flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:#fff;font:inherit}.cin button{background:var(--or);border-radius:12px;padding:0 16px;font-weight:700}
+.cin{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.cin input{flex:1;min-width:0;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:#fff;font:inherit}.cin button{background:var(--or);color:#fff;border-radius:12px;padding:0 16px;font-weight:700;flex:none;min-height:44px}
 #end{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:20px;background:var(--bg);z-index:9}
 #end .c{max-width:420px}#end h1{margin:12px 0 6px}#end p{color:var(--mut);margin-bottom:18px;line-height:1.8}
 .sec{background:transparent;border:1.5px solid var(--line);margin-top:10px;width:100%;padding:12px;border-radius:12px}
-@media(max-width:760px){.lb{grid-template-columns:1fr}#local{width:104px;bottom:96px}#chat{width:100%}}
+@supports(height:100dvh){#call,#end{bottom:auto;height:100dvh}#lobby{bottom:auto;height:100dvh}}
+@media(max-width:760px){.lb{grid-template-columns:1fr}#local{width:104px;bottom:calc(92px + env(safe-area-inset-bottom))}
+ #chat{width:100%;top:auto;height:min(60dvh,460px);bottom:calc(88px + env(safe-area-inset-bottom));border-inline-start:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -10px 30px #0009}
+ .ctl{bottom:calc(14px + env(safe-area-inset-bottom));gap:8px;flex-wrap:nowrap}.ctl .rb{width:48px;height:48px;font-size:20px}}
 h1,h2,h3,.top b{font-family:'Alexandria','IBM Plex Sans Arabic',system-ui,sans-serif}.go{border-radius:14px;background:linear-gradient(135deg,#ffa22e,#f28a0f);box-shadow:0 10px 22px rgba(242,138,15,.3)}.lb input{border-radius:14px}.pv{border-radius:24px}</style></head>
 <body>
 <div class="top"><img src="img/logo-h-white.png" alt="رواء"><b hidden data-a="رواء" data-e="Rawaa">رواء</b><span class="sp"></span><span class="pill"><i class="dot" id="dot"></i><span id="st"></span></span><span class="pill" id="tm" style="display:none">00:00</span><button class="lang" id="lang">English</button></div>
