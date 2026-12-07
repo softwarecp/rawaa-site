@@ -4225,7 +4225,7 @@ function lcErr(e){const m=(e&&e.message)||'';
  if(m.includes('NO_APPOINTMENT'))return tr('المراسلة متاحة بعد حجز موعد مع الطبيب.','Messaging opens after you book a session with the doctor.');
  if(m.includes('BAD_FILE'))return tr('تعذّر قبول الملف. المسموح: صور وPDF وWord حتى 10 ميغابايت.','File not accepted. Allowed: images, PDF, Word up to 10 MB.');
  if(m.includes('RATE'))return tr('رسائل كثيرة خلال وقت قصير. حاول بعد قليل.','Too many messages. Try again shortly.');
- return errT(e)}
+ const d=String((e&&e.message)||'').replace(/\s+/g,' ').slice(0,90);return d&&!/fetch|network/i.test(d)?tr('تعذّر الإرسال: ','Could not send: ')+d:errT(e)}
 async function lcSign(rows){const need=rows.filter(r=>r.file_path&&!LC.urls[r.file_path]).map(r=>r.file_path);if(!need.length)return;
  const{data}=await SB.storage.from('chat-files').createSignedUrls(need,3600);(data||[]).forEach(x=>{if(x.signedUrl)LC.urls[x.path]=x.signedUrl})}
 async function lcLoad(force){const id=lcDoc();if(!window.RW_LIVE||!ME||!id||!lcCan())return;
