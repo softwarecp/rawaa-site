@@ -20,6 +20,8 @@ label>input,label>select,label>textarea{margin-top:5px;font-weight:400}
 .btn{border:0;border-radius:10px;padding:10px 16px;background:var(--navy);color:#fff;font-weight:700;cursor:pointer}
 .btn.or{background:var(--or)}.btn.line{background:#fff;color:var(--navy);border:1.5px solid var(--line)}.btn.red{background:var(--bad)}.btn.sm{padding:6px 11px;font-size:12px;border-radius:8px}
 .btn:disabled{opacity:.5;cursor:default}
+.sk{background:linear-gradient(90deg,#eceff5 25%,#f6f8fb 37%,#eceff5 63%);background-size:400% 100%;animation:skm 1.3s ease infinite;border-radius:8px;display:block}@keyframes skm{0%{background-position:100% 50%}100%{background-position:0 50%}}@media(prefers-reduced-motion:reduce){.sk{animation:none}}
+.pgmore{display:block;margin:10px auto 2px}tr[hidden]{display:none}
 header{display:flex;align-items:center;gap:12px;padding:12px 20px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 header img{height:34px}header .sp{flex:1}header .who{font-size:13px;color:var(--mut)}
 .role{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--soft);color:#b35f00;font-weight:700;font-size:12px}
@@ -141,13 +143,13 @@ const TABS={
 };
 function shell(inner){
  const tabs=TABS[PROF.role]||[];
- return `<header><img src="../img/logo-h.png" alt="Rawaa"><div class="sp"></div><span class="who">${esc(PROF.full_name||ME.email)} <span class="role">${esc(T(...ROLE[PROF.role]))}</span></span><button class="btn line sm" data-a="lang">${L==='ar'?'English':'العربية'}</button><button class="btn sm" data-a="out">${T('خروج','Sign out')}</button></header>
+ return `<header><img src="../img/logo-h.webp" alt="Rawaa"><div class="sp"></div><span class="who">${esc(PROF.full_name||ME.email)} <span class="role">${esc(T(...ROLE[PROF.role]))}</span></span><button class="btn line sm" data-a="lang">${L==='ar'?'English':'العربية'}</button><button class="btn sm" data-a="out">${T('خروج','Sign out')}</button></header>
  <div class="wrap"><nav>${tabs.map(t=>`<button class="${TAB===t[0]?'on':''}" data-a="tab" data-t="${t[0]}">${T(t[1],t[2])}${t[0]==='changes'&&window.__pend?`<span class="n">${window.__pend}</span>`:''}</button>`).join('')}</nav><main>${MSG?`<div class="msg ${MSG.bad?'bad':'ok'}">${esc(MSG.t)}</div>`:''}${inner}</main></div>`}
 const logLogin=()=>{try{sb.functions.invoke('log-login',{body:{src:'portal',app:!!window.RawaaApp}}).catch(()=>{})}catch(e){}};
 function bioState(){try{const B=window.RawaaApp;return B&&B.can()?{B,has:B.has()}:null}catch(e){return null}}
 function loginView(err){
  const BS=bioState();
- app.innerHTML=`<div class="login"><div class="card"><img src="../img/logo-h.png" alt="Rawaa"><h2 style="text-align:center;margin-bottom:4px">${T('بوابة رواء','Rawaa Portal')}</h2><p class="hint" style="text-align:center;margin:0 0 16px">${T('للإدارة والمالية والأطباء','For administration, finance and doctors')}</p>
+ app.innerHTML=`<div class="login"><div class="card"><img src="../img/logo-h.webp" alt="Rawaa"><h2 style="text-align:center;margin-bottom:4px">${T('بوابة رواء','Rawaa Portal')}</h2><p class="hint" style="text-align:center;margin:0 0 16px">${T('للإدارة والمالية والأطباء','For administration, finance and doctors')}</p>
  ${err?`<div class="msg bad">${esc(err)}</div>`:''}
  <form id="lf"><label>${T('البريد الإلكتروني أو رقم الهاتف','Email or phone')}<input id="lu" class="ltr" autocomplete="username" required></label><label>${T('كلمة المرور','Password')}<input id="lp" type="password" class="ltr" autocomplete="current-password" required></label>${BS&&!BS.has?`<label style="display:flex;align-items:center;gap:8px;font-weight:500"><input type="checkbox" id="lr" style="width:auto;margin:0">${T('تذكّرني وفعّل الدخول بالبصمة','Remember me & enable fingerprint login')}</label>`:''}<button class="btn or" style="width:100%" id="lb">${T('تسجيل الدخول','Sign in')}</button></form>${BS&&BS.has?`<button type="button" class="btn line" style="width:100%;margin-top:10px" data-a="bio">🔐 ${T('الدخول بالبصمة','Sign in with fingerprint')}</button><p style="text-align:center;margin:8px 0 0"><a href="#" class="hint" data-a="biodel">${T('إزالة البصمة وكلمة المرور المحفوظة','Remove saved fingerprint login')}</a></p>`:''}
  <p style="text-align:center;margin:14px 0 0"><button class="btn line sm" data-a="lang">${L==='ar'?'English':'العربية'}</button></p></div></div>`;
@@ -230,9 +232,9 @@ async function viewLogins(){
  <div class="card tw"><table><tr><th>${T('الوقت','Time')}</th><th>${T('المستخدم','User')}</th><th>${T('الجهاز','Device')}</th><th>${T('النظام / المتصفح','OS / Browser')}</th><th>${T('المكان','Location')}</th><th>IP</th><th>${T('من','From')}</th></tr>${rs.map(r=>`<tr><td>${fmtD(r.at)}</td><td><b>${esc(nm(r.user_id))}</b><br><span class="hint">${esc(rl(r.user_id))}</span></td><td>${esc(r.device||'—')}</td><td>${esc([r.os,r.browser].filter(Boolean).join(' · ')||'—')}</td><td>${esc(place(r))}</td><td class="ltr">${esc(r.ip||'—')}</td><td>${esc(src(r))}</td></tr>`).join('')||`<tr><td colspan="7" class="hint">—</td></tr>`}</table></div>`}
 
 async function viewMine(){
- const[d]=await sel(sb.from('doctors').select('*').eq('user_id',ME.id).is('archived_at',null).limit(1));
+ const[d]=await sel(sb.from('doctors').select('id,user_id,name_ar,name_en,title_ar,title_en,specialties,fee,commission,license_no,verified,active,work_days,rating,rating_count,archived_at,created_at').eq('user_id',ME.id).is('archived_at',null).limit(1));
  if(!d)return `<h2>${T('ملفي','My profile')}</h2><div class="card hint">${T('حسابك غير مرتبط بملف طبيب بعد. تواصل مع الإدارة.','Your account is not linked to a doctor profile yet. Contact the administration.')}</div>`;
- DOCROW=d;const rs=await sel(sb.from('doctor_change_requests').select('*').eq('doctor_id',d.id).order('created_at',{ascending:false}).limit(20));
+ DOCROW=d;const rs=await sel(sb.from('doctor_change_requests').select('id,doctor_id,changes,status,note,created_at,decided_by,decided_at').eq('doctor_id',d.id).order('created_at',{ascending:false}).limit(20));
  const ST={pending:['tag wait','بانتظار الإدارة','Awaiting admin'],approved:['tag ok','مقبول','Approved'],rejected:['tag bad','مرفوض','Rejected']};
  return `<h2>${T('ملفي','My profile')}</h2><p class="hint">${T('أي تعديل تقترحه يُرسل للإدارة، ولا يظهر للمرضى إلا بعد قبوله.','Any edit you propose goes to the administration and is shown to patients only after approval.')}</p>
  <form id="mp" class="card" style="margin-top:12px"><div class="row"><label>${T('الاسم بالعربية','Arabic name')}<input name="name_ar" value="${esc(d.name_ar)}"></label><label>${T('الاسم بالإنجليزية','English name')}<input name="name_en" class="ltr" value="${esc(d.name_en)}"></label></div><div class="row"><label>${T('اللقب بالعربية','Arabic title')}<input name="title_ar" value="${esc(d.title_ar||'')}"></label><label>${T('اللقب بالإنجليزية','English title')}<input name="title_en" class="ltr" value="${esc(d.title_en||'')}"></label><label>${T('سعر الجلسة (د.ل)','Session fee (LYD)')}<input name="fee" type="number" min="0" step="0.01" value="${esc(d.fee)}"></label></div>
@@ -247,19 +249,19 @@ async function viewDappts(){
 
 const CAT=['','',''];
 async function viewInbox(){
- const[ms,rq]=await Promise.all([sel(sb.from('contact_messages').select('*').order('created_at',{ascending:false}).limit(100)),sel(sb.from('booking_requests').select('*').order('created_at',{ascending:false}).limit(100))]);
+ const[ms,rq]=await Promise.all([sel(sb.from('contact_messages').select('id,name,contact,body,handled,created_at').order('created_at',{ascending:false}).limit(100)),sel(sb.from('booking_requests').select('id,name,phone,topic,city,day,slot,session_type,note,status,created_at').order('created_at',{ascending:false}).limit(100))]);
  const RS=[['new','جديد','New'],['contacted','تم التواصل','Contacted'],['done','منتهٍ','Done'],['rejected','مرفوض','Rejected']];
  return `<h2>${T('رسائل التواصل','Contact messages')}</h2><p><button class="btn line sm" data-a="aiclass">✨ ${T('تصنيف الرسائل بالذكاء الاصطناعي','Classify with AI')}</button> <span class="hint" id="aicl"></span></p><div class="card tw"><table><tr><th>${T('الاسم','Name')}</th><th>${T('التواصل','Contact')}</th><th>${T('الرسالة','Message')}</th><th>${T('التاريخ','Date')}</th><th></th></tr>${ms.map(m=>`<tr data-mid="${m.id}"><td>${esc(m.name)}<div class="aib"></div></td><td class="ltr">${esc(m.contact)}</td><td style="max-width:340px">${esc(m.body)}</td><td>${fmtD(m.created_at)}</td><td><button class="btn ${m.handled?'line':''} sm" data-a="handled" data-id="${m.id}" data-on="${m.handled?1:0}">${m.handled?T('تمت المعالجة ✓','Handled ✓'):T('تمت المعالجة؟','Mark handled')}</button></td></tr>`).join('')||`<tr><td colspan="5" class="hint">${T('لا توجد رسائل.','No messages.')}</td></tr>`}</table></div>
  <h2 style="margin-top:22px">${T('طلبات المواعيد من الموقع','Appointment requests')}</h2><div class="card tw"><table><tr><th>${T('الاسم','Name')}</th><th>${T('الهاتف','Phone')}</th><th>${T('الموضوع','Topic')}</th><th>${T('الموعد المطلوب','Requested')}</th><th>${T('الحالة','Status')}</th></tr>${rq.map(r=>`<tr><td>${esc(r.name)}<br><span class="hint">${esc(r.city||'')}</span></td><td class="ltr">${esc(r.phone)}</td><td>${esc(r.topic||'')}<br><span class="hint">${esc(r.note||'')}</span></td><td>${fmtDay(r.day)} ${esc(r.slot||'')}</td><td><select data-a="rqs" data-id="${r.id}">${RS.map(x=>`<option value="${x[0]}" ${x[0]===r.status?'selected':''}>${T(x[1],x[2])}</option>`).join('')}</select></td></tr>`).join('')||`<tr><td colspan="5" class="hint">${T('لا توجد طلبات.','No requests.')}</td></tr>`}</table></div>`}
 
 async function viewSupport(){
- const[cs,ts,tm,ds]=await Promise.all([sel(sb.from('complaints').select('*').order('created_at',{ascending:false}).limit(100)),sel(sb.from('tickets').select('*').order('created_at',{ascending:false}).limit(100)),sel(sb.from('ticket_messages').select('*').order('created_at').limit(1000)),sel(sb.from('doctors').select('id,name_ar'))]);
+ const[cs,ts,tm,ds]=await Promise.all([sel(sb.from('complaints').select('id,ref,reporter_id,doctor_id,category,body,incident_on,anonymous,status,created_at').order('created_at',{ascending:false}).limit(100)),sel(sb.from('tickets').select('id,ref,user_id,subject,priority,status,created_at').order('created_at',{ascending:false}).limit(100)),sel(sb.from('ticket_messages').select('id,ticket_id,sender,body,created_at').order('created_at').limit(1000)),sel(sb.from('doctors').select('id,name_ar'))]);
  const dn=id=>(ds.find(d=>d.id===id)||{}).name_ar||'—',CS=[['tag wait','جديدة','New'],['tag','قيد المراجعة','Reviewing'],['tag ok','مغلقة','Resolved']];
  return `<h2>${T('الشكاوى','Complaints')}</h2><p class="hint">${T('الشكاوى المجهولة لا يظهر صاحبها.','Anonymous complaints do not reveal the reporter.')} ${T('اقتراحات الذكاء الاصطناعي مسودات فقط: راجعها قبل الإرسال.','AI suggestions are drafts only: review before sending.')}</p>`+(cs.map(c=>`<div class="card"><div class="row" style="align-items:center"><div><b class="ltr">${esc(c.ref)}</b> <span class="${CS[c.status][0]}">${T(CS[c.status][1],CS[c.status][2])}</span> <span class="hint">${fmtD(c.created_at)} · ${T('الطبيب','Doctor')}: ${esc(dn(c.doctor_id))} · ${T('الفئة','Category')} #${c.category}${c.incident_on?' · '+T('تاريخ الحادثة','Incident')+': '+fmtDay(c.incident_on):''} · ${c.anonymous?T('مجهول','Anonymous'):T('صاحبها معروف','Identified')}</span></div></div><p style="white-space:pre-wrap">${esc(c.body)}</p>${c.status<2?`<div class="row" style="margin-top:6px">${c.status===0?`<button class="btn line sm" data-a="cst" data-id="${c.id}" data-s="1">${T('بدء المراجعة','Start review')}</button>`:''}<button class="btn sm" style="background:var(--ok)" data-a="cst" data-id="${c.id}" data-s="2">${T('إغلاق','Resolve')}</button></div>`:''}</div>`).join('')||`<div class="card hint">${T('لا توجد شكاوى.','No complaints.')}</div>`)+
  `<h2 style="margin-top:22px">${T('تذاكر الدعم','Support tickets')}</h2>`+(ts.map(t=>`<div class="card"><b class="ltr">${esc(t.ref)}</b> — ${esc(t.subject)} <span class="tag ${t.status?'ok':'wait'}">${t.status?T('محلولة','Resolved'):T('مفتوحة','Open')}</span> <span class="hint">${fmtD(t.created_at)}</span>${tm.filter(m=>m.ticket_id===t.id).map(m=>`<div class="tm" data-who="${m.sender}" style="margin:8px 0;padding:8px 12px;border-radius:10px;background:${m.sender==='staff'?'#eef2f8':'var(--soft)'}"><span class="hint">${m.sender==='staff'?T('الدعم','Support'):T('المستخدم','User')} · ${fmtD(m.created_at)}</span><div style="white-space:pre-wrap">${esc(m.body)}</div></div>`).join('')}${t.status?'':`<form data-f="reply" data-id="${t.id}" data-subj="${esc(t.subject)}"><label>${T('ردّ','Reply')}<textarea name="body" rows="3" required></textarea></label><div class="row"><button type="button" class="btn line sm" data-a="aireply">✨ ${T('اقتراح رد','Suggest reply')}</button><button type="button" class="btn line sm" data-a="aimic">${MICL()}</button><label style="flex:0;display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" name="res" style="width:auto;margin:0"> ${T('إغلاق التذكرة بعد الرد','Resolve after reply')}</label><button class="btn sm">${T('إرسال','Send')}</button></div></form>`}</div>`).join('')||`<div class="card hint">${T('لا توجد تذاكر.','No tickets.')}</div>`)}
 
 async function viewPayouts(){
- const[bal,acc,hist]=await Promise.all([sel(sb.from('v_doctor_balance').select('*').order('doctor_id')),sel(sb.from('doctor_payout_accounts').select('*')),sel(sb.from('payouts').select('*').order('created_at',{ascending:false}).limit(50))]);
+ const[bal,acc,hist]=await Promise.all([sel(sb.from('v_doctor_balance').select('doctor_id,name_ar,name_en,gross,due').order('doctor_id')),sel(sb.from('doctor_payout_accounts').select('doctor_id,method,details,status,updated_at')),sel(sb.from('payouts').select('id,doctor_id,amount,paid_by,created_at').order('created_at',{ascending:false}).limit(50))]);
  const AS={pending:['tag wait','بانتظار الاعتماد','Pending'],approved:['tag ok','معتمد','Approved'],rejected:['tag bad','مرفوض','Rejected']},MN={bank:['مصرفي','Bank'],cash:['نقدي','Cash'],intl:['دولي','International']};
  return `<h2>${T('دفعات الأطباء','Doctor payouts')}</h2><p class="hint">${T('المستحق = جلسات مكتملة ومدفوعة بعد خصم عمولة المنصة وما سُدّد سابقاً. لا يُحوَّل إلا لحساب معتمد.','Due = completed, paid sessions minus the platform commission and earlier payouts. Paid only to an approved account.')}</p>`+
  bal.map(b=>{const a=acc.find(x=>x.doctor_id===b.doctor_id),det=a?Object.entries(a.details||{}).filter(([k,v])=>v).map(([k,v])=>`${esc(k)}: <span class="ltr">${esc(v)}</span>`).join(' · '):'';
@@ -268,7 +270,7 @@ async function viewPayouts(){
  `<h3 style="margin:16px 0 8px">${T('سجل التحويلات','Payout history')}</h3><div class="card tw"><table><tr><th>${T('الطبيب','Doctor')}</th><th>${T('المبلغ','Amount')}</th><th>${T('التاريخ','Date')}</th></tr>${hist.map(h=>`<tr><td>${esc((bal.find(b=>b.doctor_id===h.doctor_id)||{}).name_ar||h.doctor_id)}</td><td>${money(h.amount)}</td><td>${fmtD(h.created_at)}</td></tr>`).join('')||`<tr><td colspan="3" class="hint">—</td></tr>`}</table></div>`}
 
 async function viewSettings(){
- const rs=await sel(sb.from('app_settings').select('*'));const g=k=>{const r=rs.find(x=>x.key===k);return r?r.value:''};
+ const rs=await cget('settings',60000,()=>sel(sb.from('app_settings').select('key,value')));const g=k=>{const r=rs.find(x=>x.key===k);return r?r.value:''};
  const methods=Array.isArray(g('enabled_payment_methods'))?g('enabled_payment_methods').join(','):'';
  return `<h2>${T('الإعدادات','Settings')}</h2><form id="st" class="card" style="margin-top:12px"><div class="row"><label>${T('رسوم الخدمة لكل حجز (د.ل)','Service fee per booking (LYD)')}<input name="service_fee" type="number" min="0" step="0.01" value="${esc(g('service_fee'))}"></label><label>${T('عمولة المنصة الافتراضية للأطباء الجدد %','Default commission for new doctors %')}<input name="default_commission" type="number" min="0" max="100" step="0.5" value="${esc(g('default_commission'))}"></label></div>
  <div class="row"><label>${T('مهلة الإلغاء المجاني (ساعات)','Free cancellation window (hours)')}<input name="cancel_window_hours" type="number" min="0" value="${esc(g('cancel_window_hours'))}"></label><label>${T('رقم الطوارئ الظاهر للمرضى','Emergency number shown to patients')}<input name="sos_number" class="ltr" value="${esc(g('sos_number'))}"></label></div>
@@ -283,7 +285,7 @@ async function viewOff(){
 async function viewPayacc(){
  const[d]=await sel(sb.from('doctors').select('id').eq('user_id',ME.id).is('archived_at',null).limit(1));
  if(!d)return `<h2>${T('حساب الأرباح','Payout account')}</h2><div class="card hint">${T('حسابك غير مرتبط بملف طبيب.','Your account is not linked to a doctor profile.')}</div>`;
- const[a]=await sel(sb.from('doctor_payout_accounts').select('*').eq('doctor_id',d.id).limit(1));const x=(a&&a.details)||{};
+ const[a]=await sel(sb.from('doctor_payout_accounts').select('doctor_id,method,details,status,updated_at').eq('doctor_id',d.id).limit(1));const x=(a&&a.details)||{};
  const ST={pending:['tag wait','بانتظار الاعتماد','Pending approval'],approved:['tag ok','معتمد','Approved'],rejected:['tag bad','مرفوض','Rejected']};
  return `<h2>${T('حساب استلام الأرباح','Payout account')} ${a?`<span class="${ST[a.status][0]}">${T(ST[a.status][1],ST[a.status][2])}</span>`:''}</h2><p class="hint">${T('أي تعديل يعيد الحساب إلى «بانتظار الاعتماد»، ولا تُحوَّل الأرباح إلا لحساب معتمد.','Any change puts the account back to pending; payouts go only to an approved account.')}</p>
  <form id="pa" class="card"><div class="row"><label>${T('الطريقة','Method')}<select name="method"><option value="bank" ${a&&a.method==='bank'?'selected':''}>${T('حساب مصرفي ليبي','Libyan bank account')}</option><option value="cash" ${a&&a.method==='cash'?'selected':''}>${T('استلام نقدي','Cash')}</option><option value="intl" ${a&&a.method==='intl'?'selected':''}>${T('تحويل دولي','International transfer')}</option></select></label><label>${T('اسم صاحب الحساب','Account holder')}<input name="holder" value="${esc(x.holder||'')}" required></label></div>
@@ -291,7 +293,7 @@ async function viewPayacc(){
  <div class="row"><label>SWIFT (${T('دولي','intl')})<input name="swift" class="ltr" value="${esc(x.swift||'')}"></label><label>${T('الدولة (دولي)','Country (intl)')}<input name="country" value="${esc(x.country||'')}"></label><button class="btn or">${T('حفظ','Save')}</button></div></form>`}
 
 async function viewKb(){
- const rows=await sel(sb.from('faq_kb').select('*').order('sort').order('id'));
+ const rows=await cget('kb',60000,()=>sel(sb.from('faq_kb').select('id,q_ar,q_en,a_ar,a_en,sort,active,updated_at').order('sort').order('id')));
  const card=r=>`<form class="card" data-f="kbsave" data-id="${r.id}"><div class="row" style="align-items:center"><b>#${r.id}</b> <span class="tag ${r.active?'ok':'wait'}">${r.active?T('مفعّل','Active'):T('متوقف','Off')}</span></div>
  <label>${T('السؤال (عربي)','Question (Arabic)')}<input name="q_ar" value="${esc(r.q_ar)}" required maxlength="300"></label>
  <label>${T('الجواب (عربي)','Answer (Arabic)')}<textarea name="a_ar" rows="3" required maxlength="1500">${esc(r.a_ar)}</textarea></label>
@@ -319,7 +321,7 @@ async function viewBotlog(){
 async function viewMsgs(){
  if(!MT){const th=await rpc('doctor_chat_threads');
   return `<h2>${T('رسائل المرضى','Patient messages')}</h2><div class="hint" style="margin-bottom:8px">${T('المحادثة متاحة لمرضاك الذين لديهم موعد معك. لا تستخدمها للحالات الطارئة.','Available for patients who have a session with you. Not for emergencies.')}</div>`+(th.map(t=>`<div class="card" style="display:flex;gap:10px;align-items:center;justify-content:space-between"><div style="min-width:0"><b>${esc(t.patient_name)}</b>${t.last_body?`<div class="hint" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw">${t.last_sender==='doctor'?T('أنت: ','You: '):''}${esc(String(t.last_body).slice(0,80))}</div>`:`<div class="hint">${T('لا رسائل بعد','No messages yet')}</div>`}</div><button class="btn or sm" data-a="mopen" data-id="${t.patient_id}" data-d="${t.doctor_id}" data-n="${esc(t.patient_name)}">${T('فتح','Open')}</button></div>`).join('')||`<div class="card hint">${T('لا يوجد مرضى لديهم مواعيد معك بعد.','No patients with sessions yet.')}</div>`)}
- const rows=await sel(sb.from('chat_messages').select('*').eq('doctor_id',MT.d).eq('patient_id',MT.id).order('created_at',{ascending:true}).limit(300));
+ MT.lim=MT.lim||50;const rows=(await sel(sb.from('chat_messages').select('id,patient_id,doctor_id,sender,body,file_path,file_name,file_type,file_size,created_at,audio_secs').eq('doctor_id',MT.d).eq('patient_id',MT.id).order('created_at',{ascending:false}).limit(MT.lim))).reverse();
  const paths=rows.filter(r=>r.file_path).map(r=>r.file_path),U={};
  if(paths.length){const{data}=await sb.storage.from('chat-files').createSignedUrls(paths,3600);(data||[]).forEach(x=>{if(x.signedUrl)U[x.path]=x.signedUrl})}
  const tm=i=>{const d=new Date(i);return d.toLocaleString(L==='ar'?'ar-LY':'en-GB',{dateStyle:'short',timeStyle:'short'})};
@@ -328,7 +330,7 @@ async function viewMsgs(){
   if(m.body)b+=`<div style="white-space:pre-wrap">${esc(m.body)}</div>`;
   return `<div style="max-width:78%;align-self:${me?'flex-start':'flex-end'};background:${me?'#FFE2C7':'#eef2f8'};padding:8px 10px;border-radius:12px;margin:3px 0;font-size:14px">${b}<div class="hint" style="font-size:11px;margin-top:2px">${tm(m.created_at)}</div></div>`};
  return `<div class="row" style="align-items:center;gap:8px"><button class="btn line sm" data-a="mback">${T('← الرجوع','← Back')}</button><h2 style="margin:0">${esc(MT.n)}</h2></div>
- <div class="card" id="mthr" style="display:flex;flex-direction:column;max-height:55vh;overflow:auto">${rows.map(bub).join('')||`<div class="hint">${T('لا رسائل بعد. اكتب أول رسالة.','No messages yet.')}</div>`}</div>
+ <div class="card" id="mthr" style="display:flex;flex-direction:column;max-height:55vh;overflow:auto">${rows.length>=MT.lim?`<button type="button" class="btn line sm pgmore" data-a="mmore">${T('عرض الرسائل الأقدم','Show earlier messages')}</button>`:''}${rows.map(bub).join('')||`<div class="hint">${T('لا رسائل بعد. اكتب أول رسالة.','No messages yet.')}</div>`}</div>
  <form class="card" data-f="msend"><label>${T('رسالتك','Your message')}<textarea name="body" rows="3" maxlength="4000"></textarea></label>
  <label>${T('إرفاق صورة أو ملف (حتى 10 ميغابايت)','Attach photo or file (up to 10 MB)')}<input type="file" name="file" accept="image/*,.pdf,.doc,.docx,.txt"></label>
  <div class="row" style="align-items:center;gap:8px;margin:6px 0"><button type="button" class="btn line sm" id="mrecb" data-a="mrec">🎤 ${T('تسجيل صوتي','Record voice')}</button><span id="mrecs" class="hint"></span><span id="mrecp"></span></div>
@@ -339,16 +341,21 @@ const VIEWS={msgs:viewMsgs,inbox:viewInbox,support:viewSupport,payouts:viewPayou
 
 /* mobile helpers: label table cells for stacked-card layout, keep active tab visible */
 function mob(){try{app.querySelectorAll('table').forEach(t=>{const rows=[...t.querySelectorAll('tr')];const hr=rows.find(r=>r.querySelector('th'));const hs=hr?[...hr.children].map(h=>h.textContent.trim()):[];rows.forEach(r=>{if(r.querySelector('th')){r.classList.add('hd');return}const c=[...r.children];c.forEach((x,i)=>x.setAttribute('data-l',c.length===1?'':(hs[i]||'')))})});app.querySelectorAll('input[title]').forEach(i=>{if(!i.placeholder)i.placeholder=i.title});const on=app.querySelector('nav button.on');if(on&&on.scrollIntoView)on.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
+/* ---------- perf helpers: skeleton, pagination, cache (speed-rules.md) ---------- */
+let LASTTAB=null,PGS={};const PG=20,CACHE={};
+const SKEL=()=>`<div role="status" aria-busy="true" aria-label="${T('جارٍ التحميل…','Loading…')}"><span class="sk" style="height:28px;width:32%;margin-bottom:16px"></span><div class="card">${Array.from({length:6},()=>'<span class="sk" style="height:18px;margin:14px 0"></span>').join('')}</div></div>`;
+async function cget(k,ttl,fn){const c=CACHE[k];if(c&&Date.now()-c.t<ttl)return c.v;const v=await fn();CACHE[k]={t:Date.now(),v};return v}
+function pageTables(){app.querySelectorAll('main table').forEach((t,ix)=>{const rows=[...t.querySelectorAll('tr')].filter(r=>!r.querySelector('th')&&r.closest('table')===t);if(rows.length<=PG)return;const key=TAB+':'+ix;let shown=Math.min(Math.max(PGS[key]||PG,PG),rows.length);const b=document.createElement('button');b.type='button';b.className='btn line sm pgmore';const upd=()=>{rows.forEach((r,i)=>{r.hidden=i>=shown});PGS[key]=shown;b.hidden=shown>=rows.length;b.textContent=T('عرض المزيد','Show more')+' ('+(rows.length-shown)+')'};b.onclick=()=>{shown+=PG;upd()};(t.closest('.tw')||t).after(b);upd()})}
 async function render(){
  const tabs=TABS[PROF.role]||[];
  if(!tabs.length){app.innerHTML=shell(`<div class="card"><h2>${T('هذه البوابة للإدارة والأطباء','This portal is for staff and doctors')}</h2><p>${T('حساب المريض يُستخدم من تطبيق رواء.','Patient accounts use the Rawaa app.')}</p><a class="btn or" href="../app/">${T('فتح التطبيق','Open the app')}</a></div>`);return}
  if(!tabs.some(t=>t[0]===TAB))TAB=tabs[0][0];
- app.innerHTML=shell('<div class="card hint">…</div>');
+ const same=LASTTAB===TAB&&!!app.querySelector('main');if(!same){PGS={};app.innerHTML=shell(SKEL())}
  let html;try{if(PROF.role==='admin'&&TAB!=='changes'&&window.__pend===undefined)await sel(sb.from('doctor_change_requests').select('id').eq('status','pending')).then(r=>window.__pend=r.length);html=await VIEWS[TAB]()}catch(e){html=`<div class="msg bad">${esc(eT(e))}</div>`}
- app.innerHTML=shell(html);MSG=null;mob()}
+ LASTTAB=TAB;app.innerHTML=shell(html);MSG=null;mob();pageTables()}
 
 /* ---------- actions ---------- */
-async function run(f,okMsg,after){try{const r=await f();if(okMsg)say(okMsg);if(after)await after(r)}catch(e){say(eT(e),1)}await render()}
+async function run(f,okMsg,after){try{const r=await f();Object.keys(CACHE).forEach(k=>delete CACHE[k]);if(okMsg)say(okMsg);if(after)await after(r)}catch(e){say(eT(e),1)}await render()}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
 
  if(a==='aimic'){const ta=b.closest('form').querySelector('textarea');return aiMic(b,ta)}
@@ -387,6 +394,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
    if(st)st.textContent=T('جاهز للإرسال','Ready to send');if(pv)pv.innerHTML='<audio controls src="'+URL.createObjectURL(blob)+'" style="height:32px;max-width:200px"></audio>'};
   mr.start();if(bt)bt.textContent='⏹ '+T('إيقاف','Stop');if(st)st.textContent='● 0:00';return}
  if(a==='mopen'){MT={id:id,d:+b.dataset.d,n:b.dataset.n};return render()}
+ if(a==='mmore'){MT.lim=(MT.lim||50)+50;return render()}
  if(a==='mback'){MT=null;MV=null;return render()}
  if(a==='kbtog'){return run(async()=>{const r=await sb.from('faq_kb').update({active:b.dataset.on!=='1',updated_at:new Date().toISOString()}).eq('id',+id).select('id');if(r.error)throw r.error;if(!r.data.length)throw new Error('FORBIDDEN')})}
  if(a==='kbdel'){if(!confirm(T('حذف هذا السؤال نهائياً؟','Delete this question permanently?')))return;return run(async()=>{const r=await sb.from('faq_kb').delete().eq('id',+id).select('id');if(r.error)throw r.error;if(!r.data.length)throw new Error('FORBIDDEN')},T('تم الحذف','Deleted'))}
