@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#fdf6ee"><meta name="description" content="رواء — الصحة النفسية أونلاين · rawwa.ly"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="رواء"><meta name="format-detection" content="telephone=no"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="icons/favicon-32.png">
+<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#fdf6ee"><meta name="description" content="رواء — الصحة النفسية أونلاين · rawaa.ly"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="رواء"><meta name="format-detection" content="telephone=no"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="icons/favicon-32.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>رواء — Rawaa | rawwa.ly</title>
+<title>رواء — Rawaa | rawaa.ly</title>
 
 <style>
 :root{--ink:#10294f;--or:#F28A0F;--or2:#FFE9D2;--bg:#f3f6fa;--card:#fff;--mut:#64748b;--line:#e2e8f0;--ok:#1f9d55;--bad:#d64545;color-scheme:light}
@@ -3496,7 +3496,7 @@ const _fr=finR;finR=function(){_fr();drR()};
 document.addEventListener('input',e=>{if(e.target.id==='dnote')NOTE[dD+'_'+dPick]=e.target.value});
 /* ===== v14: calendar, reports & PDF, doctor hours, ID cards, complaints, support, domain ===== */
 {
-const DOM='rawwa.ly';
+const DOM='rawaa.ly';
 const pad=n=>String(n).padStart(2,'0');
 const ISO=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=s=>{const a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
@@ -4549,7 +4549,7 @@ async function newTok18(){const mv=mood14(),share={ident:S18.sh.i?1:0};if(S18.sh
  if(!t){const a=new Uint8Array(5);(window.crypto||{getRandomValues:x=>x.forEach((_,i)=>x[i]=Math.random()*256)}).getRandomValues(a);t=Array.from(a,x=>x.toString(16).padStart(2,'0')).join('').toUpperCase()}
  const o={t,exp:Date.now()+120000,share,name:ACC.name,code:ACC.code};try{localStorage.setItem('rw17tok',JSON.stringify(o))}catch(e){}return o}
 function qr18(){const k=TK18(),ok=k&&k.exp>Date.now();if(!ok){setTimeout(async()=>{await newTok18();if(V17.v==='qr')R17()},0);return `<div class="h17">${back17(tr('بطاقتي للعيادة','My clinic card'))}<div class="emp17"><div>⏳</div><p>${tr('جارٍ إنشاء الرمز...','Creating your code...')}</p></div></div>`}
- const url='https://rawwa.ly/c/'+k.t;setTimeout(tick18,500);
+ const url='https://rawaa.ly/c/'+k.t;setTimeout(tick18,500);
  return `<div class="h17">${back17(tr('بطاقتي للعيادة','My clinic card'))}<div class="c17 qrc18"><div class="qrb18">${qrSvg(url)}</div><b class="qrt18" dir="ltr">${fmtTok(k.t)}</b><div class="sm15" style="width:100%"><i id="qb18" style="width:${Math.max(0,(k.exp-Date.now())/1200)}%;background:#F28A0F"></i></div><small>${tr('يتجدد الرمز تلقائياً بعد','The code refreshes in')} <b id="qc18">${Math.max(0,Math.ceil((k.exp-Date.now())/1000))}</b> ${tr('ثانية','s')}</small><small>${esc14(ACC.name)} · ${esc14(ACC.code)}</small></div>
  <p class="sub" style="margin:0">🔒 ${tr('الرمز مفتاح مؤقت فقط ولا يحتوي على بياناتك. يفتحه الطبيب المحجوز عنده أو الإدارة، وكل فتح للملف يُسجَّل.','The code is only a short-lived key and holds none of your data. Only your booked doctor or admin can open it, and every access is logged.')}</p>
  <div class="sh">${tr('ما الذي يراه الطبيب؟','What your doctor sees')}</div><div class="c17"><small>✓ ${tr('الاسم ورقم ملفك وسجل جلساتك معه','Your name, file number and your sessions with them')}</small><button class="swr18${S18.sh.i?' on':''}" data-h="qsh" data-k="i"><span class="sws${S18.sh.i?' on':''}"></span><span>${tr('رقم هاتفي وجهة الطوارئ','My phone and emergency contact')}</span></button><button class="swr18${S18.sh.m?' on':''}" data-h="qsh" data-k="m"><span class="sws${S18.sh.m?' on':''}"></span><span>${tr('ملخص مزاجي آخر 14 يوماً','My mood summary (last 14 days)')}</span></button><small>${tr('يُطبَّق التغيير عند تجديد الرمز.','Changes apply when the code refreshes.')}</small></div>
@@ -4581,7 +4581,7 @@ function res18(code){const raw=String(code||'').trim(),c=raw.split('/').pop().re
  const ss=[].concat(myS(),(window.RW&&RW.newb)||[]).filter(s=>s&&s.doc===dD&&s.st!==1).sort((a,b)=>a.d<b.d?1:-1);
  if(!ss.length&&!S18.any){log(0,'NOT_YOUR_PATIENT');RES18={ok:false,msg:tr('هذا المريض ليس لديه حجز معك، فلا يمكنك فتح ملفه.','This patient has no booking with you, so you cannot open the file.')};return drR()}
  log(1);const sh=k.share||{},mv=sh.mood?mood14():[];RES18={ok:true,code:k.code,name:k.name,sh,ss,noBook:!ss.length,mood:mv,age:ACC.dob?Math.max(0,Math.floor((Date.now()-new Date(ACC.dob))/31557600000)):null};drR()}
-function dq18(){const d=D[L],ln=L==='ar'?0:1,k=TK18(),url='https://rawwa.ly/d/RW-D'+(dD+1),r=RES18;
+function dq18(){const d=D[L],ln=L==='ar'?0:1,k=TK18(),url='https://rawaa.ly/d/RW-D'+(dD+1),r=RES18;
  let res='';if(r){if(!r.ok)res=`<div class="box" style="border-color:#d64545;margin-top:12px"><b style="color:#d64545">⛔ ${r.msg}</b></div>`;
   else{const pa=S18.ci.filter(x=>x.code===r.code&&x.doc===dD).slice(-1)[0];res=`<div class="box" style="margin-top:12px"><div style="display:flex;gap:12px;align-items:center;margin-bottom:8px"><span class="av">${esc14(r.name)[0]}</span><div><b style="font-size:16px">${esc14(r.name)}</b><br><small style="color:var(--mut)">${tr('رقم الملف','File no.')}: <span dir="ltr">${esc14(r.code)}</span>${r.age!=null?' · '+r.age+' '+tr('سنة','y'):''}</small></div></div>
   ${r.noBook?`<div class="rmb" style="margin:0 0 8px">${tr('زيارة بدون حجز مسبق معك (وضع التجربة). في النسخة الحية يُرفض الدخول إلا للطبيب المحجوز عنده.','Walk-in without a booking with you (demo mode). In the live version access is refused unless the patient is booked with you.')}</div>`:''}
