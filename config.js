@@ -5,8 +5,8 @@ window.RW_SITE={
   whatsapp:"",         // رقم واتساب العيادة بصيغة دولية بدون +، مثال: 218910000000
   phone:"",            // رقم الهاتف الظاهر في الموقع
   iceServers:null,     // اختياري: خوادم TURN لتحسين الاتصال خلف الشبكات المغلقة، مثل [{urls:"turn:...",username:"..",credential:".."}]
-  appBase:"",          // اتركه فارغاً إن رُفع التطبيق في مجلدي app/ و portal/ داخل نفس الموقع (الافتراضي). أو ضع رابطاً كاملاً مثل "https://app.rawaa.ly/"
-  email:"info@rawaa.ly",
+  appBase:"",          // اتركه فارغاً إن رُفع التطبيق في مجلدي app/ و portal/ داخل نفس الموقع (الافتراضي). أو ضع رابطاً كاملاً مثل "https://app.rawwa.ly/"
+  email:"info@rawwa.ly",
   address_ar:"بنغازي، ليبيا",
   address_en:"Benghazi, Libya"
 };
