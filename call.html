@@ -126,7 +126,7 @@ async function onmsg(m){if(!m||m.f===me||ended)return;
 $('#join').onclick=async()=>{
  if(!room){err(T('رابط الجلسة غير صحيح (لا يوجد رمز غرفة).','Invalid session link (no room code).'));return}
  if(!window.RTCPeerConnection){err(T('هذا المتصفح لا يدعم المكالمات.','This browser does not support calls.'));return}
- if(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(room)&&C.supabaseUrl&&C.supabaseKey){
+ if(room&&C.supabaseUrl&&C.supabaseKey){
   try{const r=await fetch(C.supabaseUrl+'/rest/v1/rpc/room_window',{method:'POST',headers:{apikey:C.supabaseKey,Authorization:'Bearer '+C.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify({p_room:room})});
    const j=await r.json(),w=Array.isArray(j)?j[0]:null;
    if(w){const st=new Date(w.start_at).getTime(),now=Date.now(),loc=L==='en'?'en-GB':'ar-LY',tz={timeZone:'Africa/Tripoli'},
