@@ -136,7 +136,7 @@ $('#join').onclick=async()=>{
     if(now>st+2*3600000){err(T('انتهى وقت هذه الجلسة.','This session time has ended.'));return}}
   }catch(e){}}
  if(!local&&!confirm(T('لم نتمكن من الوصول للميكروفون. هل تريد الانضمام للاستماع فقط؟','Microphone is unavailable. Join as listen-only?')))return;
- const n=$('#nm').value.trim();if(!n){err(T('اكتب اسمك.','Enter your name.'));return}err('');
+ const n=$('#nm').value.trim()||(role==='doctor'?T('الطبيب','Doctor'):T('المريض','Patient'));err('');
  $('#join').disabled=true;sessionStorage.setItem('rwn',n);
  await loadTurn();sig=await openSig(m=>{chain=chain.then(()=>onmsg(m)).catch(()=>{})});newPC();
  $('#lobby').style.display='none';$('#call').style.display='block';const lv=$('#local');lv.srcObject=local;if(!local||!local.getVideoTracks().length)lv.style.display='none';setSt('wait');lang(L);
@@ -157,6 +157,7 @@ $('#bs').onclick=async()=>{if(!pc)return;const snd=pc.getSenders().find(s=>s.tra
  try{const ss=await navigator.mediaDevices.getDisplayMedia({video:true});const tr=ss.getVideoTracks()[0];if(snd)await snd.replaceTrack(tr);else pc.addTrack(tr,ss);sharing=true;$('#bs').classList.add('on');$('#local').classList.add('share');$('#local').srcObject=ss;dc&&dc.readyState==='open'&&dc.send(JSON.stringify({k:'st',v:T('يشارك شاشته','Sharing screen')}));tr.onended=stopShare}catch(e){}};
 async function stopShare(){sharing=false;$('#bs').classList.remove('on');$('#local').classList.remove('share');$('#local').srcObject=local;const cam=local&&local.getVideoTracks()[0],snd=pc.getSenders().find(s=>s.track&&s.track.kind==='video');if(snd&&cam)await snd.replaceTrack(cam);dc&&dc.readyState==='open'&&dc.send(JSON.stringify({k:'st',v:''}))}
 $('#bl').onclick=async()=>{const u=new URL(location.href);u.searchParams.set('role',role==='doctor'?'patient':'doctor');u.searchParams.delete('l');try{await navigator.clipboard.writeText(u.toString());$('#bl').textContent='✅';setTimeout(()=>$('#bl').textContent='🔗',1500)}catch(e){prompt(T('انسخ الرابط','Copy the link'),u.toString())}};
-$('#nm').value=sessionStorage.getItem('rwn')||'';lang(L);media().then(()=>{lang(L)});
+$('#nm').value=sessionStorage.getItem('rwn')||'';lang(L);
+(async()=>{if(!room||!C.supabaseUrl||!C.supabaseKey)return;try{const r=await fetch(C.supabaseUrl+'/rest/v1/rpc/room_people',{method:'POST',headers:{apikey:C.supabaseKey,Authorization:'Bearer '+C.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify({p_room:room})});const j=await r.json(),w=Array.isArray(j)?j[0]:null;if(!w)return;const nm=(role==='doctor'?w.doctor_name:w.patient_name)||'';if(nm&&!$('#nm').value.trim())$('#nm').value=nm.slice(0,40)}catch(e){}})();media().then(()=>{lang(L)});
 if(!room)err(T('رابط الجلسة غير صحيح (لا يوجد رمز غرفة).','Invalid session link (no room code).'));
 </script></body></html>
