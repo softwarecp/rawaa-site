@@ -535,7 +535,7 @@ body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;b
 /* v26: no demo 'start call' after booking in live mode */
 body.rwlive #p5 [data-t=callJoin]{display:none!important}
 </style>
-<link rel="stylesheet" href="native.css?v=29">
+<link rel="stylesheet" href="native.css?v=30">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Alexandria:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&family=Arvo:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -655,7 +655,7 @@ body.rwlive #p5 [data-t=callJoin]{display:none!important}
 </main>
 
 <script src="config.js" onerror="void 0"></script>
-<script src="native.js?v=29"></script>
+<script src="native.js?v=30"></script>
 <script>//---------------------------------------------------------------------
 //
 // QR Code Generator for JavaScript
@@ -3522,11 +3522,18 @@ const CAL={p:{m:new Date(today().getFullYear(),today().getMonth(),1)},d:{m:new D
 const BK={date:null};
 const fullDay=(i,d)=>(d.getDate()+i)%9===0;
 const booked=(i,d,s)=>(d.getDate()*7+i*13+s*5+d.getMonth())%6===0;
+/* Real availability from the server, per specialist: {st:1 loading|0 ready|-1 failed|-2 not bookable, work:[weekday], off:Set(day), taken:{day:Set(slot)}}.
+   The made-up fullDay/booked/DOFF rules above are for the offline demo only and never apply once a backend is configured. */
+const AV={},LIVECAL=!!(window.RW_CFG&&RW_CFG.url&&RW_CFG.key&&!/YOUR|xxxx/i.test(RW_CFG.url+RW_CFG.key));
+const avSt=i=>!LIVECAL||(AV[i]&&AV[i].ok)?0:AV[i]?AV[i].st:1;
 function dayState(key,i,d){const t=today();if(d<t)return 'past';
- if(key==='p'){if(d>addD(t,60))return 'far';if(!wdays(i).includes(d.getDay())||dOff(i).has(ISO(d)))return 'closed';if(fullDay(i,d))return 'full';return 'ok'}
+ if(key==='p'){if(d>addD(t,60))return 'far';
+  if(LIVECAL){const a=AV[i];if(!a||!a.ok||!a.work.includes(d.getDay())||a.off.has(ISO(d)))return 'closed';if(freeSlots(i,d).length)return 'ok';return a.taken[ISO(d)]?'full':'closed'}
+  if(!wdays(i).includes(d.getDay())||dOff(i).has(ISO(d)))return 'closed';if(fullDay(i,d))return 'full';return 'ok'}
  if(!wdays(i).includes(d.getDay()))return 'closed';return dOff(i).has(ISO(d))?'off':'ok'}
 function firstAvail(i){let d=today();for(let k=0;k<61;k++,d=addD(d,1)){if(dayState('p',i,d)==='ok'){const sl=freeSlots(i,d);if(sl.length)return d}}return null}
-function freeSlots(i,d){const t=today(),now=new Date(),h=now.getHours()+now.getMinutes()/60,r=[];SLH.forEach((x,s)=>{if(booked(i,d,s))return;if(+d===+t&&x<=h+1)return;r.push(s)});return r}
+function freeSlots(i,d){const t=today(),now=new Date(),h=now.getHours()+now.getMinutes()/60,r=[],a=AV[i],tk=LIVECAL&&a&&a.ok?a.taken[ISO(d)]:null;if(LIVECAL&&!(a&&a.ok))return r;
+ SLH.forEach((x,s)=>{if(LIVECAL?tk&&tk.has(s):booked(i,d,s))return;if(+d===+t&&x<=h+1)return;r.push(s)});return r}
 function calH(key,i){const st=CAL[key],m=st.m,ar=L==='ar',start=ar?6:0;
  const first=new Date(m.getFullYear(),m.getMonth(),1),off=(first.getDay()-start+7)%7,dim=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
  const hd=ar?['س','ح','ن','ث','ر','خ','ج']:['S','M','T','W','T','F','S'];
@@ -3540,6 +3547,12 @@ function calH(key,i){const st=CAL[key],m=st.m,ar=L==='ar',start=ar?6:0;
  return `<div class="cal14"><div class="cm14"><button data-w="calm" data-k="${key}" data-n="-1" ${m<=cm?'disabled':''} aria-label="prev">${ar?'›':'‹'}</button><b>${mt}</b><button data-w="calm" data-k="${key}" data-n="1" ${m>=mx?'disabled':''} aria-label="next">${ar?'‹':'›'}</button></div><div class="cg14">${hd.map(x=>`<span>${x}</span>`).join('')}${c}</div></div>`}
 function calLegend(key){return key==='p'?`<div class="lg14b"><span><i class="ok"></i>${tr('متاح','Available')}</span><span><i class="full"></i>${tr('مكتمل','Full')}</span><span><i class="closed"></i>${tr('غير متاح','Unavailable')}</span></div>`:`<div class="lg14b"><span><i class="ok"></i>${tr('يوم عمل','Working day')}</span><span><i class="off"></i>${tr('إجازة (مغلق)','Day off (closed)')}</span><span><i class="closed"></i>${tr('عطلة أسبوعية','Weekly off')}</span></div>`}
 function calR(){const box=$('#cal');if(!box)return;
+ const st=avSt(doc),sl=$('#slots');if(LIVECAL&&(step===5||step===6))return;   // paying or done: the chosen time must not move
+ if(sl){sl.style.display=st<0?'none':'';$$('#slots .slot').forEach(b=>b.classList.toggle('ldg',st===1))}
+ if(st){const sb=$('#p4 .sub'),cf=$('#confirm');if(sb)sb.textContent=st===1?tr('جارٍ تحميل المواعيد المتاحة…','Loading available times…'):'';
+  $$('#slots .slot').forEach(b=>{b.disabled=true;b.classList.remove('on')});if(cf){cf.disabled=true;cf.style.opacity=.5}
+  box.innerHTML=st===1?`<div class="skcal" role="status" aria-busy="true"><span class="sr-only">${tr('جارٍ التحميل','Loading')}</span>${RWN.sk.line('45%',14)}<div>${'<span class="sk"></span>'.repeat(35)}</div></div>`
+   :st===-1?ldErr('avre'):`<p class="sub">${tr('هذا الطبيب غير متاح للحجز بعد.','This doctor is not available for booking yet.')}</p>`;return}
  if(BK.date){const d=parse(BK.date);if(dayState('p',doc,d)!=='ok'||!freeSlots(doc,d).length)BK.date=null}
  if(!BK.date){const f=firstAvail(doc);BK.date=f?ISO(f):null;if(f)CAL.p.m=new Date(f.getFullYear(),f.getMonth(),1)}
  box.innerHTML=`<div class="dn14"><span>${tr('التقويم مع','Calendar for')} <b>${nm(doc)}</b></span></div>`+calH('p',doc)+calLegend('p');
@@ -4096,7 +4109,7 @@ function loadLib(cb){if(window.supabase&&window.supabase.createClient)return cb(
 const sbTry=async q=>{try{return (await q)||{}}catch(e){return{error:e}}};
 /* repaint whatever is on screen and depends on server data */
 function repaint(){setR();if($('#p18.on')&&V17.v==='home'){V17.keep=1;R17()}if($('#p17.on')&&['inv','dev'].includes(SUB))keepScroll(sub15)}
-function bootDone(){if(!LD.boot)return;LD.boot=false;repaint()}
+function bootDone(){if(!LD.boot)return;LD.boot=false;if(!window.RW_LIVE){D[L].D.forEach((n,i)=>{AV[i]={st:-1}});calR()}repaint()}
 async function reload16(){if(!window.RW_LIVE||!ME)return false;await Promise.all([pullProfile(),pullApps(),pullDevs()]);return LD.prof!==-1&&LD.apps!==-1&&LD.devs!==-1}
 async function pullProfile(){const uid=ME&&ME.id;if(pend)return;if(!uid)return;if(!ACC.live&&LD.prof!==1){LD.prof=1;repaint()}
  const{data:p,error}=await sbTry(SB.from('profiles').select('id,role,full_name,name_en,phone,email,dob,gender,city,em_name,em_phone,photo,wallet,pref_pm,pm_numbers,settings,invite_code,created_at').eq('id',uid).single());if(!ME||ME.id!==uid||pend)return;if(error||!p){if(!ACC.live){LD.prof=-1;repaint()}return}
@@ -4252,19 +4265,20 @@ async function bookLive(btn){
  const done=RWN.busy(btn,tr('جارٍ تأكيد الحجز','Confirming your booking'));
  const{error}=await sbTry(SB.rpc('book_session',{p_doctor:id,p_day:iso16(BK.date),p_slot:slot,p_type:typ,p_pm:VCH.on?14:pay,p_voucher:VCH.on?(VCH.code||'').toUpperCase().replace(/[^A-Z0-9]/g,''):null,p_discount:(typeof DC21!=='undefined'&&DC21.res&&DC21.res.ok)?(DC21.code||'').toUpperCase().replace(/[^A-Z0-9]/g,''):null}));
  done();
- if(error){toast15(errT(error),1);if(/SLOT_TAKEN/.test(error.message)){await refreshTaken();go(4)}else if(/INSUFFICIENT|VOUCHER/.test(error.message)){VCH.res=null;fillPay()}return}
+ if(error){toast15(errT(error),1);if(/SLOT_TAKEN|DOCTOR_OFF|DOCTOR_UNAVAILABLE|PAST_DATE|TOO_FAR/.test(error.message)){const a=AV[doc];if(a&&a.ok&&/SLOT_TAKEN/.test(error.message))(a.taken[BK.date]=a.taken[BK.date]||new Set()).add(slot);go(4);loadAvail(1)}else if(/INSUFFICIENT|VOUCHER/.test(error.message)){VCH.res=null;fillPay()}return}
  RWN.haptic('success');go(5);pullProfile();pullApps()}
 document.addEventListener('click',e=>{const t=e.target.closest('#paynow');if(!t||!window.RW_LIVE)return;e.stopImmediatePropagation();e.preventDefault();bookLive(t)},true);
 
-/* ---- taken slots: grey out what is already booked ---- */
-let TAKEN=new Set();
-async function refreshTaken(){if(!window.RW_LIVE)return;const id=DOCID[doc],day=BK.date,n=LD.slotN=(LD.slotN||0)+1;TAKEN=new Set();
- if(id&&day){LD.slots=1;paintTaken();const{data}=await sbTry(SB.rpc('taken_slots',{p_doctor:id,p_from:day,p_to:day}));if(n!==LD.slotN)return;(data||[]).forEach(r=>TAKEN.add(+r.slot))}
- LD.slots=0;paintTaken()}
-function paintTaken(){const bs=$$('#slots .slot'),ld=LD.slots===1;bs.forEach((b,i)=>{const t=TAKEN.has(i);b.classList.toggle('ldg',ld);b.disabled=ld||t||b.classList.contains('slb14');b.style.opacity=t?.35:'';b.title=t?tr('محجوز','Booked'):''});
- const free=bs.map((b,i)=>b.disabled?-1:i).filter(i=>i>=0),cf=$('#confirm');
- if(!ld&&TAKEN.has(slot)&&free.length)slot=free[0];
- bs.forEach((b,i)=>b.classList.toggle('on',i===slot&&!b.disabled));if(cf){cf.disabled=ld||!free.length;cf.style.opacity=cf.disabled?.5:1}}
+/* ---- real availability: working days, days off and taken times (app + website bookings); no names come with it ---- */
+async function loadAvail(force){const i=doc,id=DOCID[i];if(!window.RW_LIVE||!SB)return;
+ const a=AV[i]||(AV[i]={st:1});if(a.busy&&!force)return a.busy;const n=a.n=(a.n||0)+1;if(!a.ok)a.st=1;calR();
+ return a.busy=(async()=>{const{data:v,error}=id?await sbTry(SB.rpc('web_availability',{p_doctor:id,p_from:ISO(today()),p_to:ISO(addD(today(),60))})):{error:{message:'DOCTOR_UNAVAILABLE'}};
+  if(n!==a.n)return;a.busy=null;
+  if(/DOCTOR_UNAVAILABLE/.test((error&&error.message)||'')){a.ok=0;a.st=-2}
+  else if(error||!v){if(!a.ok)a.st=-1}   // keep the last good answer; the server checks again when booking
+  else{a.work=(v.work_days||[]).map(Number);a.off=new Set(v.off||[]);a.taken={};(v.taken||[]).forEach(x=>(a.taken[x.day]=a.taken[x.day]||new Set()).add(+x.slot));a.ok=1;a.st=0}
+  if(doc===i)calR()})()}
+W.avre=()=>{if(window.RW_LIVE)loadAvail(1);else location.reload()};
 
 /* ---- history from the server ---- */
 function hookData(){const _m=myS;myS=()=>window.RW_LIVE&&ME?LIVEAPP:_m()}
@@ -4385,16 +4399,15 @@ function hookChat(){
 function hookGo(){const _g=go;go=function(n){
   if(n===10&&window.RW_LIVE&&ME&&!guest){return _g.call(this,1)}   // already signed in
   _g.apply(this,arguments);
-  if(window.RW_LIVE){if(n===4||n===3){refreshTaken()}if(n===8){pullProfile()}if(n===17&&SUB==='dev')pullDevs();if(n===17&&SUB==='inv')pullApps()}};
- const _cd=W.cald;W.cald=function(t){_cd.apply(this,arguments);if(window.RW_LIVE)setTimeout(refreshTaken,0)};
- const _rd=render;render=function(){_rd.apply(this,arguments);if(window.RW_LIVE)paintTaken()}}
+  if(window.RW_LIVE){if(n===4||n===3)loadAvail();if(n===8){pullProfile()}if(n===17&&SUB==='dev')pullDevs();if(n===17&&SUB==='inv')pullApps()}};
+}
 
 function startLive(){
  SB=window.supabase.createClient(CFG16.url,CFG16.key,{auth:{persistSession:true,autoRefreshToken:true}});
  window.RW_SB=SB;ORIG=Object.assign({},W);Object.assign(W,LIVEW);
  window.RW_BOT={ok:(()=>{try{return localStorage.getItem('rw_botc')==='1'}catch(_){return false}})(),human:0,busy:0,h:[],tk:null,tid:null,ticket:null,lastQ:''};
  document.body.classList.add('rwlive');window.RW_LIVE=true;hookSave();hookUI();hookData();hookLogin();hookGo();hookChat();
- ACC.pass='';
+ ACC.pass='';if(step===3||step===4)loadAvail();
  const slow=setTimeout(bootDone,8000);
  sbTry(SB.auth.getSession()).then(({data})=>{clearTimeout(slow);if(data&&data.session)afterLogin(data.session);else{clearLocal();bootDone()}setR();if(step===10)xR10()});
  SB.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT'&&ME){clearLocal();setR()}});
