@@ -1,0 +1,38 @@
+# Secrets and credentials (server-side keys belong in Supabase secrets)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+.netrc
+.my.cnf
+secrets/
+
+# Patient data, uploads and exports
+uploads/
+exports/
+patient-data/
+*.csv
+*.xlsx
+
+# Backups and database dumps
+backups/
+*.bak
+*.old
+*.orig
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.dump
+*.sql.gz
+
+# Tools, logs and operating system files
+node_modules/
+.supabase/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
