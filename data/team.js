@@ -54,7 +54,8 @@ window.RW_TEAM={
      "Specialised courses in psychological diagnosis and measurement, anxiety disorders and personality disorders"
     ]
    ],
-   "img": "img/team/d1.jpg"
+   "img": "img/team/d1-v2.jpg",
+   "slug": "islam-ramadan"
   },
   {
    "id": 2,
@@ -138,7 +139,8 @@ window.RW_TEAM={
      "Founding member, Libyan Organization for Counselling and Psychotherapy"
     ]
    ],
-   "img": "img/team/d2.jpg"
+   "img": "img/team/d2-v2.jpg",
+   "slug": "aziza-belkhair"
   },
   {
    "id": 3,
@@ -193,7 +195,8 @@ window.RW_TEAM={
      "Arab Board fellowship (clinical doctorate) in Psychiatry"
     ]
    ],
-   "img": "img/team/d3.jpg"
+   "img": "img/team/d3-v2.jpg",
+   "slug": "altariq-binshakban"
   },
   {
    "id": 4,
@@ -265,7 +268,8 @@ window.RW_TEAM={
      "Founder of the Arab Initiative in Libya against the social stigma of mental illness (2022)"
     ]
    ],
-   "img": "img/team/d4.jpg"
+   "img": "img/team/d4-v2.jpg",
+   "slug": "aya-aldaifar"
   },
   {
    "id": 5,
@@ -312,7 +316,64 @@ window.RW_TEAM={
      "4 years of experience in psychiatry"
     ]
    ],
-   "img": "img/team/d5.jpg"
+   "img": "img/team/d5-v2.jpg",
+   "slug": "nada-mehran"
+  },
+  {
+   "id": 6,
+   "ar": "أ. زينب أخليف",
+   "en": "Zainab Akhlaif",
+   "rar": "أخصائية نفسية",
+   "ren": "Psychologist",
+   "fee": 0,
+   "rate": 0,
+   "cnt": 0,
+   "sp": [
+    [
+     "العلاج المعرفي السلوكي (CBT)",
+     "Cognitive behavioural therapy (CBT)"
+    ],
+    [
+     "العلاقات والأسرة",
+     "Relationships & family"
+    ],
+    [
+     "الإدمان",
+     "Addiction"
+    ],
+    [
+     "التربية الخاصة",
+     "Special education"
+    ]
+   ],
+   "about": [
+    "أخصائية نفسية وطالبة ماجستير في علم النفس، حاصلة على دبلومات تخصصية في العلاج المعرفي السلوكي (CBT)، والإرشاد الأسري والعلاقات بمختلف أنواعها، وعلاج الإدمان، بالإضافة إلى البورد الأمريكي في التربية الخاصة.",
+    "Psychologist and master student in psychology, with specialist diplomas in cognitive behavioural therapy (CBT), family counselling and relationships of all kinds, and addiction treatment, as well as the American Board in special education."
+   ],
+   "cred": [
+    [
+     "طالبة ماجستير في علم النفس",
+     "Master student in psychology"
+    ],
+    [
+     "دبلوم تخصصي في العلاج المعرفي السلوكي (CBT)",
+     "Specialist diploma in cognitive behavioural therapy (CBT)"
+    ],
+    [
+     "دبلوم تخصصي في الإرشاد الأسري والعلاقات بمختلف أنواعها",
+     "Specialist diploma in family counselling and relationships of all kinds"
+    ],
+    [
+     "دبلوم تخصصي في علاج الإدمان",
+     "Specialist diploma in addiction treatment"
+    ],
+    [
+     "البورد الأمريكي في التربية الخاصة",
+     "American Board in special education"
+    ]
+   ],
+   "img": "img/team/d6-v2.jpg",
+   "slug": "zainab-akhlaif"
   }
  ]
 };

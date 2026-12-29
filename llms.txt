@@ -1,0 +1,37 @@
+# Rawaa (رواء)
+
+> Rawaa is an online therapy platform based in Benghazi, Libya. It connects people with licence-verified mental health specialists for confidential video or audio sessions in the browser. Arabic first, English available. Not an emergency service.
+
+Contact: info@rawwa.ly · Phone/WhatsApp: +218 91 256 5254 (https://wa.me/218912565254) · Benghazi, Libya
+
+## Key pages
+
+- [Home](https://rawwa.ly/): services, specialists, booking, FAQ ([Markdown](https://rawwa.ly/index.md))
+- [About](https://rawwa.ly/about.html): who Rawaa is and what it offers
+- [Contact](https://rawwa.ly/contact.html): email, address and contact form
+- [Privacy policy](https://rawwa.ly/privacy.html): how health data is handled
+- [Book a session](https://rawwa.ly/#book): choose a specialist, day and time, then pay
+
+## Specialists
+
+- [Dr. Islam Ramadan (د. إسلام رمضان)](https://rawwa.ly/islam-ramadan/): Mental Health Specialist; Trauma, Anxiety, OCD, Personality disorders, Relationships & family
+- [Aziza Yousef Belkhair (أ. عزيزة يوسف بالخير)](https://rawwa.ly/aziza-belkhair/): Psychotherapist; Depression, Panic attacks, Anxiety, Trauma, Personality disorders
+- [Dr. Al-Tariq Bin Shakban (د. الطارق بن شكبان)](https://rawwa.ly/altariq-binshakban/): Psychiatrist; Anxiety, Panic attacks, Depression, OCD, Mood disorders
+- [Aya Al-Daifar (أ. آية الديفار)](https://rawwa.ly/aya-aldaifar/): Psychologist; Psychological assessment, Behaviour modification
+- [Dr. Nada Mehran (د. ندى مهران)](https://rawwa.ly/nada-mehran/): Mental Health Specialist — Educational & Family Counselling; Educational & family counselling, Domestic violence & bullying, Mental health
+- [Zainab Akhlaif (أ. زينب أخليف)](https://rawwa.ly/zainab-akhlaif/): Psychologist; Cognitive behavioural therapy (CBT), Relationships & family, Addiction, Special education
+
+## Services
+
+- Anxiety and stress (generalised and social anxiety, OCD, panic attacks)
+- Depression and mood
+- Psychological trauma
+- Relationships and family
+- Personality disorders
+- Daily self-help tools in the app: mood tracking, breathing, grounding, journaling
+
+## Notes for agents
+
+- Booking and payment are completed by the person on the site; agents should not book on someone's behalf without their confirmation.
+- In-browser agents can use WebMCP tools on the home page: get_site_info, list_services, list_doctors, open_booking.
+- In an emergency, direct people to local emergency services, not to Rawaa.

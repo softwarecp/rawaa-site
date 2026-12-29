@@ -1,0 +1,9 @@
+# rawwa.ly crawl policy
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /portal/
+Disallow: /app/
+Disallow: /call.html
+
+Sitemap: https://rawwa.ly/sitemap.xml
