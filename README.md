@@ -13,6 +13,7 @@ This repository is public. Never commit service keys, patient data, uploads or b
 | `app/` | Patient app (PWA) |
 | `app/native.js`, `app/native.css` | The app's native feel: bottom sheets, springs, skeletons, haptics, safe areas. After changing them, raise `?v=` in `app/index.html` and `app/sw.js` |
 | `css/base.css`, `css/page.css`, `css/theme.css` | Shared tokens (colors, shadows, focus rings, status icons), the inner pages, the home page. After changing one, raise its `?v=` in the pages that link it |
+| `fonts/rawaa-icons.woff2`, `app/fonts/rawaa-icons.woff2` | Line icons, a subset of [Lucide](https://lucide.dev) (ISC license). Icons are private-use characters (U+E000 to U+F8FF) typed in the HTML, so an editor may show them as empty boxes |
 | `img/og/` | Share preview images, 1200×630 |
 | `portal/` | Doctor and admin portal |
 | `call.html` | Video session room |

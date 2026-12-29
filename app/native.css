@@ -1,7 +1,7 @@
 /* Rawaa native layer — styles for native.js. Loaded after the inline styles in index.html.
    --sp-* easings are generated from real spring constants in native.js; the values here are the no-JS fallback. */
 :root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
- --focus:#143463;--code:'IBM Plex Sans Arabic',ui-monospace,monospace;
+ --focus:#143463;--code:'Rawaa Icons','IBM Plex Sans Arabic',ui-monospace,monospace;
  --i-ok:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
  --i-bad:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5 2.5 20h19zM12 10v4.5M12 17.4v.1'/%3E%3C/svg%3E");
  --i-wait:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5.5l3.5 2'/%3E%3C/svg%3E");
@@ -188,3 +188,6 @@
  .nav button{flex:0 0 auto}
  .dk .nav{background:#0c1726;border-color:#283b57}.dk .nav button:hover{background:#13233a}.dk .nav button.on{background:#2a2118;box-shadow:inset 0 0 0 1px #6b4a1c}
 }
+
+/* line icons take the text color of their box */
+.si,.nxi,.t17>:first-child:not(b):not(small),.gem,.nat span{color:#b45f00}.nx17.cta .nxi{color:#fff}.dk .t17>:first-child:not(b):not(small),.dk .gem,.dk .nat span{color:#ffa22e}.bigemo,.emp17 div{color:#6f86a8}.okc .bigemo{color:#b45f00}.dk .okc .bigemo{color:#ffa22e}

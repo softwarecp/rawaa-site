@@ -1,7 +1,7 @@
 /* Rawaa — theme: IBM Plex Sans Arabic (text/UI) + Alexandria (headings); navy + orange on a soft light background */
 :root{
-  --fh:'Alexandria','IBM Plex Sans Arabic',system-ui,sans-serif;
-  --fb:'IBM Plex Sans Arabic',system-ui,sans-serif;
+  --fh:'Rawaa Icons','Alexandria','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --fb:'Rawaa Icons','IBM Plex Sans Arabic',system-ui,sans-serif;
 }
 html{background:var(--bg)}
 body{font-family:var(--fb);color:var(--ink);
@@ -188,3 +188,6 @@ html[dir=rtl] .scr20 .tm{inset-inline-start:auto;left:11%}html[dir=rtl] .scr20 .
 
 /* watermark: شعار رواء كخلفية شفافة (غيّر opacity للتحكم بالشدة) */
 body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;background:url(../img/watermark.webp) center 55%/min(80vmin,640px) no-repeat;opacity:.06;mix-blend-mode:multiply}
+
+/* line icons take the text color of their box */
+.c .i,.row .ic{color:var(--or-ink)}.join .i,.feat .c .i{color:#ffb45c}

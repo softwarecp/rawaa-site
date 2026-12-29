@@ -8,8 +8,8 @@ window.RW_TEAM={
    "rar": "أخصائي الصحة النفسية",
    "ren": "Mental Health Specialist",
    "fee": 100,
-   "rate": 4.9,
-   "cnt": 128,
+   "rate": 0,
+   "cnt": 0,
    "sp": [
     [
      "الصدمات",

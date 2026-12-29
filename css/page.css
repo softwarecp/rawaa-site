@@ -1,11 +1,11 @@
 /* Rawaa — text pages: about, contact, privacy and the specialist pages */
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;line-height:1.95}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Rawaa Icons','IBM Plex Sans Arabic',system-ui,sans-serif;line-height:1.95}
 /* the logo, headings, cards and text all start on the same line: 820px column, 18px gutter */
 header{background:#fff;border-bottom:1px solid var(--line);padding:12px max(18px,calc((100% - 820px)/2 + 18px));display:flex;align-items:center;gap:12px}
 header img{height:34px;display:block}header .sp{flex:1}
 button,a.b{border:0;border-radius:10px;padding:8px 14px;background:var(--navy);color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
 main{max-width:820px;margin:0 auto;padding:26px 18px 60px;box-sizing:border-box}
-h1,h2{font-family:'Alexandria','IBM Plex Sans Arabic',sans-serif;color:var(--navy)}h2{margin-top:30px;font-size:19px}
+h1,h2{font-family:'Rawaa Icons','Alexandria','IBM Plex Sans Arabic',sans-serif;color:var(--navy)}h2{margin-top:30px;font-size:19px}
 main a:not(.b){color:var(--navy3)}
 .n{position:relative;background:var(--soft);border-radius:12px;padding:12px 16px;color:var(--warn);font-size:14px}
 .n.ic-bad{padding-inline-start:46px}.n.ic-bad::before{position:absolute;inset-inline-start:16px;top:16px;width:20px;height:20px;margin:0}

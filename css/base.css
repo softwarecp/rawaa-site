@@ -14,7 +14,7 @@
   /* depth */
   --sh:0 12px 34px rgba(20,52,99,.09);--sh-lg:0 20px 50px rgba(20,52,99,.14);
   --focus:#143463;
-  --code:'Rawaa Code','IBM Plex Sans Arabic',ui-monospace,monospace;
+  --code:'Rawaa Icons','Rawaa Code','IBM Plex Sans Arabic',ui-monospace,monospace;
   --i-ok:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
   --i-bad:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5 2.5 20h19zM12 10v4.5M12 17.4v.1'/%3E%3C/svg%3E");
   --i-wait:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5.5l3.5 2'/%3E%3C/svg%3E")
