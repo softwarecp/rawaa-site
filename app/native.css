@@ -169,3 +169,18 @@
 :is(.st15:is(.s0,.s1,.s2,.s3,.s4),.tk14 em:is(.ok,.op),.err15:not(:empty):not(.nil),.polmsg:not(:empty),.vm21:is(.ok,.bad),.escb,.warn14)::before{content:"";display:inline-block;width:1.15em;height:1.15em;margin-inline-end:.35em;vertical-align:-.2em;flex:none;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
 .warn14{text-align:start}
 .pv14 .ti14,.pv14 .kv td{font-variant-numeric:slashed-zero}
+
+/* dark mode: the same roles, mapped to readable values */
+.dk{--card:#13233a;--line:#283b57;--mut:#9aa7ba}
+.dk .cal14{--ink:#e8edf4}
+.dk .pg h2:not([style*="color"]),.dk .pg p>b,.dk .pg span>b,.dk .sum b{color:#e8edf4}
+.dk .sum,.dk .ct14,.dk .vm21{color:#aab6c8}
+.dk .chips14 button:not(.on),.dk .qa14 button,.dk .m14.s,.dk .lk-box15{background:#13233a;color:#e8edf4;border-color:#3a4e6b}
+.dk .cd14.ok:not(.sel){background:#15392a;color:#9fe0b8}.dk .cd14.full{background:#3d2f12;color:#f6cf84}.dk .cd14.off{background:#3f1f24;color:#ffb0b0}
+.dk .slot:disabled{background:#0f1c30;color:#8593a8}
+.dk .vbox21 .vm21{color:#5b6678}
+.hwr:not(.on) i{color:transparent}
+@media (min-width:1000px){
+ .nav button{flex:0 0 auto}
+ .dk .nav{background:#0c1726;border-color:#283b57}.dk .nav button:hover{background:#13233a}.dk .nav button.on{background:#2a2118;box-shadow:inset 0 0 0 1px #6b4a1c}
+}
