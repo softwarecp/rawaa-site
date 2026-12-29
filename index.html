@@ -189,7 +189,7 @@ footer .bt{border-top:1px solid #ffffff1c;padding-top:18px;display:flex;justify-
 
 <div class="md" id="md"><div class="bx"><button class="x" id="mx" aria-label="close">✕</button><div id="mb"></div></div></div>
 
-<script src="config.js" onerror="void 0"></script><script src="data/team.js" onerror="void 0"></script>
+<script src="config.js" onerror="void 0"></script><script src="data/team.js?v=2" onerror="void 0"></script>
 <script>
 const C=window.RW_SITE||{},TM=(window.RW_TEAM||{}).doctors||[],$=s=>document.querySelector(s);let L='ar';
 const T=(a,e)=>L==='ar'?a:e,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -213,14 +213,14 @@ function demoDisc(c){const x=(LS('rwdc')||{})[c]||(DEMOD[c]?{pct:DEMOD[c]}:null)
 async function dcheck(){readForm();const c=VNORM(B.dcode);B.dc=null;if(c.length<4){B.dc={ok:false};return BK.render()}B.dc={busy:true};BK.render();try{if(live()){const r=await rpc('check_discount',{p_code:c});B.dc=r&&r.valid?{ok:true,pct:+r.percent}:{ok:false}}else{const x=demoDisc(c);B.dc=x?{ok:true,pct:x.pct}:{ok:false}}}catch(e){B.dc={ok:false,err:/TOO_MANY/.test(String(e.message))}}BK.render()}
 async function vcheck(){readForm();const c=VNORM(B.vcode);B.vc=null;if(c.length<8){B.vc={ok:false};return BK.render()}B.vc={busy:true};BK.render();try{if(live()){const r=await rpc('check_voucher',{p_code:c});B.vc=r&&r.valid?{ok:true,bal:+r.balance}:{ok:false}}else{const u=LS('rwv')||{};const bal=c in u?u[c]:DEMOV[c];B.vc=bal>0?{ok:true,bal}:{ok:false}}}catch(e){B.vc={ok:false,err:/TOO_MANY/.test(String(e.message))}}BK.render()}
 const fx=n=>(Number(n)||0).toFixed(2);
-const SF=C.serviceFee!=null?C.serviceFee:0,pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+let SF=C.serviceFee!=null?C.serviceFee:0;const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 const B={step:1,doc:null,month:null,day:null,slot:null,type:1,pm:14,vcode:'',vc:null,dcode:'',dc:null,name:'',phone:'',note:'',agree:false,av:null,loading:false,err:'',busy:false,res:null};
 const docOf=id=>TM.find(d=>d.id===id);
 const fmtDay=s=>new Date(s+'T12:00:00').toLocaleDateString(L==='ar'?'ar-LY-u-nu-latn':'en-GB',{weekday:'long',day:'numeric',month:'long'});
 function BK_INIT(){const t=new Date();B.month=new Date(t.getFullYear(),t.getMonth(),1);const last=LS('rwlast');if(last&&TM.length&&!B.doc){}}
 async function loadAv(){const d=docOf(B.doc);B.av=null;B.loading=true;BK.render();const from=ymd(new Date()),to=ymd(new Date(Date.now()+61*864e5));
- try{if(live()){const a=await rpc('web_availability',{p_doctor:B.doc,p_from:from,p_to:to});B.av=a}else{B.av={work_days:[6,0,1,2,3,4],off:[],taken:(LS('rwb')||[]).filter(x=>x.doc===B.doc&&x.status!=='cancelled').map(x=>({day:x.day,slot:x.slot}))}}}
+ try{if(live()){const a=await rpc('web_availability',{p_doctor:B.doc,p_from:from,p_to:to});B.av=a;if(d&&a.fee!=null)d.fee=Number(a.fee);if(a.service_fee!=null)SF=Number(a.service_fee)}else{B.av={work_days:[6,0,1,2,3,4],off:[],taken:(LS('rwb')||[]).filter(x=>x.doc===B.doc&&x.status!=='cancelled').map(x=>({day:x.day,slot:x.slot}))}}}
  catch(e){B.av={work_days:[6,0,1,2,3,4],off:[],taken:[],fail:1}}B.loading=false;BK.render()}
 const takenSet=()=>new Set(((B.av&&B.av.taken)||[]).map(x=>x.day+'#'+x.slot));
 function dayState(d){const t=new Date();t.setHours(0,0,0,0);const lim=new Date(t.getTime()+60*864e5);if(d<t||d>lim)return 0;const av=B.av||{};if(!(av.work_days||[6,0,1,2,3,4]).includes(d.getDay()))return 0;if((av.off||[]).includes(ymd(d)))return 0;const tk=takenSet(),s=ymd(d);const free=SLOTS.some((x,i)=>!tk.has(s+'#'+i)&&slotOk(d,i));return free?1:0}
