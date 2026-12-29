@@ -4069,7 +4069,7 @@ const CFG16=window.RW_CFG||{};
 const LIVE16=!!(CFG16.url&&CFG16.key&&!/YOUR|xxxx/i.test(CFG16.url+CFG16.key));
 window.RW_LIVE=false;           // becomes true only once the client library is ready
 let SB=null,ME=null,LIVEAPP=[],LIVETK=null,DEVID=LS15('rwdev')||'';
-const DOCID=[1,2,3,4,5];          // UI doctor index → doctors.id (seed order)
+const DOCID=[1,2,3,4,5,6];         // UI doctor index → doctors.id (seed order)
 const docIdx=id=>DOCID.indexOf(id);
 const ERRM={
  NO_APPOINTMENT:['المراسلة متاحة بعد حجز موعد مع الطبيب.','Messaging opens after you book a session.'],
