@@ -1,0 +1,49 @@
+/* Rawaa — shared design tokens and base rules for every page outside app/.
+   Load after fonts.css and before the page's own styles. The app keeps its own copy in app/native.css.
+   All neutrals share one hue (the navy of the logo). Cream is the brand surface, not a neutral. */
+:root{
+  /* brand */
+  --navy:#143463;--navy2:#0f2a52;--navy3:#1d4a86;
+  --or:#f28a0f;--or2:#ffa22e;
+  --or-ink:#a65600;              /* orange for text on light surfaces (5:1 or better) */
+  /* neutrals */
+  --ink:#16294a;--ink2:#10294f;--mut:#5b6c84;--line:#e4e9f1;--fill:#f2f5fa;--fill2:#f7f9fc;
+  --bg:#fdf7f0;--soft:#fff3e4;
+  /* meaning */
+  --ok:#1b7f3b;--ok-bg:#e6f5ea;--bad:#c0392b;--bad-bg:#fdecea;--warn:#7a4a00;--warn-bg:#fff1d9;
+  /* depth */
+  --sh:0 12px 34px rgba(20,52,99,.09);--sh-lg:0 20px 50px rgba(20,52,99,.14);
+  --focus:#143463;
+  --code:'Rawaa Code','IBM Plex Sans Arabic',ui-monospace,monospace;
+  --i-ok:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  --i-bad:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5 2.5 20h19zM12 10v4.5M12 17.4v.1'/%3E%3C/svg%3E");
+  --i-wait:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5.5l3.5 2'/%3E%3C/svg%3E")
+}
+
+/* long links, codes and wide children never widen the page */
+body{overflow-x:hidden;overflow-wrap:anywhere}
+img,video,svg{max-width:100%}
+
+/* button labels stay on one line */
+button,.btn,a.b{white-space:nowrap}
+.dpk{white-space:normal}.dpk>div{min-width:0}
+
+/* codes, IDs, invoice numbers: 0 and O cannot be confused */
+code,pre,.code{font-family:var(--code);font-variant-numeric:slashed-zero tabular-nums}
+
+/* opening quote marks hang outside the text edge (right edge in Arabic) */
+blockquote{hanging-punctuation:first;margin-inline:0}
+
+/* keyboard focus: navy ring on light surfaces, orange on dark ones */
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline-width:2px;outline-offset:1px}
+
+/* meaning is never colour alone: a small icon in front of the words. Add .ic-ok / .ic-bad / .ic-wait */
+.ic-ok::before,.ic-bad::before,.ic-wait::before{content:"";display:inline-block;width:1.15em;height:1.15em;margin-inline-end:.35em;vertical-align:-.2em;flex:none;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.ic-ok{--ic:var(--i-ok)}.ic-bad{--ic:var(--i-bad)}.ic-wait{--ic:var(--i-wait)}
+
+/* loading placeholder: the light band moves with transform, so it stays on the GPU */
+.sk{position:relative;overflow:hidden;background:#e8edf4;border-radius:8px;display:block}
+.sk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.18) 20%,rgba(255,255,255,.55) 38%,rgba(255,255,255,.75) 50%,rgba(255,255,255,.55) 62%,rgba(255,255,255,.18) 80%,rgba(255,255,255,0) 100%);transform:translateX(-100%);animation:skm 1.4s ease-in-out infinite}
+@keyframes skm{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.sk::after{animation:none}}

@@ -141,7 +141,7 @@ function enter(el,kind){if(!el||kind==='none'||calm())return;const s=rtl()?-1:1;
    let the spring continue there; otherwise toggles and chips would just jump. */
 const TOG='.sws,.sw,.chk19,.swr18';
 const keyOf=b=>{const a=[...b.attributes].filter(x=>/^data-/.test(x.name)||x.name==='id');return a.length?b.tagName+a.map(x=>'['+x.name+'="'+CSS.escape(x.value)+'"]').join(''):''};
-const knob=b=>{const c=getComputedStyle(b),k=getComputedStyle(b,'::after');return{bg:c.backgroundColor,at:k.insetInlineStart}};
+const knob=b=>{const c=getComputedStyle(b),k=getComputedStyle(b,'::after');return{bg:c.backgroundColor,at:k.transform}};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,[role=button],.npo');if(!b||b.disabled)return;
  const tog=b.matches(TOG),k=keyOf(b);
  if(tog)haptic('select');
@@ -151,7 +151,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  if(calm()||!k)return;
  const same=()=>[...document.querySelectorAll(k)],ix=same().indexOf(b),was=b.classList.contains('on'),sws=b.matches('.sws,.sw'),kn=sws?knob(b):null;
  requestAnimationFrame(()=>{const n=b.isConnected?b:same()[ix];if(!n||(n===b&&!b.isConnected))return;const on=n.classList.contains('on');
-  if(sws){if(on!==was&&n!==b){const m=knob(n);anim(n,[{insetInlineStart:kn.at},{insetInlineStart:m.at}],'snappy',{pseudoElement:'::after'});anim(n,[{backgroundColor:kn.bg},{backgroundColor:m.bg}],'snappy',{duration:180,easing:'linear'})}return}
+  if(sws){if(on!==was&&n!==b){const m=knob(n);anim(n,[{transform:kn.at},{transform:m.at}],'snappy',{pseudoElement:'::after'});anim(n,[{backgroundColor:kn.bg},{backgroundColor:m.bg}],'snappy',{duration:180,easing:'linear'})}return}
   if(n.matches('.nav button'))return;
   if(on!==was&&on)anim(n,[{transform:'scale(.9)'},{transform:'none'}],'bouncy');
   else if(n!==b)anim(n,[{transform:'scale(.97)'},{transform:'none'}],'press')})},true);

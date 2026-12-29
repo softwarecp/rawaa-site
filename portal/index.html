@@ -3,44 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بوابة رواء للأطباء والإدارة · Rawaa Portal</title>
+<meta name="description" content="دخول فريق رواء: إدارة المواعيد والمرضى والمدفوعات للأطباء والمالية والدعم.">
 <meta name="robots" content="noindex,nofollow">
-<title>بوابة رواء — Rawaa Portal</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="رواء · Rawaa"><meta property="og:locale" content="ar_LY"><meta property="og:locale:alternate" content="en_GB">
+<meta property="og:title" content="بوابة رواء للأطباء والإدارة · Rawaa Portal"><meta property="og:description" content="دخول فريق رواء: إدارة المواعيد والمرضى والمدفوعات للأطباء والمالية والدعم."><meta property="og:url" content="https://rawwa.ly/portal/">
+<meta property="og:image" content="https://rawwa.ly/img/og/home.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="شعار رواء وعبارة: مساحة آمنة لفهم نفسك والعناية بصحتك النفسية">
+<meta name="theme-color" content="#143463"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/favicon.png">
-<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/fonts.css?v=2">
+<link rel="stylesheet" href="../css/base.css">
 <style>
-:root{--navy:#143463;--navy2:#0f2a52;--or:#f28a0f;--ink:#16294a;--mut:#5d6b84;--bg:#fdf7f0;--soft:#fff3e4;--line:#e5e9f1;--ok:#1b7f3b;--bad:#c0392b}
 *{box-sizing:border-box}html{background:var(--bg)}
 body{margin:0;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;color:var(--ink);font-size:14px}
 h1,h2,h3{font-family:'Alexandria','IBM Plex Sans Arabic',sans-serif;margin:0;color:var(--navy)}
 button,input,select,textarea{font:inherit;color:inherit}
 input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--or);outline-offset:1px}
 label{display:block;font-size:12px;font-weight:600;margin-bottom:10px}
 label>input,label>select,label>textarea{margin-top:5px;font-weight:400}
 .btn{border:0;border-radius:10px;padding:10px 16px;background:var(--navy);color:#fff;font-weight:700;cursor:pointer}
 .btn.or{background:var(--or)}.btn.line{background:#fff;color:var(--navy);border:1.5px solid var(--line)}.btn.red{background:var(--bad)}.btn.sm{padding:6px 11px;font-size:12px;border-radius:8px}
 .btn:disabled{opacity:.5;cursor:default}
-.sk{background:linear-gradient(90deg,#eceff5 25%,#f6f8fb 37%,#eceff5 63%);background-size:400% 100%;animation:skm 1.3s ease infinite;border-radius:8px;display:block}@keyframes skm{0%{background-position:100% 50%}100%{background-position:0 50%}}@media(prefers-reduced-motion:reduce){.sk{animation:none}}
 .pgmore{display:block;margin:10px auto 2px}tr[hidden]{display:none}
 header{display:flex;align-items:center;gap:12px;padding:12px 20px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 header img{height:34px}header .sp{flex:1}header .who{font-size:13px;color:var(--mut)}
-.role{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--soft);color:#b35f00;font-weight:700;font-size:12px}
-.wrap{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 59px)}
-nav{background:#fff;border-inline-end:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:4px}
-nav button{text-align:start;border:0;background:none;padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:600;color:var(--ink)}
+.role{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--soft);color:#8a4b00;font-weight:700;font-size:12px}
+.wrap{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 59px);min-height:calc(100svh - 59px)}
+nav{background:#fff;border-inline-end:1px solid var(--line);padding:14px 20px;display:flex;flex-direction:column;gap:4px}
+nav button{text-align:start;border:0;background:none;padding:10px 12px;margin-inline:-12px;white-space:normal;border-radius:10px;cursor:pointer;font-weight:600;color:var(--ink)}
 nav button.on{background:var(--navy);color:#fff}nav button:hover:not(.on){background:var(--soft)}
 nav .n{display:inline-block;min-width:20px;padding:0 6px;margin-inline-start:6px;border-radius:99px;background:var(--or);color:#fff;font-size:11px;text-align:center}
-main{padding:22px;max-width:1100px;width:100%}
+main{padding:20px;max-width:1100px;width:100%}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 8px 24px rgba(20,52,99,.05)}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.kpi small{color:var(--mut);display:block}.kpi b{font-size:24px;color:var(--navy)}
 table{width:100%;border-collapse:collapse}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}th{font-size:12px;color:var(--mut);font-weight:600}
+.tag.ok,.msg.ok{--ic:var(--i-ok)}.tag.bad,.msg.bad{--ic:var(--i-bad)}.tag.wait{--ic:var(--i-wait)}
+.tag.ok::before,.tag.bad::before,.tag.wait::before,.msg.ok::before,.msg.bad::before{content:"";display:inline-block;width:1.15em;height:1.15em;margin-inline-end:.35em;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.tag{white-space:nowrap}.ltr,input.ltr{font-family:var(--code);font-variant-numeric:slashed-zero tabular-nums}.kpi b,td{font-variant-numeric:tabular-nums}
 .tw{overflow:auto}.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:#eef2f8;color:var(--navy)}
-.tag.ok{background:#e6f5ea;color:var(--ok)}.tag.bad{background:#fdecea;color:var(--bad)}.tag.wait{background:var(--soft);color:#b35f00}
-.msg{padding:10px 14px;border-radius:10px;margin-bottom:14px;font-weight:600}.msg.ok{background:#e6f5ea;color:var(--ok)}.msg.bad{background:#fdecea;color:var(--bad)}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}.tag.bad{background:var(--bad-bg);color:var(--bad)}.tag.wait{background:var(--soft);color:#8a4b00}
+.msg{padding:10px 14px;border-radius:10px;margin-bottom:14px;font-weight:600}.msg.ok{background:var(--ok-bg);color:var(--ok)}.msg.bad{background:var(--bad-bg);color:var(--bad)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:150px}.row>.btn{flex:0 0 auto}
 .codes{background:var(--soft);border-radius:12px;padding:12px;margin:12px 0}.codes pre{margin:8px 0;white-space:pre-wrap;user-select:all;direction:ltr;text-align:left;font-size:14px}
-.login{max-width:400px;margin:9vh auto;padding:0 16px}.login .card{padding:26px}.login img{height:46px;display:block;margin:0 auto 14px}
+.login{max-width:400px;margin:9vh auto;margin-block:9svh;padding:0 16px}.login .card{padding:26px}.login img{height:46px;display:block;margin:0 auto 14px}
 .hint{color:var(--mut);font-size:12px}.ltr{direction:ltr;text-align:left}
 .diff{font-size:13px;line-height:1.9}.diff s{color:var(--mut)}.diff b{color:var(--navy)}
 .days{display:flex;gap:8px;flex-wrap:wrap}.days label{display:flex;align-items:center;gap:5px;margin:0;font-weight:500}.days input{width:auto;margin:0}
@@ -56,7 +62,7 @@ td,th{overflow-wrap:break-word}
  .wrap{display:block;min-height:0}
  nav{position:sticky;top:0;z-index:6;flex-direction:row;gap:6px;overflow-x:auto;overflow-y:hidden;padding:8px 12px;border-inline-end:0;border-bottom:1px solid var(--line);scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
  nav::-webkit-scrollbar{display:none}
- nav button{flex:0 0 auto;white-space:nowrap;padding:8px 14px;border:1.5px solid var(--line);border-radius:99px;font-size:13px;scroll-snap-align:center}
+ nav button{flex:0 0 auto;margin-inline:0;white-space:nowrap;padding:8px 14px;border:1.5px solid var(--line);border-radius:99px;font-size:13px;scroll-snap-align:center}
  nav button.on{border-color:var(--navy)}
  main{padding:12px 12px calc(28px + env(safe-area-inset-bottom));max-width:none}
  h2{font-size:19px}
@@ -78,7 +84,7 @@ td,th{overflow-wrap:break-word}
  main td[data-l=""]::before{display:none}
  main td select,main td input{width:auto;max-width:62%}
  .codes pre{font-size:13px}
- .login{margin:5vh auto}
+ .login{margin:5vh auto;margin-block:5svh}
  .days{gap:6px}.days label{padding:6px 10px;border:1.5px solid var(--line);border-radius:99px}
 }
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
@@ -113,6 +119,11 @@ const fmtD=s=>s?new Date(s).toLocaleString(L==='ar'?'ar-LY-u-nu-latn':'en-GB',{d
 const fmtDay=s=>s?String(s).slice(0,10):'—';
 const money=n=>(Math.round(Number(n||0)*100)/100).toFixed(2);
 const VN=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+
+/* database statuses in the reader's language */
+const STAT={paid:['مدفوع','Paid'],pending:['بانتظار الدفع','Awaiting payment'],refunded:['مُسترجع','Refunded'],upcoming:['قادم','Upcoming'],completed:['مكتمل','Completed'],cancelled:['ملغى','Cancelled'],no_show:['لم يحضر','No-show'],approved:['مقبول','Approved'],rejected:['مرفوض','Rejected']};
+const stL=s=>STAT[s]?T(...STAT[s]):String(s||''),SC={cancelled:'bad',no_show:'bad',completed:'ok'};
+const stTag=s=>`<span class="tag ${SC[s]||''}">${esc(stL(s))}</span>`;
 
 /* ---------- API helpers ---------- */
 async function rpc(n,a){const r=await sb.rpc(n,a||{});if(r.error)throw r.error;return r.data}
@@ -208,12 +219,12 @@ async function viewCodes(){
 
 async function viewTopups(){
  const rs=await sel(sb.from('topup_requests').select('id,amount,method,note,status,created_at,profiles!topup_requests_user_id_fkey(full_name,phone,email)').order('created_at',{ascending:false}).limit(100));
- return `<h2>${T('طلبات شحن المحافظ','Wallet top-up requests')}</h2><p class="hint">${T('اقبل الطلب فقط بعد وصول المبلغ فعلاً.','Approve only after the money has really arrived.')}</p><div class="card tw"><table><tr><th>${T('المريض','Patient')}</th><th>${T('المبلغ','Amount')}</th><th>${T('ملاحظة','Note')}</th><th>${T('التاريخ','Date')}</th><th>${T('الحالة','Status')}</th><th></th></tr>${rs.map(r=>`<tr><td>${esc((r.profiles&&(r.profiles.full_name||r.profiles.email||r.profiles.phone))||'—')}</td><td>${money(r.amount)}</td><td>${esc(r.note||'')}</td><td>${fmtD(r.created_at)}</td><td><span class="tag ${r.status==='approved'?'ok':r.status==='rejected'?'bad':'wait'}">${esc(r.status)}</span></td><td>${r.status==='pending'?`<button class="btn sm" style="background:var(--ok)" data-a="topup" data-id="${r.id}" data-ok="1">${T('قبول','Approve')}</button> <button class="btn red sm" data-a="topup" data-id="${r.id}" data-ok="0">${T('رفض','Reject')}</button>`:''}</td></tr>`).join('')||`<tr><td colspan="6" class="hint">${T('لا توجد طلبات.','No requests.')}</td></tr>`}</table></div>`}
+ return `<h2>${T('طلبات شحن المحافظ','Wallet top-up requests')}</h2><p class="hint">${T('اقبل الطلب فقط بعد وصول المبلغ فعلاً.','Approve only after the money has really arrived.')}</p><div class="card tw"><table><tr><th>${T('المريض','Patient')}</th><th>${T('المبلغ','Amount')}</th><th>${T('ملاحظة','Note')}</th><th>${T('التاريخ','Date')}</th><th>${T('الحالة','Status')}</th><th></th></tr>${rs.map(r=>`<tr><td>${esc((r.profiles&&(r.profiles.full_name||r.profiles.email||r.profiles.phone))||'—')}</td><td>${money(r.amount)}</td><td>${esc(r.note||'')}</td><td>${fmtD(r.created_at)}</td><td><span class="tag ${r.status==='approved'?'ok':r.status==='rejected'?'bad':'wait'}">${r.status==='pending'?T('بانتظار القرار','Pending'):esc(stL(r.status))}</span></td><td>${r.status==='pending'?`<button class="btn sm" style="background:var(--ok)" data-a="topup" data-id="${r.id}" data-ok="1">${T('قبول','Approve')}</button> <button class="btn red sm" data-a="topup" data-id="${r.id}" data-ok="0">${T('رفض','Reject')}</button>`:''}</td></tr>`).join('')||`<tr><td colspan="6" class="hint">${T('لا توجد طلبات.','No requests.')}</td></tr>`}</table></div>`}
 
 async function viewAppts(){
  const[a,w,ds]=await Promise.all([sel(sb.from('appointments').select('invoice_no,day,slot,session_type,status,payment_status,payment_method,fee,service_fee,discount_amount,doctor_id').order('created_at',{ascending:false}).limit(100)),sel(sb.from('web_bookings').select('invoice_no,day,slot,session_type,status,payment_status,payment_method,fee,service_fee,discount_amount,doctor_id,name,phone').order('created_at',{ascending:false}).limit(100)),sel(sb.from('doctors').select('id,name_ar'))]);
  const dn=id=>(ds.find(d=>d.id===id)||{}).name_ar||id,canPay=['admin','finance'].includes(PROF.role);
- const row=(x,web)=>`<tr><td class="ltr">${esc(x.invoice_no)}</td><td>${web?esc(x.name)+'<br><span class="hint ltr">'+esc(x.phone)+'</span>':T('تطبيق','App')}</td><td>${esc(dn(x.doctor_id))}</td><td>${fmtDay(x.day)} ${SLOT[x.slot]||''}</td><td>${x.session_type?T('فيديو','Video'):T('صوت','Voice')}</td><td>${money(Number(x.fee)+Number(x.service_fee)-Number(x.discount_amount||0))}</td><td><span class="tag ${x.payment_status==='paid'?'ok':x.payment_status==='refunded'?'bad':'wait'}">${esc(x.payment_status)}</span>${web&&canPay&&x.payment_status!=='paid'?` <button class="btn sm" data-a="paid" data-inv="${esc(x.invoice_no)}">${T('تم الدفع','Mark paid')}</button>`:''}</td><td>${esc(x.status)}</td></tr>`;
+ const row=(x,web)=>`<tr><td class="ltr">${esc(x.invoice_no)}</td><td>${web?esc(x.name)+'<br><span class="hint ltr">'+esc(x.phone)+'</span>':T('تطبيق','App')}</td><td>${esc(dn(x.doctor_id))}</td><td>${fmtDay(x.day)} ${SLOT[x.slot]||''}</td><td>${x.session_type?T('فيديو','Video'):T('صوت','Voice')}</td><td>${money(Number(x.fee)+Number(x.service_fee)-Number(x.discount_amount||0))}</td><td><span class="tag ${x.payment_status==='paid'?'ok':x.payment_status==='refunded'?'bad':'wait'}">${esc(stL(x.payment_status))}</span>${web&&canPay&&x.payment_status!=='paid'?` <button class="btn sm" data-a="paid" data-inv="${esc(x.invoice_no)}">${T('تم الدفع','Mark paid')}</button>`:''}</td><td>${stTag(x.status)}</td></tr>`;
  return `<h2>${T('الحجوزات','Bookings')}</h2><div class="card tw"><table><tr><th>${T('الفاتورة','Invoice')}</th><th>${T('المصدر','Source')}</th><th>${T('الطبيب','Doctor')}</th><th>${T('الموعد','When')}</th><th>${T('النوع','Type')}</th><th>${T('الإجمالي','Total')}</th><th>${T('الدفع','Payment')}</th><th>${T('الحالة','Status')}</th></tr>${w.map(x=>row(x,1)).join('')}${a.map(x=>row(x,0)).join('')||''}${a.length+w.length?'':`<tr><td colspan="8" class="hint">${T('لا توجد حجوزات.','No bookings.')}</td></tr>`}</table></div>`}
 
 async function viewAudit(){
@@ -244,7 +255,7 @@ async function viewMine(){
 async function viewDappts(){
  const[a,w]=await Promise.all([sel(sb.from('appointments').select('day,slot,session_type,status,payment_status').order('day',{ascending:false}).limit(60)),sel(sb.from('web_bookings').select('day,slot,session_type,status,payment_status,name,room').order('day',{ascending:false}).limit(60))]);
  const all=[...a.map(x=>({...x,who:T('مريض التطبيق','App patient')})),...w.map(x=>({...x,who:x.name}))].sort((p,q)=>String(q.day).localeCompare(p.day));
- return `<h2>${T('مواعيدي','My appointments')}</h2><div class="card tw"><table><tr><th>${T('اليوم','Day')}</th><th>${T('الوقت','Time')}</th><th>${T('المريض','Patient')}</th><th>${T('النوع','Type')}</th><th>${T('الدفع','Payment')}</th><th>${T('الحالة','Status')}</th><th></th></tr>${all.map(x=>`<tr><td>${fmtDay(x.day)}</td><td>${SLOT[x.slot]||''}</td><td>${esc(x.who)}</td><td>${x.session_type?T('فيديو','Video'):T('صوت','Voice')}</td><td>${esc(x.payment_status)}</td><td>${esc(x.status)}</td><td>${x.room&&x.status==='upcoming'?`<a class="btn or sm" target="_blank" rel="noopener" href="../call.html?r=${encodeURIComponent(x.room)}&role=doctor">${T('ابدأ المكالمة','Start call')}</a>`:''}</td></tr>`).join('')||`<tr><td colspan="7" class="hint">${T('لا توجد مواعيد.','No appointments.')}</td></tr>`}</table></div>`}
+ return `<h2>${T('مواعيدي','My appointments')}</h2><div class="card tw"><table><tr><th>${T('اليوم','Day')}</th><th>${T('الوقت','Time')}</th><th>${T('المريض','Patient')}</th><th>${T('النوع','Type')}</th><th>${T('الدفع','Payment')}</th><th>${T('الحالة','Status')}</th><th></th></tr>${all.map(x=>`<tr><td>${fmtDay(x.day)}</td><td>${SLOT[x.slot]||''}</td><td>${esc(x.who)}</td><td>${x.session_type?T('فيديو','Video'):T('صوت','Voice')}</td><td>${esc(stL(x.payment_status))}</td><td>${stTag(x.status)}</td><td>${x.room&&x.status==='upcoming'?`<a class="btn or sm" target="_blank" rel="noopener" href="../call.html?r=${encodeURIComponent(x.room)}&role=doctor">${T('ابدأ المكالمة','Start call')}</a>`:''}</td></tr>`).join('')||`<tr><td colspan="7" class="hint">${T('لا توجد مواعيد.','No appointments.')}</td></tr>`}</table></div>`}
 
 
 const CAT=['','',''];
@@ -360,7 +371,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
 
  if(a==='aimic'){const ta=b.closest('form').querySelector('textarea');return aiMic(b,ta)}
  if(a==='aireply'){const f=b.closest('form'),card=b.closest('.card'),ta=f.querySelector('textarea');const th=[...card.querySelectorAll('.tm')].map(x=>(x.dataset.who==='staff'?'Support: ':'User: ')+x.lastElementChild.textContent).join('\n');b.disabled=true;const o=b.textContent;b.textContent='…';try{const r=await ai('reply',{text:'Subject: '+(f.dataset.subj||'')+'\n'+th});ta.value=r.text||''}catch(x){alert(x.message)}b.disabled=false;b.textContent=o;return}
- if(a==='aiclass'){const rows=[...document.querySelectorAll('tr[data-mid]')].slice(0,20);if(!rows.length)return;b.disabled=true;const o=b.textContent;b.textContent='…';try{const r=await ai('classify',{items:rows.map(x=>({id:x.dataset.mid,text:x.children[2].textContent}))});const TP={booking:['حجز','Booking'],payment:['دفع','Payment'],technical:['تقني','Technical'],complaint:['شكوى','Complaint'],question:['استفسار','Question'],other:['أخرى','Other']};(r.items||[]).forEach(it=>{const row=document.querySelector('tr[data-mid="'+it.id+'"] .aib');if(!row)return;const tp=TP[it.topic]||TP.other;row.innerHTML='<span class="tag '+(it.urgency==='high'?'bad':it.urgency==='low'?'':'wait')+'">'+(it.urgency==='high'?'⚠ '+T('عاجل','Urgent'):it.urgency==='low'?T('منخفضة','Low'):T('عادية','Normal'))+'</span> <span class="tag">'+esc(T(tp[0],tp[1]))+'</span><div class="hint">'+esc(it.reason||'')+'</div>'});const c=$('#aicl');if(c)c.textContent=T('التصنيف مقترح من الذكاء الاصطناعي، وراجع الرسائل العاجلة بنفسك.','AI classification is a suggestion; review urgent messages yourself.')}catch(x){alert(x.message)}b.disabled=false;b.textContent=o;return}
+ if(a==='aiclass'){const rows=[...document.querySelectorAll('tr[data-mid]')].slice(0,20);if(!rows.length)return;b.disabled=true;const o=b.textContent;b.textContent='…';try{const r=await ai('classify',{items:rows.map(x=>({id:x.dataset.mid,text:x.children[2].textContent}))});const TP={booking:['حجز','Booking'],payment:['دفع','Payment'],technical:['تقني','Technical'],complaint:['شكوى','Complaint'],question:['استفسار','Question'],other:['أخرى','Other']};(r.items||[]).forEach(it=>{const row=document.querySelector('tr[data-mid="'+it.id+'"] .aib');if(!row)return;const tp=TP[it.topic]||TP.other;row.innerHTML='<span class="tag '+(it.urgency==='high'?'bad':it.urgency==='low'?'':'wait')+'">'+(it.urgency==='high'?T('عاجل','Urgent'):it.urgency==='low'?T('منخفضة','Low'):T('عادية','Normal'))+'</span> <span class="tag">'+esc(T(tp[0],tp[1]))+'</span><div class="hint">'+esc(it.reason||'')+'</div>'});const c=$('#aicl');if(c)c.textContent=T('التصنيف مقترح من الذكاء الاصطناعي، وراجع الرسائل العاجلة بنفسك.','AI classification is a suggestion; review urgent messages yourself.')}catch(x){alert(x.message)}b.disabled=false;b.textContent=o;return}
  if(a==='aitr'){const f=b.closest('form'),g=n=>f.querySelector('[name='+n+']'),items=[];[['name_ar','name_en','name'],['title_ar','title_en','title']].forEach(([ar,en,kind])=>{if(g(ar).value.trim()&&!g(en).value.trim())items.push({key:en,text:g(ar).value.trim(),to:'en',kind});else if(g(en).value.trim()&&!g(ar).value.trim())items.push({key:ar,text:g(en).value.trim(),to:'ar',kind})});if(!items.length){alert(T('لا حقول فارغة للترجمة.','No empty fields to translate.'));return}b.disabled=true;const o=b.textContent;b.textContent='…';try{const r=await ai('translate',{items});(r.items||[]).forEach(it=>{if(g(it.key))g(it.key).value=it.text})}catch(x){alert(x.message)}b.disabled=false;b.textContent=o;return}
  if(a==='bio'){try{window.RawaaApp.unlock()}catch(x){}return}
  if(a==='biodel'){e.preventDefault();try{window.RawaaApp.clear()}catch(x){}return loginView()}
