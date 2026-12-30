@@ -149,7 +149,7 @@ const logLogin=()=>{try{sb.functions.invoke('log-login',{body:{src:'portal',app:
 function bioState(){try{const B=window.RawaaApp;return B&&B.can()?{B,has:B.has()}:null}catch(e){return null}}
 function loginView(err){
  const BS=bioState();
- app.innerHTML=`<div class="login"><div class="card"><img src="../img/logo-h.webp" alt="Rawaa"><h2 style="text-align:center;margin-bottom:4px">${T('بوابة رواء','Rawaa Portal')}</h2><p class="hint" style="text-align:center;margin:0 0 16px">${T('للإدارة والمالية والأطباء','For administration, finance and doctors')}</p>
+ app.innerHTML=`<div class="login"><div class="card"><img src="../img/logo-h.webp" alt="Rawaa"><h2 style="text-align:center;margin-bottom:4px">${T('بوابة رواء','Rawaa Portal')}</h2><p class="hint" style="text-align:center;margin:0 0 16px">${T('حساب واحد للجميع، وسنوجّهك حسب نوع حسابك','One sign-in for everyone. We route you by account type.')}</p>
  ${err?`<div class="msg bad">${esc(err)}</div>`:''}
  <form id="lf"><label>${T('البريد الإلكتروني أو رقم الهاتف','Email or phone')}<input id="lu" class="ltr" autocomplete="username" required></label><label>${T('كلمة المرور','Password')}<input id="lp" type="password" class="ltr" autocomplete="current-password" required></label>${BS&&!BS.has?`<label style="display:flex;align-items:center;gap:8px;font-weight:500"><input type="checkbox" id="lr" style="width:auto;margin:0">${T('تذكّرني وفعّل الدخول بالبصمة','Remember me & enable fingerprint login')}</label>`:''}<button class="btn or" style="width:100%" id="lb">${T('تسجيل الدخول','Sign in')}</button></form>${BS&&BS.has?`<button type="button" class="btn line" style="width:100%;margin-top:10px" data-a="bio">🔐 ${T('الدخول بالبصمة','Sign in with fingerprint')}</button><p style="text-align:center;margin:8px 0 0"><a href="#" class="hint" data-a="biodel">${T('إزالة البصمة وكلمة المرور المحفوظة','Remove saved fingerprint login')}</a></p>`:''}
  <p style="text-align:center;margin:14px 0 0"><button class="btn line sm" data-a="lang">${L==='ar'?'English':'العربية'}</button></p></div></div>`;
@@ -470,6 +470,7 @@ async function boot(){
  if(mustPw())return firstPwView();
  const {data:p,error}=await sb.from('profiles').select('id,role,full_name,email').eq('id',ME.id).single();
  if(error||!p){await sb.auth.signOut({scope:'local'});return loginView(T('تعذّر قراءة الحساب.','Could not read the account.'))}
+ if(p.role==='patient'){try{localStorage.setItem('rw_act',String(Date.now()))}catch(e){}location.replace('../app/');return} /* a patient signed in here: their place is the app */
  PROF=p;window.__pend=undefined;await render()}
 document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
 boot();
