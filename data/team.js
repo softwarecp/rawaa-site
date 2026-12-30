@@ -7,9 +7,9 @@ window.RW_TEAM={
    "en": "Dr. Islam Ramadan",
    "rar": "أخصائي الصحة النفسية",
    "ren": "Mental Health Specialist",
-   "fee": 0,
-   "rate": 4.9,
-   "cnt": 128,
+   "fee": 100,
+   "rate": 0,
+   "cnt": 0,
    "sp": [
     [
      "الصدمات",
@@ -63,7 +63,7 @@ window.RW_TEAM={
    "en": "Aziza Yousef Belkhair",
    "rar": "معالجة نفسية",
    "ren": "Psychotherapist",
-   "fee": 0,
+   "fee": 100,
    "rate": 0,
    "cnt": 0,
    "sp": [
@@ -148,7 +148,7 @@ window.RW_TEAM={
    "en": "Dr. Al-Tariq Bin Shakban",
    "rar": "طبيب نفسي",
    "ren": "Psychiatrist",
-   "fee": 0,
+   "fee": 100,
    "rate": 0,
    "cnt": 0,
    "sp": [
@@ -204,7 +204,7 @@ window.RW_TEAM={
    "en": "Aya Al-Daifar",
    "rar": "أخصائية نفسية",
    "ren": "Psychologist",
-   "fee": 0,
+   "fee": 100,
    "rate": 0,
    "cnt": 0,
    "sp": [
@@ -277,7 +277,7 @@ window.RW_TEAM={
    "en": "Dr. Nada Mehran",
    "rar": "أخصائية صحة نفسية — إرشاد تربوي وأسري",
    "ren": "Mental Health Specialist — Educational & Family Counselling",
-   "fee": 0,
+   "fee": 100,
    "rate": 0,
    "cnt": 0,
    "sp": [
@@ -325,7 +325,7 @@ window.RW_TEAM={
    "en": "Zainab Akhlaif",
    "rar": "أخصائية نفسية",
    "ren": "Psychologist",
-   "fee": 0,
+   "fee": 100,
    "rate": 0,
    "cnt": 0,
    "sp": [
