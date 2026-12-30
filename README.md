@@ -11,6 +11,7 @@ This repository is public. Never commit service keys, patient data, uploads or b
 | `data/team.js` | Specialist list; each `id` must match the `doctors` table in Supabase |
 | `config.js`, `app/config.js` | Public settings, including the Supabase anon key (public by design) |
 | `app/` | Patient app (PWA) |
+| `app/native.js`, `app/native.css` | The app's native feel: bottom sheets, springs, skeletons, haptics, safe areas. After changing them, raise `?v=` in `app/index.html` and `app/sw.js` |
 | `portal/` | Doctor and admin portal |
 | `call.html` | Video session room |
 | `index.md`, `llms.txt`, `robots.txt`, `sitemap.xml` | Files for search engines and AI agents |

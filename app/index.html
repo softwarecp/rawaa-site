@@ -11,7 +11,6 @@
 :root[data-theme=dark]{--bg:#0a101c;--card:#121b2d;--ink:#eef2f7;--mut:#94a3b8;--line:#24324a;--or2:#3a2713;color-scheme:dark}
 :root[data-theme=dark] .side{background:#000;border:1px solid var(--line)}
 *{box-sizing:border-box;margin:0}
-html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic','Inter',system-ui,sans-serif;min-height:100vh}
 html[lang=en] body{font-family:'Inter','IBM Plex Sans Arabic',system-ui,sans-serif;letter-spacing:-.005em}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
@@ -190,8 +189,6 @@ h3{font-size:16px;font-weight:800}
 .cbar .snd.rec{background:#e53935;animation:rcb 1s infinite}@keyframes rcb{50%{opacity:.6}}
 .cbar .snd svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .recl{flex:1;display:flex;align-items:center;gap:8px;padding:0 6px;font-size:13px;color:#e53935}
-.pop{position:absolute;bottom:62px;inset-inline-start:10px;background:#fff;color:#10294f;border-radius:14px;padding:6px;box-shadow:0 6px 20px #0003;display:flex;gap:4px;z-index:6}
-.dk .pop{background:#1c2842;color:#eee}.pop button{padding:7px 10px;font-size:12px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px}.pop.em{flex-wrap:wrap;max-width:230px}.pop.em button{font-size:20px;padding:4px 6px}
 
 .cw.ring .rv{filter:blur(22px) brightness(.5);transform:scale(1.2)}
 .flx small{direction:ltr;display:block;text-align:start}
@@ -334,11 +331,7 @@ select.fi15{appearance:auto}
 .lk-box15{background:#f3f6fa;border:1px dashed #b7c2d3;border-radius:12px;padding:10px;font-size:13px;word-break:break-all;margin:6px 0 10px;flex:none}
 .warn15{background:rgba(214,69,69,.08);border:1px solid #d64545;border-radius:14px;padding:12px;margin-bottom:8px;font-size:13px;line-height:1.8;flex:none}.warn15 ul{margin:6px 0 0;padding-inline-start:18px}
 .rem15{margin:-2px 0 8px;padding:6px 8px;background:#f8fafc;border-radius:12px;flex:none}.rem15 small{display:block;color:#64748b;font-size:12px;margin-bottom:4px}.rem15 .chips14{margin-bottom:0}
-.t15{position:absolute;left:12px;right:12px;bottom:78px;z-index:60;background:#14703b;color:#fff;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:t15 .25s}.t15.bad{background:#b13a3a}
-@keyframes t15{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.md15{position:absolute;inset:0;z-index:70;background:rgba(5,10,20,.55);display:grid;place-items:center;padding:20px}
-.mc15{background:#fff;color:#10294f;border-radius:20px;padding:18px 16px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35)}.dk .mc15{background:#16223a;color:#e8edf4}
-.mc15 h3{margin:6px 0 4px;font-size:17px}.mc15 p{margin:0 0 12px;font-size:13px;line-height:1.8;color:#64748b}
+.t15{position:absolute;left:12px;right:12px;bottom:78px;z-index:75;background:#14703b;color:#fff;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}.t15.bad{background:#b13a3a}
 .mi15{width:46px;height:46px;border-radius:50%;background:#FFE9D2;display:grid;place-items:center;margin:0 auto;font-size:22px}.mi15.bad{background:#fde4e4}
 .mb15{display:flex;gap:8px}.mb15 button{flex:1;padding:11px;border-radius:12px;font-weight:700;font-size:14px}
 .lk15#lk15,#lk15{position:absolute;inset:0;z-index:80;background:#10294f;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:6px;text-align:center}
@@ -415,7 +408,6 @@ input[type=range]{accent-color:var(--or);width:100%}
 .dk .mb17{background:#1d2b47}.dk .mb17.on,.dk .pr17,.dk .stk17{background:#2a2118!important}.dk .h17bk{background:#1d2b47;color:#e8edf4}.dk .out17{background:#16223a!important;color:#e8edf4!important;border-color:#e8edf4!important}.dk .wn17{background:#2b1b1b!important}.dk .ins17{background:#15291c!important}
 /* nav icons + polish */
 .scr::after{opacity:.5}
-.pg.on{animation:pgin17 .18s ease-out}@keyframes pgin17{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 button,[data-go],[data-h]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .pg{overscroll-behavior:contain;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -493,8 +485,7 @@ h1,h2,h3,h4,.pg h2,.sh14 b,.fprev b,.ph14 h2,.idc-h b,.sheet h3,.lg14 b{font-fam
 #ins14 .ia{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}#ins14 .ia button{border-radius:12px;padding:9px 18px;font-weight:700;font-size:13px}
 #ins14 .ip{background:#FF6A00;color:#fff}#ins14 .ix{background:#1c2842;color:#e2e8f0}
 
-body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);background:#fdf6ee}
-.phone{height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important}
+body{background:#fdf6ee}
 @media (min-width:700px){html,body{background:radial-gradient(900px 520px at 88% -8%,rgba(242,138,15,.16),transparent 60%),radial-gradient(900px 600px at 6% 100%,rgba(29,74,134,.14),transparent 62%),linear-gradient(180deg,#fdf6ee,#eef2f9);background-attachment:fixed}
  main{display:grid!important;place-items:center;padding:20px!important}
  .phone{width:400px!important;height:min(860px,calc(100dvh - 40px))!important;border-radius:38px!important;padding:8px!important;background:#10294f!important;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px #24324a!important;margin:0 auto!important}
@@ -544,6 +535,7 @@ body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;b
 /* v26: no demo 'start call' after booking in live mode */
 body.rwlive #p5 [data-t=callJoin]{display:none!important}
 </style>
+<link rel="stylesheet" href="native.css?v=30">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Alexandria:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&family=Arvo:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -663,6 +655,7 @@ body.rwlive #p5 [data-t=callJoin]{display:none!important}
 </main>
 
 <script src="config.js" onerror="void 0"></script>
+<script src="native.js?v=30"></script>
 <script>//---------------------------------------------------------------------
 //
 // QR Code Generator for JavaScript
@@ -3346,9 +3339,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  else if(t.id==='addDoc'){const na=$('#f_ar').value.trim(),ne=$('#f_en').value.trim(),fe=+$('#f_fee').value,ti=+$('#f_ti').value,cm=+$('#f_com').value;if(!na||!ne||!np.length||!fe||!$('#f_lic').value.trim()){const m=$('#fmsg');m.style.color='var(--bad)';m.textContent=D[L].ferr;return}
   D.ar.D.push('د. '+na);D.en.D.push('Dr. '+ne);D.ar.R.push(TT[0][ti]);D.en.R.push(TT[1][ti]);rate.push(0);cnt.push(0);FEE.push(fe);COM.push(cm);SES.push(0);due.push(0);SP.push(np.slice());act.push(1);gone.push(0);ver.push(0);logA('أضاف '+D.ar.D[D.ar.D.length-1]+' (قيد التحقق من الترخيص)','Added '+D.en.D[D.en.D.length-1]+' (license pending)');np=[];formR();const m=$('#fmsg');m.style.color='var(--ok)';m.textContent=D[L].fok;tables()}
  else if(t.dataset.sw){S[t.dataset.sw]^=1;apply();setR()}
- else if(t.dataset.fnt!==undefined){S.font=+t.dataset.fnt;apply();setR()}
- else if(t.dataset.zs!==undefined){S.z=+t.dataset.zs;apply();setR()}
- else if(t.dataset.sopen){fo^=1;setR()}
+ else if(t.dataset.fnt!==undefined){S.font=+t.dataset.fnt;apply();setR();fontSheet(1)}
+ else if(t.dataset.zs!==undefined){S.z=+t.dataset.zs;apply();setR();fontSheet(1)}
+ else if(t.dataset.sopen)fontSheet()
  else if(t.dataset.slang){L=L==='ar'?'en':'ar';localStorageSafe('lang',L);render()}
  else if(t.dataset.cs){const k=t.dataset.cs;if(t.dataset.ci!==undefined)CS[k][+t.dataset.ci]^=1;else CS[k]^=1;cpsApply();cpsR()}
  else if(t.dataset.cf!==undefined){CS.font=+t.dataset.cf;cpsApply();cpsR()}
@@ -3400,7 +3393,7 @@ startCall=function(){
  clearTimeout(CS.rt);sec=0;CS.ph=0;CS.mic=1;CS.cam=1;CS.spk=typ?1:0;renderCall();
  CS.rt=setTimeout(()=>{if(!$('#p7').classList.contains('on'))return;CS.ph=1;renderCall();clearInterval(tm);tm=setInterval(()=>{sec++;const e=$('#ctm');if(e)e.textContent=mm(sec)},1000)},2200)};
 /* ---------- chat ---------- */
-let draft='',typing=0,rec=0,recS=0,pop='';
+let draft='',typing=0,rec=0,recS=0;
 const wave=(n=24)=>Array.from({length:n},(_,i)=>`<i style="height:${5+Math.abs(Math.sin(i*1.7+n))*16|0}px"></i>`).join('');
 function tick(m){return m.me?`<span class="tk${m.st===2?' rd2':''}">${m.st?'✓✓':'✓'}</span>`:''}
 function bubble(m,i){
@@ -3413,8 +3406,7 @@ chatR=function(){const c=$('#chatL');if(!c)return;
  c.innerHTML=`<div class="sysm">🔒 ${tr('هذه المحادثة خاصة بينك وبين طبيبك.','This chat is private between you and your doctor.')}</div><div class="dayp">${tr('اليوم','Today')}</div>`+chatM.map(bubble).join('')+(typing?'<div class="typ"><i></i><i></i><i></i></div>':'');c.scrollTop=c.scrollHeight;
  const s=$('#chSt');if(s){s.className=typing?'':'on';s.textContent=typing?tr('يكتب…','typing…'):tr('متصل الآن','Online')}}
 function barR(){const b=$('#cbar');if(!b)return;const has=draft.trim().length>0;
- const pops=pop==='em'?`<div class="pop em">${['😊','🙏','❤️','😔','😟','👍','🌿','☀️'].map(e=>`<button data-x="cemo" data-e="${e}">${e}</button>`).join('')}</div>`:pop==='at'?`<div class="pop"><button data-x="cpho"><span style="font-size:20px">🖼️</span>${tr('صورة','Photo')}</button><button data-x="cfile"><span style="font-size:20px">📄</span>${tr('ملف','File')}</button></div>`:'';
- b.innerHTML=pops+(rec?`<button class="ib" data-x="crecx" aria-label="cancel">${svg('trash','style="width:20px;height:20px;fill:none;stroke:#e53935;stroke-width:2"')}</button><div class="recl"><span>●</span><b id="recT">${mm(recS)}</b><span style="opacity:.7;font-size:11px">${tr('اضغط للإرسال','Tap to send')}</span></div>`
+ b.innerHTML=(rec?`<button class="ib" data-x="crecx" aria-label="cancel">${svg('trash','style="width:20px;height:20px;fill:none;stroke:#e53935;stroke-width:2"')}</button><div class="recl"><span>●</span><b id="recT">${mm(recS)}</b><span style="opacity:.7;font-size:11px">${tr('اضغط للإرسال','Tap to send')}</span></div>`
  :`<div class="pill"><button class="ib" data-x="cemoji" aria-label="emoji">😊</button><input id="chatIn" placeholder="${tr('اكتب رسالة','Message')}" value="${draft.replace(/"/g,'&quot;')}" autocomplete="off"><button class="ib" data-x="cattach" aria-label="attach">${svg('clip','style="width:19px;height:19px;fill:none;stroke:#888;stroke-width:2"')}</button></div>`)
  +`<button class="snd${rec?' rec':''}" data-x="csnd" aria-label="send">${svg(has||rec?'send':'mic')}</button>`}
 xR11=function(){const d=D[L];
@@ -3423,7 +3415,7 @@ xR11=function(){const d=D[L];
  $('#p11').innerHTML=`<div class="ch"><button class="bk" data-go="1" aria-label="back">${svg('bk','style="width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.2'+(L==='ar'?';transform:scaleX(-1)':'')+'"')}</button>${av(doc)}<span class="sl"><b>${d.D[doc]}</b><small id="chSt" class="on">${tr('متصل الآن','Online')}</small></span><button class="ca" data-x="chcall" data-m="0" aria-label="voice">${svg('ph')}</button><button class="ca" data-x="chcall" data-m="1" aria-label="video">${svg('vid')}</button></div><div id="chatL" class="cbody"></div><div class="qr2">${qs.map(q=>`<button data-x="chip" data-t="${q[ln]}">${q[ln]}</button>`).join('')}</div><div class="cbar" id="cbar"></div>`;chatR();barR()};
 function reply(ar,en){typing=1;chatR();setTimeout(()=>{typing=0;chatM.push({me:0,auto:1,type:'text',time:nowT(),ar,en});chatR()},1700)}
 function deliver(m,ar,en){chatM.push(m);chatR();const set=s=>()=>{m.st=s;chatR()};setTimeout(set(1),500);setTimeout(set(2),1500);setTimeout(()=>reply(ar,en),1900)}
-sendChat=function(txt){const v=(txt||draft||'').trim();if(!v)return;draft='';pop='';
+sendChat=function(txt){const v=(txt||draft||'').trim();if(!v)return;draft='';
  deliver({me:1,type:'text',t:v,time:nowT(),st:0},'شكراً لمشاركتك. سنتحدث عن هذا بالتفصيل في الجلسة.','Thank you for sharing. We will talk about this in detail in the session.');barR()};
 function stopRec(){clearInterval(CS.rt2);rec=0}
 const NX={
@@ -3431,16 +3423,17 @@ const NX={
  cmic:()=>{CS.mic^=1;renderCall()},ccam:()=>{CS.cam^=1;renderCall()},cspk:()=>{CS.spk^=1;renderCall()},
  cvid:()=>{typ=1;CS.cam=1;CS.spk=1;renderCall()},
  chcall:t=>{typ=+t.dataset.m;go(7)},
- csnd:()=>{if(rec){const s=Math.max(recS,1);stopRec();pop='';deliver({me:1,type:'voice',dur:s,time:nowT(),st:0},'استلمت رسالتك الصوتية، شكراً لك.','I received your voice message, thank you.');barR()}
+ csnd:()=>{if(rec){const s=Math.max(recS,1);stopRec();deliver({me:1,type:'voice',dur:s,time:nowT(),st:0},'استلمت رسالتك الصوتية، شكراً لك.','I received your voice message, thank you.');barR()}
   else if(draft.trim())sendChat();
-  else{rec=1;recS=0;pop='';barR();CS.rt2=setInterval(()=>{recS++;const e=$('#recT');if(e)e.textContent=mm(recS)},1000)}},
+  else{rec=1;recS=0;barR();CS.rt2=setInterval(()=>{recS++;const e=$('#recT');if(e)e.textContent=mm(recS)},1000)}},
  crecx:()=>{stopRec();barR()},
- cemoji:()=>{pop=pop==='em'?'':'em';barR()},cattach:()=>{pop=pop==='at'?'':'at';barR()},
- cemo:t=>{draft+=t.dataset.e;pop='';barR()},
- cpho:()=>{pop='';deliver({me:1,type:'file',ext:'IMG',name:tr('صورة.jpg','photo.jpg'),size:'240 KB',time:nowT(),st:0},'استلمت الصورة.','I received the photo.');barR()},
- cfile:()=>{pop='';deliver({me:1,type:'file',ext:'PDF',name:tr('تقرير.pdf','report.pdf'),size:'120 KB',time:nowT(),st:0},'استلمت الملف وسأطّلع عليه قبل الجلسة.','I received the file and will review it before the session.');barR()},
+ cemoji:()=>{RWN.sheet({label:tr('إضافة رمز تعبيري','Add an emoji'),html:`<div class="nem">${['😊','🙏','❤️','😔','😟','👍','🌿','☀️'].map(e=>`<button data-x="cemo" data-e="${e}">${e}</button>`).join('')}</div>`})},
+ cattach:()=>{RWN.sheet({label:tr('إرفاق ملف','Attach'),html:`<h3 class="nsh-t">${tr('إرفاق ملف','Attach')}</h3><div class="nat"><button data-x="cpho"><span>🖼️</span>${tr('صورة','Photo')}</button><button data-x="cfile"><span>📄</span>${tr('ملف','File')}</button></div>`})},
+ cemo:t=>{draft+=t.dataset.e;RWN.closeSheet('done');barR()},
+ cpho:()=>{RWN.closeSheet('done');deliver({me:1,type:'file',ext:'IMG',name:tr('صورة.jpg','photo.jpg'),size:'240 KB',time:nowT(),st:0},'استلمت الصورة.','I received the photo.');barR()},
+ cfile:()=>{RWN.closeSheet('done');deliver({me:1,type:'file',ext:'PDF',name:tr('تقرير.pdf','report.pdf'),size:'120 KB',time:nowT(),st:0},'استلمت الملف وسأطّلع عليه قبل الجلسة.','I received the file and will review it before the session.');barR()},
  vplay:t=>{const w=t.parentElement.querySelector('.wf'),on=w.classList.toggle('pl');t.textContent=on?'❚❚':'▶';if(on)setTimeout(()=>{w.classList.remove('pl');t.textContent='▶'},3000)}};
-window.RW_CH={NX,barR,CS,mm,stopRec,get draft(){return draft},set draft(v){draft=v},get pop(){return pop},set pop(v){pop=v},get rec(){return rec},set rec(v){rec=v},get recS(){return recS},set recS(v){recS=v}};
+window.RW_CH={NX,barR,CS,mm,stopRec,get draft(){return draft},set draft(v){draft=v},get rec(){return rec},set rec(v){rec=v},get recS(){return recS},set recS(v){recS=v}};
 const _xc=xClick;
 xClick=function(t){const x=t.dataset.x;if(x&&NX[x]){NX[x](t);return true}return _xc(t)};
 document.addEventListener('input',e=>{if(e.target.id==='chatIn'){const had=draft.trim().length>0;draft=e.target.value;if(had!==(draft.trim().length>0)){const b=$('#cbar .snd');if(b)b.innerHTML=svg(draft.trim()?'send':'mic')}}});
@@ -3520,7 +3513,7 @@ const nm=i=>D[L].D[i]||('#'+i);
 const esc14=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SLT=['9:00','10:30','12:00','2:00','4:00','6:30'],SLH=[9,10.5,12,14,16,18.5];
 const slotTxt=i=>SLT[i]+' '+(i<2?tr('ص','AM'):tr('م','PM'));
-const WD0=[6,0,1,2,3,4],WD=[[6,0,1,2,3,4],[6,0,2,4,1],[0,1,2,3,4],[6,1,3,4,0]];
+const WD0=[6,0,1,2,3,4],WD=[[6,0,1,2,3,4],[6,0,2,4,1],[0,1,2,3,4],[6,1,3,4,0],[6,1,3,4,0],[6,0,1,2,3,4]];   // working days per specialist, same as doctors.work_days
 const DOFF=[new Set(),new Set(),new Set(),new Set()];
 {const t=today();DOFF[0].add(ISO(addD(t,4)));DOFF[1].add(ISO(addD(t,2)));DOFF[2].add(ISO(addD(t,6)))}
 const dOff=i=>DOFF[i]||(DOFF[i]=new Set());
@@ -3529,11 +3522,18 @@ const CAL={p:{m:new Date(today().getFullYear(),today().getMonth(),1)},d:{m:new D
 const BK={date:null};
 const fullDay=(i,d)=>(d.getDate()+i)%9===0;
 const booked=(i,d,s)=>(d.getDate()*7+i*13+s*5+d.getMonth())%6===0;
+/* Real availability from the server, per specialist: {st:1 loading|0 ready|-1 failed|-2 not bookable, work:[weekday], off:Set(day), taken:{day:Set(slot)}}.
+   The made-up fullDay/booked/DOFF rules above are for the offline demo only and never apply once a backend is configured. */
+const AV={},LIVECAL=!!(window.RW_CFG&&RW_CFG.url&&RW_CFG.key&&!/YOUR|xxxx/i.test(RW_CFG.url+RW_CFG.key));
+const avSt=i=>!LIVECAL||(AV[i]&&AV[i].ok)?0:AV[i]?AV[i].st:1;
 function dayState(key,i,d){const t=today();if(d<t)return 'past';
- if(key==='p'){if(d>addD(t,60))return 'far';if(!wdays(i).includes(d.getDay())||dOff(i).has(ISO(d)))return 'closed';if(fullDay(i,d))return 'full';return 'ok'}
+ if(key==='p'){if(d>addD(t,60))return 'far';
+  if(LIVECAL){const a=AV[i];if(!a||!a.ok||!a.work.includes(d.getDay())||a.off.has(ISO(d)))return 'closed';if(freeSlots(i,d).length)return 'ok';return a.taken[ISO(d)]?'full':'closed'}
+  if(!wdays(i).includes(d.getDay())||dOff(i).has(ISO(d)))return 'closed';if(fullDay(i,d))return 'full';return 'ok'}
  if(!wdays(i).includes(d.getDay()))return 'closed';return dOff(i).has(ISO(d))?'off':'ok'}
 function firstAvail(i){let d=today();for(let k=0;k<61;k++,d=addD(d,1)){if(dayState('p',i,d)==='ok'){const sl=freeSlots(i,d);if(sl.length)return d}}return null}
-function freeSlots(i,d){const t=today(),now=new Date(),h=now.getHours()+now.getMinutes()/60,r=[];SLH.forEach((x,s)=>{if(booked(i,d,s))return;if(+d===+t&&x<=h+1)return;r.push(s)});return r}
+function freeSlots(i,d){const t=today(),now=new Date(),h=now.getHours()+now.getMinutes()/60,r=[],a=AV[i],tk=LIVECAL&&a&&a.ok?a.taken[ISO(d)]:null;if(LIVECAL&&!(a&&a.ok))return r;
+ SLH.forEach((x,s)=>{if(LIVECAL?tk&&tk.has(s):booked(i,d,s))return;if(+d===+t&&x<=h+1)return;r.push(s)});return r}
 function calH(key,i){const st=CAL[key],m=st.m,ar=L==='ar',start=ar?6:0;
  const first=new Date(m.getFullYear(),m.getMonth(),1),off=(first.getDay()-start+7)%7,dim=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
  const hd=ar?['س','ح','ن','ث','ر','خ','ج']:['S','M','T','W','T','F','S'];
@@ -3547,6 +3547,12 @@ function calH(key,i){const st=CAL[key],m=st.m,ar=L==='ar',start=ar?6:0;
  return `<div class="cal14"><div class="cm14"><button data-w="calm" data-k="${key}" data-n="-1" ${m<=cm?'disabled':''} aria-label="prev">${ar?'›':'‹'}</button><b>${mt}</b><button data-w="calm" data-k="${key}" data-n="1" ${m>=mx?'disabled':''} aria-label="next">${ar?'‹':'›'}</button></div><div class="cg14">${hd.map(x=>`<span>${x}</span>`).join('')}${c}</div></div>`}
 function calLegend(key){return key==='p'?`<div class="lg14b"><span><i class="ok"></i>${tr('متاح','Available')}</span><span><i class="full"></i>${tr('مكتمل','Full')}</span><span><i class="closed"></i>${tr('غير متاح','Unavailable')}</span></div>`:`<div class="lg14b"><span><i class="ok"></i>${tr('يوم عمل','Working day')}</span><span><i class="off"></i>${tr('إجازة (مغلق)','Day off (closed)')}</span><span><i class="closed"></i>${tr('عطلة أسبوعية','Weekly off')}</span></div>`}
 function calR(){const box=$('#cal');if(!box)return;
+ const st=avSt(doc),sl=$('#slots');if(LIVECAL&&(step===5||step===6))return;   // paying or done: the chosen time must not move
+ if(sl){sl.style.display=st<0?'none':'';$$('#slots .slot').forEach(b=>b.classList.toggle('ldg',st===1))}
+ if(st){const sb=$('#p4 .sub'),cf=$('#confirm');if(sb)sb.textContent=st===1?tr('جارٍ تحميل المواعيد المتاحة…','Loading available times…'):'';
+  $$('#slots .slot').forEach(b=>{b.disabled=true;b.classList.remove('on')});if(cf){cf.disabled=true;cf.style.opacity=.5}
+  box.innerHTML=st===1?`<div class="skcal" role="status" aria-busy="true"><span class="sr-only">${tr('جارٍ التحميل','Loading')}</span>${RWN.sk.line('45%',14)}<div>${'<span class="sk"></span>'.repeat(35)}</div></div>`
+   :st===-1?ldErr('avre'):`<p class="sub">${tr('هذا الطبيب غير متاح للحجز بعد.','This doctor is not available for booking yet.')}</p>`;return}
  if(BK.date){const d=parse(BK.date);if(dayState('p',doc,d)!=='ok'||!freeSlots(doc,d).length)BK.date=null}
  if(!BK.date){const f=firstAvail(doc);BK.date=f?ISO(f):null;if(f)CAL.p.m=new Date(f.getFullYear(),f.getMonth(),1)}
  box.innerHTML=`<div class="dn14"><span>${tr('التقويم مع','Calendar for')} <b>${nm(doc)}</b></span></div>`+calH('p',doc)+calLegend('p');
@@ -3658,8 +3664,9 @@ function help15(){const el=$('#p15');if(!el)return;const ar=L==='ar',T=H15.tab;
  let body='';
  const B=window.RW_BOT;
  if(T==='chat'&&B&&!B.ok&&!B.human)body=`<div class="botc14"><b>🤖 ${tr('مساعد رواء الآلي','Rawaa automated assistant')}</b><p>${tr('هذا مساعد آلي يعمل بالذكاء الاصطناعي ويجيب عن الأسئلة الإدارية فقط (الحجز، الدفع، استخدام التطبيق). لا يقدّم تشخيصاً ولا نصائح طبية أو علاجية. عند استخدامه تُرسل رسالتك، بعد حذف الأرقام والبريد منها، إلى مزوّد خدمة ذكاء اصطناعي خارجي لمعالجتها، وتُحفظ للمراجعة وتحسين الخدمة. يمكنك بدلاً من ذلك مراسلة موظف دعم حقيقي.','This is an AI-powered automated assistant that answers administrative questions only (booking, payment, using the app). It gives no diagnosis and no medical or therapeutic advice. When you use it, your message, with numbers and emails removed, is sent to an external AI service provider to be processed and is stored for review and service improvement. You can message a real support agent instead.')}</p><button class="btn" data-w="botok">${tr('أوافق وأبدأ','I agree, start')}</button><button class="btn alt" data-w="botno">${tr('أفضّل الدعم البشري','I prefer human support')}</button></div>`;
- else if(T==='chat'&&B)body=`<div class="botn14"><span>${B.human?'👤 '+tr('أنت تراسل فريق الدعم البشري.','You are messaging the human support team.'):'🤖 '+tr('مساعد آلي للأسئلة الإدارية فقط، لا يقدّم نصائح طبية.','Automated assistant for administrative questions only; no medical advice.')}</span><button data-w="${B.human?'botback':'bothuman'}">${B.human?tr('المساعد الآلي','Automated assistant'):tr('دعم بشري','Human support')}</button></div><div class="chat14" id="sc14">${SC.map(m=>`<div class="m14 ${m.f}${m.bot?' bot':''}">${m.bot?'<small>🤖 '+tr('مساعد آلي','Automated assistant')+'</small>':''}${esc14(tr(m.a,m.e))}${m.c?`<button class="pbtn" data-go="9">SOS</button>`:''}${m.h?`<button class="hand14" data-w="bothand">${tr('حوّل سؤالي للدعم','Send my question to support')}</button>`:''}</div>`).join('')}${B.busy?`<div class="m14 s bot"><small>🤖</small>…</div>`:''}</div>${B.human?'':`<div class="chips14">${FQ.slice(0,4).map((x,i)=>`<button data-w="botq" data-i="${i}">${tr(x[0],x[1])}</button>`).join('')}</div>`}<div class="in14"><input data-wf="hmsg" maxlength="600" placeholder="${B.human?tr('اكتب رسالتك للدعم…','Message support…'):tr('اسأل المساعد…','Ask the assistant…')}"><button data-w="hsend" aria-label="send">➤</button></div>${B.ok&&!B.human?`<p class="sub" style="font-size:11px;margin:-4px 2px 10px"><button data-w="botrev" style="border:0;background:none;color:#64748b;text-decoration:underline;font:inherit;cursor:pointer;padding:0">${tr('سحب موافقتي على المساعد الآلي','Withdraw my consent to the automated assistant')}</button></p>`:''}`;
+ else if(T==='chat'&&B)body=`<div class="botn14"><span>${B.human?'👤 '+tr('أنت تراسل فريق الدعم البشري.','You are messaging the human support team.'):'🤖 '+tr('مساعد آلي للأسئلة الإدارية فقط، لا يقدّم نصائح طبية.','Automated assistant for administrative questions only; no medical advice.')}</span><button data-w="${B.human?'botback':'bothuman'}">${B.human?tr('المساعد الآلي','Automated assistant'):tr('دعم بشري','Human support')}</button></div><div class="chat14" id="sc14">${SC.map(m=>`<div class="m14 ${m.f}${m.bot?' bot':''}">${m.bot?'<small>🤖 '+tr('مساعد آلي','Automated assistant')+'</small>':''}${esc14(tr(m.a,m.e))}${m.c?`<button class="pbtn" data-go="9">SOS</button>`:''}${m.h?`<button class="hand14" data-w="bothand">${tr('حوّل سؤالي للدعم','Send my question to support')}</button>`:''}</div>`).join('')}${B.busy?`<div class="m14 s bot" role="status" aria-label="${ldT()}">${RWN.dots}</div>`:''}</div>${B.human?'':`<div class="chips14">${FQ.slice(0,4).map((x,i)=>`<button data-w="botq" data-i="${i}">${tr(x[0],x[1])}</button>`).join('')}</div>`}<div class="in14"><input data-wf="hmsg" maxlength="600" placeholder="${B.human?tr('اكتب رسالتك للدعم…','Message support…'):tr('اسأل المساعد…','Ask the assistant…')}"><button data-w="hsend" aria-label="send">➤</button></div>${B.ok&&!B.human?`<p class="sub" style="font-size:11px;margin:-4px 2px 10px"><button data-w="botrev" style="border:0;background:none;color:#64748b;text-decoration:underline;font:inherit;cursor:pointer;padding:0">${tr('سحب موافقتي على المساعد الآلي','Withdraw my consent to the automated assistant')}</button></p>`:''}`;
  else if(T==='chat')body=`<div class="chat14" id="sc14">${SC.map(m=>`<div class="m14 ${m.f}">${esc14(tr(m.a,m.e))}</div>`).join('')}</div><div class="chips14">${TOP.slice(0,4).map(x=>`<button data-w="htop" data-v="${x[1]}">${tr(x[0],x[1])}</button>`).join('')}</div><div class="in14"><input data-wf="hmsg" placeholder="${tr('اكتب رسالتك للدعم…','Message support…')}"><button data-w="hsend" aria-label="send">➤</button></div>`;
+ else if(T==='tickets'&&B&&!B.tk&&!guest&&LD.tk)body=LD.tk===-1?ldErr('htab','data-t="tickets"'):RWN.sk.rows(ldT(),3);
  else if(T==='tickets'&&B&&B.tk)body=B.tk.length?B.tk.map(t=>`<div class="tk14"><b>${esc14(t.ref)}</b><span>${esc14(t.subject)}</span><em class="${t.status?'ok':'op'}">${t.status?tr('محلولة','Resolved'):tr('مفتوحة','Open')}</em>${(t.msgs||[]).map(m=>`<span class="tm14 ${m.sender==='staff'?'st':''}"><i>${m.sender==='staff'?tr('فريق الدعم','Support'):tr('أنت','You')}</i>${esc14(m.body)}</span>`).join('')}</div>`).join(''):`<p class="sub">${tr('لا توجد تذاكر بعد.','No tickets yet.')}</p>`;
  else if(T==='tickets')body=MYT.length?MYT.map(t=>`<div class="tk14"><b>${t.ref}</b><span>${esc14(tr(t.a,t.e))}</span><em class="${t.st?'ok':'op'}">${t.st?tr('محلولة','Resolved'):tr('مفتوحة','Open')}</em></div>`).join(''):`<p class="sub">${tr('لا توجد تذاكر بعد. تُفتح التذكرة تلقائياً عند مراسلة الدعم.','No tickets yet. One opens automatically when you message support.')}</p>`;
  else body=FQ.map((q,i)=>`<div class="fq14${H15.faq===i?' on':''}"><button data-w="faq" data-i="${i}"><span>${tr(q[0],q[1])}</span><i>${H15.faq===i?'−':'+'}</i></button>${H15.faq===i?`<p>${tr(q[2],q[3])}</p>`:''}${i===5&&H15.faq===i?`<button class="pbtn" data-go="9" style="margin:0 12px 10px">SOS</button>`:''}</div>`).join('');
@@ -3670,6 +3677,7 @@ function sendSup(text,reply){const t=(text||'').trim();if(!t)return;SC.push({f:'
  const rep=reply||supAns(t);help15();setTimeout(()=>{SC.push({f:'s',a:rep[0]+' ('+MYT[0].ref+')',e:rep[1]+' ('+MYT[0].ref+')'});if($('#p15.on'))help15()},900)}
 function comp16(){const el=$('#p16');if(!el)return;const ar=L==='ar',d=D[L],vis=d.D.map((n,i)=>i).filter(i=>!gone[i]&&i<5);
  const hd=`<div class="ph14"><button class="bk14" data-go="${CF.sent?15:8}" aria-label="back">${ar?'›':'‹'}</button><div><h2>${tr('الإبلاغ عن طبيب','Report a doctor')}</h2><small dir="ltr">${DOM}</small></div></div>`;
+ if(CF.pend){el.innerHTML=hd+sendBox(tr('جارٍ إرسال بلاغك…','Sending your report…'));return}
  if(CF.sent){el.innerHTML=hd+`<div class="okc14"><div class="ok">✓</div><h2>${tr('وصلت شكواك','Complaint received')}</h2><p class="sub">${tr('رقم المرجع','Reference')}: <b>${CF.sent}</b><br>${tr('سيراجعها فريق الجودة خلال 48 ساعة، ولن يُكشف اسمك للطبيب.','Our quality team will review it within 48 hours. Your name is never shared with the doctor.')}</p><button class="btn" data-w="cfdone">${tr('تم','Done')}</button></div>`;return}
  el.innerHTML=hd+`<p class="sub">${tr('نأخذ كل بلاغ بجدية. بياناتك محمية ويمكنك إخفاء هويتك.','We take every report seriously. Your data is protected and you can stay anonymous.')}</p><p class="sh">${tr('الطبيب','Doctor')}</p><div class="chips14 wrap">${vis.map(i=>`<button class="${CF.doc===i?'on':''}" data-w="cfdoc" data-i="${i}">${nm(i)}</button>`).join('')}</div><p class="sh">${tr('نوع المشكلة','Issue type')}</p><div class="chips14 wrap">${CATS.map((c,i)=>`<button class="${CF.cat===i?'on':''}" data-w="cfcat" data-i="${i}">${tr(c[0],c[1])}</button>`).join('')}</div><p class="sh">${tr('تاريخ الجلسة','Session date')}</p><input class="in14s" type="date" data-wf="cf-date" value="${CF.date}" max="${ISO(today())}"><p class="sh">${tr('ماذا حدث؟','What happened?')}</p><textarea class="in14s" rows="4" data-wf="cf-txt" placeholder="${tr('اشرح باختصار ما حدث…','Briefly describe what happened…')}">${esc14(CF.txt)}</textarea><div class="sr" style="margin-top:8px"><span class="sl">${tr('إخفاء هويتي عن الطبيب','Hide my identity from the doctor')}</span><button class="sws${CF.anon?' on':''}" data-w="cfanon" aria-label="anon"></button></div>${CF.err?`<p style="color:var(--bad);font-size:13px;margin:6px 2px">${CF.err}</p>`:''}<div class="warn14">${tr('إن كنت في خطر الآن فاضغط SOS ولا تنتظر الرد.','If you are in danger right now, press SOS instead of waiting for a reply.')} <button data-go="9">SOS</button></div><button class="btn" data-w="cfsend" style="margin-top:12px">${tr('إرسال الشكوى','Submit complaint')}</button>`}
 function invDoc(){const d=D[L],cur=d.cur,f=fee(doc),sv=0,dt=BK.date?parse(BK.date):today(),ref='RW-INV-'+ISO(today()).replace(/-/g,'')+'-'+(100+doc);
@@ -3757,12 +3765,24 @@ let DEV=[
  {n:'iPhone 15 · Safari',ne:'iPhone 15 · Safari',c:'طرابلس',ce:'Tripoli',a:'قبل يومين',ae:'2 days ago',ic:'📱'},
  {n:'Samsung Galaxy A54 · تطبيق رواء',ne:'Samsung Galaxy A54 · Rawaa app',c:'بنغازي',ce:'Benghazi',a:'قبل 5 أيام',ae:'5 days ago',ic:'📱'},
  {n:'Windows · Chrome',ne:'Windows · Chrome',c:'مصراتة',ce:'Misrata',a:'قبل 12 يوماً',ae:'12 days ago',ic:'💻'}];
+let DEVP=0,DEVN=0;   // 1 while “sign out everywhere” is waiting for the server
 const thisDev=()=>{const u=navigator.userAgent||'';const b=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/Firefox\//.test(u)?'Firefox':/Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':'Browser';const o=/Android/.test(u)?'Android':/iPhone|iPad/.test(u)?'iOS':/Windows/.test(u)?'Windows':/Mac OS X/.test(u)?'macOS':/Linux/.test(u)?'Linux':'';const m=/Android|iPhone|iPad|Mobile/.test(u);return {n:o+' · '+b,ic:m?'📱':'💻'}};
 
 /* ---- helpers ---- */
-function toast15(msg,bad){const s=$('#scr');if(!s)return;let t=$('#t15');if(t)t.remove();s.insertAdjacentHTML('beforeend',`<div id="t15" class="t15${bad?' bad':''}">${bad?'⚠':'✓'} ${esc14(msg)}</div>`);setTimeout(()=>{const x=$('#t15');if(x)x.remove()},2600)}
-function modal15(o){MOD15=o;const s=$('#scr');const m=$('#md15');if(m)m.remove();s.insertAdjacentHTML('beforeend',`<div id="md15" class="md15"><div class="mc15"><div class="mi15 ${o.cls||''}">${o.icon||'?'}</div><h3>${o.t}</h3><p>${o.msg}</p><div class="mb15"><button class="gh" data-w="mdno">${o.no||tr('إلغاء','Cancel')}</button><button class="${o.cls==='bad'?'dng':'pbtn'}" data-w="mdok">${o.ok||tr('تأكيد','Confirm')}</button></div></div></div>`)}
-const closeMd=()=>{const m=$('#md15');if(m)m.remove();MOD15=null};
+/* what is being fetched: 1 loading, -1 failed, 0 idle. `boot` is true until we know whether someone is signed in */
+var LD={boot:!!(window.RW_CFG&&RW_CFG.url&&RW_CFG.key&&!/YOUR|xxxx/i.test(RW_CFG.url+RW_CFG.key)),prof:0,apps:0,devs:0,tk:0,slots:0};
+const ldOn=k=>LD.boot||LD[k]===1,ldT=()=>tr('جارٍ التحميل','Loading');
+const ldErr=(act='reld',x='')=>`<div class="lderr" role="alert"><span>${tr('تعذّر التحميل. تحقق من الاتصال.','Could not load. Check your connection.')}</span><button class="lk15" data-w="${act}" ${x}>${tr('إعادة المحاولة','Try again')}</button></div>`;
+/* act: optional {label,fn} button inside the toast */
+let TOA=null,TOT=0;
+function toast15(msg,bad,act){const s=$('#scr');if(!s)return;const t=$('#t15');if(t)t.remove();clearTimeout(TOT);TOA=act||null;
+ s.insertAdjacentHTML('beforeend',`<div id="t15" class="t15${bad?' bad':''}" role="${bad?'alert':'status'}"><span>${bad?'⚠':'✓'} ${esc14(msg)}</span>${act?`<button data-w="tact">${esc14(act.label)}</button>`:''}</div>`);
+ RWN.haptic(bad?'error':'success');TOT=setTimeout(()=>{const x=$('#t15');if(x)x.remove()},act?7000:2600)}
+function modal15(o){MOD15=o;
+ o.sh=RWN.sheet({label:o.t,haptic:o.cls==='bad'?'warn':'light',onClose:()=>{if(MOD15===o)MOD15=null},
+  html:`<div class="mi15 ${o.cls||''}">${o.icon||'?'}</div><h3 class="mc15h">${o.t}</h3><p class="mc15p">${o.msg}</p><div class="mb15"><button class="${o.cls==='bad'?'dng':'pbtn'}" data-w="mdok">${o.ok||tr('تأكيد','Confirm')}</button><button class="gh" data-w="mdno">${o.no||tr('إلغاء','Cancel')}</button></div>`})}
+const closeMd=()=>{const o=MOD15;MOD15=null;if(o&&o.sh)o.sh.close('done')};
+const sendBox=t=>`<div class="okc14" role="status"><div class="ok pnd">${RWN.dots}</div><h2>${t}</h2><p class="sub">${tr('لا تغلق هذه الصفحة حتى يظهر رقم المرجع.','Keep this page open until the reference number appears.')}</p></div>`;
 const av15=(cls)=>ACC.photo?`<span class="av ${cls||''}" style="background:url(${ACC.photo}) center/cover;color:transparent">·</span>`:`<span class="av ${cls||''}">${esc14((accName()||'?').trim()[0]||'?')}</span>`;
 const chev=()=>L==='ar'?'‹':'›';
 const fld=(k,label,o)=>{o=o||{};const v=FD[k]!==undefined?FD[k]:'';return `<label class="f15"><span>${label}</span><input class="fi fi15" data-f="${k}" ${o.type?`type="${o.type}"`:''} ${o.dir?`dir="${o.dir}"`:''} ${o.ph?`placeholder="${o.ph}"`:''} ${o.max?`maxlength="${o.max}"`:''} ${o.im?`inputmode="${o.im}"`:''} ${o.ac?`autocomplete="${o.ac}"`:'autocomplete="off"'} value="${esc14(v)}"></label>`};
@@ -3773,25 +3793,33 @@ const strHtml=p=>{const s=p?strength(p):0,l=[tr('ضعيفة','Weak'),tr('ضعي�
 
 /* more fonts in the in-app font panel */
 [['Noto Sans Arabic',"'Noto Sans Arabic',sans-serif"],['Alexandria',"'Alexandria',sans-serif"],['Readex Pro',"'Readex Pro',sans-serif"],['Times New Roman',"'Times New Roman',Times,serif"],['Helvetica',"'Helvetica Neue',Helvetica,Arial,'IBM Plex Sans Arabic',sans-serif"],['Calibri',"Calibri,Carlito,'IBM Plex Sans Arabic',sans-serif"],['Arvo',"'Arvo','IBM Plex Sans Arabic',serif"]].forEach(f=>{if(!FONTS.some(x=>x.name===f[0]))FONTS.push({name:f[0],css:f[1]})});
+/* font & text size: a sheet over the settings, so changes show behind it */
+let FSH=null;
+function fontSheet(upd){const T=tr,zl=[['صغير','Small'],['عادي','Normal'],['كبير','Large'],['كبير جداً','X-Large']];
+ const h=`<h3 class="nsh-t">${T('الخط وحجم النص','Font & text size')}</h3><div class="fpanel"><div class="fprev"><b>${T('صحتك النفسية بين يديك','Your mental health, in your hands')}</b><small>${T('رواء — عقول أفضل. حياة أكثر إشراقاً.','Rawaa — Better minds. Brighter lives.')}</small></div><p class="sh">${T('حجم الخط','Text size')}</p><div class="zs">${ZS.map((z,i)=>`<button data-zs="${i}" class="${S.z===i?'on':''}" style="font-size:${11+i*2}px">A</button>`).join('')}</div><p class="sub" style="text-align:center;margin:6px 0 0">${T(...zl[S.z])}</p>`+FONTS.map((f,i)=>`<button class="fopt${S.font===i?' on':''}" data-fnt="${i}" style="font-family:${f.css||'inherit'}"><span>${f.id?T(f.ar,f.en):f.name}</span><em>رواء Rawaa</em></button>`).join('')+`</div>`;
+ if(upd){if(FSH)FSH.update(h);return}
+ const me=RWN.sheet({label:T('الخط وحجم النص','Font & text size'),html:h,onClose:()=>{if(FSH===me)FSH=null}});FSH=me}
 /* ---- settings screen ---- */
 setR=function(){const ln=L==='ar'?0:1,T=(a,b)=>ln?b:a,F=FONTS[S.font],fn=F.id?T(F.ar,F.en):F.name,ch=`<span class="ch">${chev()}</span>`;
  const sw=(k,a,b,ic)=>`<div class="sr"><span class="si">${ic}</span><span class="sl">${T(a,b)}</span><button class="sws${S[k]?' on':''}" data-sw="${k}" aria-label="${T(a,b)}"></button></div>`;
  const sw2=(k,a,b,ic,sub)=>`<div class="sr"><span class="si">${ic}</span><span class="sl">${T(a,b)}${sub?`<small>${sub}</small>`:''}</span><button class="sws${ACC[k]?' on':''}" data-w="tgl" data-k="${k}" aria-label="${T(a,b)}"></button></div>`;
  const nv=(ic,a,b,sub,act,k)=>`<button class="sr" data-w="${act}"${k?` data-k="${k}"`:''}><span class="si">${ic}</span><span class="sl">${T(a,b)}${sub?`<small>${sub}</small>`:''}</span>${ch}</button>`;
  const h=(a,b)=>`<p class="sh">${T(a,b)}</p>`;
- const zl=[['صغير','Small'],['عادي','Normal'],['كبير','Large'],['كبير جداً','X-Large']];
- const fp=fo?`<div class="fpanel"><div class="fprev"><b>${T('صحتك النفسية بين يديك','Your mental health, in your hands')}</b><small>${T('رواء — عقول أفضل. حياة أكثر إشراقاً.','Rawaa — Better minds. Brighter lives.')}</small></div>`+FONTS.map((f,i)=>`<button class="fopt${S.font===i?' on':''}" data-fnt="${i}" style="font-family:${f.css||'inherit'}"><span>${f.id?T(f.ar,f.en):f.name}</span><em>رواء Rawaa</em></button>`).join('')+`<p class="sh">${T('حجم الخط','Text size')}</p><div class="zs">${ZS.map((z,i)=>`<button data-zs="${i}" class="${S.z===i?'on':''}" style="font-size:${11+i*2}px">A</button>`).join('')}</div><p class="sub" style="text-align:center;margin:6px 0 0">${zl[S.z][ln]}</p></div>`:'';
  const pmN=ACC.pm===0?T('المحفظة','Wallet')+' · '+MONEY(ACC.wal)+' '+T('د.ل','LYD'):(ln?M[ACC.pm][2]:M[ACC.pm][1]);
+ const P=!guest&&(ldOn('prof')||LD.prof===-1),q=(v,w)=>P?RWN.sk.line(w||88,10):v;
  const head=guest?`<div class="hd"><span class="av">?</span><span class="sl"><b>${T('ضيف مجهول','Anonymous guest')}</b><small>${T('لا توجد بيانات شخصية محفوظة','No personal data stored')}</small></span><button class="pbtn pb15" data-go="10">${T('دخول','Sign in')}</button></div>`
+  :ldOn('prof')?RWN.sk.card(ldT())
+  :LD.prof===-1?ldErr()
   :`<div class="hd">${av15()}<span class="sl"><b>${esc14(accName())}</b><small>${ltrN(ACC.phone)}</small>${ACC.email?`<small>${ltrN(ACC.email)}</small>`:''}</span></div>`;
  $('#p8').innerHTML=`<h2>${T('الإعدادات','Settings')}</h2>${head}`
- +h('الحساب','Account')+nv('✎','تعديل الملف الشخصي','Edit profile',esc14(accName()),'sub','prof')+nv('📞','رقم الهاتف','Phone number',ltrN(ACC.phone),'sub','phone')+nv('🔑','كلمة السر','Password','••••••••','sub','pass')+nv('💳','طرق الدفع والمحفظة','Payment methods & wallet',T('المفضّلة: ','Preferred: ')+pmN,'sub','pay')+nv('🧾','الفواتير وسجل الجلسات','Invoices & session history',(()=>{const n=myS().length+NEWB.length;return n+' '+T('جلسة','sessions')})(),'sub','inv')
+ +h('الحساب','Account')+nv('✎','تعديل الملف الشخصي','Edit profile',q(esc14(accName())),'sub','prof')+nv('📞','رقم الهاتف','Phone number',q(ltrN(ACC.phone),104),'sub','phone')+nv('🔑','كلمة السر','Password','••••••••','sub','pass')+nv('💳','طرق الدفع والمحفظة','Payment methods & wallet',q(T('المفضّلة: ','Preferred: ')+pmN,130),'sub','pay')+nv('🧾','الفواتير وسجل الجلسات','Invoices & session history',!guest&&(ldOn('apps')||LD.apps===-1)?RWN.sk.line(64,10):(()=>{const n=myS().length+NEWB.length;return n+' '+T('جلسة','sessions')})(),'sub','inv')
  +h('المظهر','Appearance')+`<button class="sr" data-slang="1"><span class="si">🌐</span><span class="sl">${T('اللغة','Language')}<small>${T('العربية','English')}</small></span><span class="ch">⇄</span></button>`+sw('dark','الوضع الداكن','Dark mode','🌙')
- +`<button class="sr" data-sopen="1"><span class="si">Aa</span><span class="sl">${T('الخط وحجم النص','Font & text size')}<small>${fn}</small></span><span class="ch">${fo?'⌃':ch.replace(/<[^>]+>/g,'')}</span></button>`+fp
+ +(RWN.canHaptic()?`<div class="sr"><span class="si">📳</span><span class="sl">${T('الاهتزاز عند اللمس','Haptic feedback')}</span><button class="sws${RWN.hapticsOn()?' on':''}" data-w="hap" aria-label="${T('الاهتزاز عند اللمس','Haptic feedback')}"></button></div>`:'')
+ +`<button class="sr" data-sopen="1"><span class="si">Aa</span><span class="sl">${T('الخط وحجم النص','Font & text size')}<small>${fn}</small></span>${ch}</button>`
  +h('الإشعارات','Notifications')+sw('n1','تذكير بالمواعيد','Appointment reminders','🔔')
  +(S.n1?`<div class="rem15"><small>${T('أذكّرني قبل الموعد بـ','Remind me before the session')}</small>${chipRow([T('ساعة','1 hour'),T('3 ساعات','3 hours'),T('24 ساعة','24 hours')],[1,3,24].indexOf(ACC.remH),'remh')}</div>`:'')
  +sw('n2','رسائل الأطباء','Doctor messages','💬')+sw('n3','العروض والنصائح','Offers & tips','🎁')+sw2('quiet','ساعات الهدوء','Quiet hours','🌙',T('بدون إشعارات من 10 م إلى 8 ص','No notifications 10 PM – 8 AM'))+sw2('disc','إخفاء محتوى الإشعارات','Hide notification content','🙈',T('يظهر «رواء» فقط دون تفاصيل الجلسة','Shows only “Rawaa”, no session details'))
- +h('الخصوصية والأمان','Privacy & security')+nv('👆','الدخول بالبصمة والوجه','Fingerprint & Face sign-in',(localStorage.getItem('rw19bio')?T('مفعّل','On'):T('غير مفعّل','Off')),'sub','bio19')+nv('🔢','رمز PIN للتطبيق','App PIN code',ACC.pin?T('مفعّل','On'):T('غير مفعّل','Off'),'sub','pin')+nv('🛡','إدارة البيانات والخصوصية','Data & privacy','','sub','data')+nv('📱','الأجهزة المسجّلة','Signed-in devices',(DEV.length+1)+' '+T('أجهزة','devices'),'sub','dev')
+ +h('الخصوصية والأمان','Privacy & security')+nv('👆','الدخول بالبصمة والوجه','Fingerprint & Face sign-in',(localStorage.getItem('rw19bio')?T('مفعّل','On'):T('غير مفعّل','Off')),'sub','bio19')+nv('🔢','رمز PIN للتطبيق','App PIN code',ACC.pin?T('مفعّل','On'):T('غير مفعّل','Off'),'sub','pin')+nv('🛡','إدارة البيانات والخصوصية','Data & privacy','','sub','data')+nv('📱','الأجهزة المسجّلة','Signed-in devices',!guest&&(ldOn('devs')||LD.devs===-1)?RWN.sk.line(64,10):(DEV.length+1)+' '+T('أجهزة','devices'),'sub','dev')
  +`<div id="h14">`+h('المساعدة والدعم','Help & support')
  +`<button class="sr" data-go="15"><span class="si">💬</span><span class="sl">${T('مركز المساعدة والدردشة','Help center & chat')}</span>${ch}</button>`
  +nv('✉','تواصل معنا','Contact us','info@'+DOM,'sub','contact')
@@ -3803,7 +3831,7 @@ setR=function(){const ln=L==='ar'?0:1,T=(a,b)=>ln?b:a,F=FONTS[S.font],fn=F.id?T(
 
 /* ---- sessions dataset for this user ---- */
 let myS=()=>SESS.filter(s=>s.u===0&&(s.slot===0||s.slot===3)&&s.doc%2===0&&s.d<=ISO(today())).sort((a,b)=>a.d<b.d?1:-1);
-const stLbl=s=>[tr('مكتملة','Completed'),tr('ملغاة','Cancelled'),tr('لم تُحضر','No-show'),tr('قادمة','Upcoming')][s];
+const stLbl=s=>[tr('مكتملة','Completed'),tr('ملغاة','Cancelled'),tr('لم تُحضر','No-show'),tr('قادمة','Upcoming'),tr('جارٍ الإلغاء…','Cancelling…')][s];
 const pmName=i=>{if(+i===14)return tr('قسيمة دفع','Voucher');const m=M[(+i||0)%M.length];return L==='ar'?m[1]:m[2]};
 const priceOf=s=>fee(s.doc)+0;
 
@@ -3833,7 +3861,7 @@ SUBS.prof=()=>{const g=[tr('ذكر','Male'),tr('أنثى','Female'),tr('أفضّ
  return `<div class="phot15">${pv}<label class="gh pick15">📷 ${tr('تغيير الصورة','Change photo')}<input type="file" accept="image/*" data-f="photo" hidden></label>${FD.photo?`<button class="lk15" data-w="rmphoto">${tr('إزالة','Remove')}</button>`:''}</div>`
  +fld('name',tr('الاسم الكامل','Full name'),{ac:'name'})+fld('ne','Name (English)',{dir:'ltr'})+fld('email',tr('البريد الإلكتروني (اختياري)','Email (optional)'),{type:'email',dir:'ltr'})
  +fld('dob',tr('تاريخ الميلاد (اختياري)','Date of birth (optional)'),{type:'date',dir:'ltr'})
- +`<p class="sh">${tr('الجنس','Gender')}</p>${chipRow(g,FD.gender,'gen')}<p class="sh">${tr('المدينة','City')}</p><select class="fi fi15" data-f="city">${CITIES.map((c,i)=>`<option value="${i}"${+FD.city===i?' selected':''}>${c[L==='ar'?0:1]}</option>`).join('')}</select>`
+ +`<p class="sh">${tr('الجنس','Gender')}</p>${chipRow(g,FD.gender,'gen')}<p class="sh">${tr('المدينة','City')}</p><button type="button" class="fi fi15 pkb" data-w="citysheet" aria-haspopup="listbox"><span>${cityN(+FD.city||0)}</span></button>`
  +`<p class="sh">${tr('جهة اتصال للطوارئ','Emergency contact')}</p><p class="sub" style="margin:0 0 6px;font-size:12px">${tr('تُستخدم فقط عند ضغط زر SOS، ولا يراها الأطباء.','Used only when you press SOS. Doctors never see it.')}</p>`
  +fld('emn',tr('الاسم','Name'))+fld('emp',tr('رقم الهاتف','Phone'),{dir:'ltr',im:'tel',ph:'09XXXXXXXX'})
  +errBox()+`<button class="btn" data-w="saveprof" style="margin-top:12px">${tr('حفظ التغييرات','Save changes')}</button>`};
@@ -3858,7 +3886,8 @@ SUBS.pay=()=>{const ar=L==='ar',en=M.map((m,i)=>i).filter(i=>!CS.pm||CS.pm[i]);
 
 /* invoices & session history */
 const invFilter=()=>{const r=FD.rng,lim=r==='all'?'0000-00-00':ISO(addD(today(),-(+r)));return myS().filter(s=>s.d>=lim)};
-SUBS.inv=()=>{const all=invFilter(),up=NEWB,ok=all.filter(s=>s.st===0),paid=ok.reduce((a,s)=>a+priceOf(s),0)+0,hrs=ok.reduce((a,s)=>a+s.dur,0)/60;
+SUBS.inv=()=>{if(window.RW_LIVE&&ME||LD.boot){if(ldOn('apps'))return RWN.sk.tiles(ldT())+RWN.sk.invoices(ldT(),4);if(LD.apps===-1)return ldErr()}
+ const all=invFilter(),up=NEWB,ok=all.filter(s=>s.st===0),paid=ok.reduce((a,s)=>a+priceOf(s),0)+0,hrs=ok.reduce((a,s)=>a+s.dur,0)/60;
  const row=(s,i,kind)=>`<div class="iv15"><div><b>${nm(s.doc)}</b><small>${fmtD(s.d,{weekday:'short',day:'numeric',month:'short'})} · ${slotTxt(s.slot)} · ${s.type?D[L].ty2:D[L].ty1}</small><small>${pmName(s.pm)}</small></div><div class="iv15r"><b>${priceOf(s)} ${D[L].cur}</b><em class="st15 s${s.st}">${stLbl(s.st)}</em><button class="lk15" data-w="invone" data-i="${i}" data-k="${kind}">🧾 ${tr('فاتورة','Invoice')}</button>${s.id&&s.st===3?`<button class="lk15 red" data-w="cancelA" data-i="${s.id}">${tr('إلغاء الحجز','Cancel booking')}</button>`:''}</div></div>`;
  return `<div class="kp15"><div><small>${tr('جلسات','Sessions')}</small><b>${all.length+up.length}</b></div><div><small>${tr('المدفوع','Paid')}</small><b>${paid+up.reduce((a,s)=>a+priceOf(s),0)}</b></div><div><small>${tr('ساعات','Hours')}</small><b>${hrs.toFixed(1)}</b></div></div>`
  +`<div class="chips14">${[['30',tr('30 يوماً','30 days')],['90',tr('90 يوماً','90 days')],['all',tr('الكل','All')]].map(x=>`<button class="${FD.rng===x[0]?'on':''}" data-w="rng" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`
@@ -3886,13 +3915,13 @@ function myDataDoc(){const h=myS(),tot=h.filter(s=>s.st===0).reduce((a,s)=>a+pri
 
 /* devices */
 SUBS.dev=()=>{const me=thisDev();return `<p class="sub">${tr('الأجهزة التي سُجّل الدخول منها إلى حسابك. إن لم تتعرف على جهاز فسجّل خروجه وغيّر كلمة السر.','Devices signed in to your account. If you do not recognise one, sign it out and change your password.')}</p><div class="dv15 me"><span class="di">${me.ic}</span><span class="sl"><b>${esc14(me.n)}</b><small>${cityN(ACC.city)} · <em style="color:#1f9d55;font-style:normal">${tr('هذا الجهاز · نشط الآن','This device · active now')}</em></small></span></div>`
- +DEV.map((d,i)=>`<div class="dv15"><span class="di">${d.ic}</span><span class="sl"><b>${esc14(tr(d.n,d.ne))}</b><small>${tr(d.c,d.ce)} · ${tr(d.a,d.ae)}</small></span><button class="lk15 red" data-w="devout" data-i="${i}">${tr('خروج','Sign out')}</button></div>`).join('')+(DEV.length?`<button class="btn alt" data-w="devall" style="margin-top:10px;color:var(--bad)">${tr('تسجيل الخروج من جميع الأجهزة الأخرى','Sign out of all other devices')}</button>`:`<p class="sub" style="text-align:center;margin-top:14px">✓ ${tr('لا توجد أجهزة أخرى.','No other devices.')}</p>`)};
+ +(ldOn('devs')?RWN.sk.rows(ldT(),2):LD.devs===-1?ldErr():DEV.map((d,i)=>`<div class="dv15${DEVP?' pnd':''}"><span class="di">${d.ic}</span><span class="sl"><b>${esc14(tr(d.n,d.ne))}</b><small>${tr(d.c,d.ce)} · ${tr(d.a,d.ae)}</small></span><button class="lk15 red" data-w="devout" data-i="${i}">${tr('خروج','Sign out')}</button></div>`).join('')+(DEV.length?`<button class="btn alt" data-w="devall" style="margin-top:10px;color:var(--bad)">${tr('تسجيل الخروج من جميع الأجهزة الأخرى','Sign out of all other devices')}</button>`:`<p class="sub" style="text-align:center;margin-top:14px">✓ ${tr('لا توجد أجهزة أخرى.','No other devices.')}</p>`))};
 
 /* contact */
 const CATS15=[['استفسار عام','General question'],['مشكلة تقنية','Technical issue'],['الدفع والفواتير','Payments & invoices'],['اقتراح','Suggestion']];
 SUBS.contact=()=>{const wa='https://wa.me/218'+ACC0().phone.slice(1),mp='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Benghazi, Libya');
  const row=(ic,a,b,val,href,ltr)=>`<a class="ct15" href="${href}" target="_blank" rel="noopener"><span class="si">${ic}</span><span class="sl">${tr(a,b)}<small${ltr?' dir="ltr" style="text-align:start"':''}>${val}</small></span><span class="ch">${chev()}</span></a>`;
- const form=FD.sent?`<div class="okc14" style="margin-top:12px"><div class="ok">✓</div><h2>${tr('وصلتنا رسالتك','Message received')}</h2><p class="sub">${tr('رقم التذكرة','Ticket')}: <b>${FD.sent}</b><br>${tr('سنردّ عليك خلال 24 ساعة عمل.','We will reply within 24 business hours.')}</p><button class="btn alt" data-w="ctnew">${tr('رسالة جديدة','New message')}</button></div>`
+ const form=FD.pend?sendBox(tr('جارٍ إرسال رسالتك…','Sending your message…')):FD.sent?`<div class="okc14" style="margin-top:12px"><div class="ok">✓</div><h2>${tr('وصلتنا رسالتك','Message received')}</h2><p class="sub">${tr('رقم التذكرة','Ticket')}: <b>${FD.sent}</b><br>${tr('سنردّ عليك خلال 24 ساعة عمل.','We will reply within 24 business hours.')}</p><button class="btn alt" data-w="ctnew">${tr('رسالة جديدة','New message')}</button></div>`
   :`<p class="sh">${tr('أرسل لنا رسالة','Send us a message')}</p>${chipRow(CATS15.map(c=>tr(c[0],c[1])),FD.cat,'ccat')}<textarea class="fi fi15" data-f="msg" rows="4" placeholder="${tr('اكتب رسالتك…','Write your message…')}">${esc14(FD.msg)}</textarea>${errBox()}<button class="btn" data-w="ctsend" style="margin-top:8px">${tr('إرسال','Send')}</button>`;
  return `<div class="ct-grid15">`+row('📞','اتصال هاتفي','Call us','0915059999','tel:+218915059999',1)+row('💬','واتساب','WhatsApp','0915059999',wa,1)+row('✉','البريد الإلكتروني','Email','info@'+DOM,'mailto:info@'+DOM,1)+row('📍','العنوان','Address',tr('بنغازي، ليبيا — الطريق السريع','Benghazi, Libya — Highway Road'),mp)+row('🌐','الموقع','Website',DOM,'https://'+DOM,1)+`</div><button class="sr" data-go="15"><span class="si">💬</span><span class="sl">${tr('دردشة مباشرة مع الدعم','Live chat with support')}</span><span class="ch">${chev()}</span></button>`+form};
 
@@ -3930,6 +3959,8 @@ Object.assign(W,{
  subback(){const b=BACK;SUB='';ERR='';if(b===8)setR();go(b)},
  tgl(t){const k=kv(t);ACC[k]^=1;saveA();if($('#p17.on'))keepScroll(sub15);else setR()},
  remh(t){ACC.remH=[1,3,24][iv(t)];saveA();setR()},
+ hap(){RWN.hapticsOn(!RWN.hapticsOn());setR()},tact(){const a=TOA;TOA=null;const t=$('#t15');if(t)t.remove();if(a)a.fn()},
+ citysheet(){RWN.pick({title:tr('المدينة','City'),items:CITIES.map((c,i)=>({v:i,label:c[L==='ar'?0:1],on:+FD.city===i})),onPick:i=>{FD.city=i;keepScroll(sub15)}})},
  mdok(){const f=MOD15&&MOD15.act;closeMd();if(f)f()},mdno(){closeMd()},
  gen(t){FD.gender=iv(t);keepScroll(sub15)},
  rmphoto(){FD.photo='';keepScroll(sub15)},
@@ -3985,7 +4016,7 @@ Object.assign(W,{
 });
 /* inputs & file picker on sub-pages */
 document.addEventListener('input',e=>{const t=e.target,k=t.dataset&&t.dataset.f;if(!k||k==='photo')return;FD[k]=t.value;if(k==='nw'||(SUB==='reset'&&k==='nw')){const s=$('#str15');if(s)s.innerHTML=strHtml(t.value)}});
-document.addEventListener('change',e=>{const t=e.target,k=t.dataset&&t.dataset.f;if(!k)return;if(k==='photo'){const f=t.files&&t.files[0];if(f)resizePhoto(f,u=>{FD.photo=u;keepScroll(sub15)});return}if(k==='city')FD.city=+t.value});
+document.addEventListener('change',e=>{const t=e.target,k=t.dataset&&t.dataset.f;if(!k)return;if(k==='photo'){const f=t.files&&t.files[0];if(f)resizePhoto(f,u=>{FD.photo=u;keepScroll(sub15)});return}});
 /* the generic [data-w] click handler ignores checkboxes' native toggle; handle them */
 document.addEventListener('change',e=>{const t=e.target;if(t.type==='checkbox'&&t.dataset&&t.dataset.w&&W[t.dataset.w])W[t.dataset.w](t)});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-w]');if(t&&t.type==='checkbox')e.stopImmediatePropagation()},true);
@@ -4051,7 +4082,7 @@ const CFG16=window.RW_CFG||{};
 const LIVE16=!!(CFG16.url&&CFG16.key&&!/YOUR|xxxx/i.test(CFG16.url+CFG16.key));
 window.RW_LIVE=false;           // becomes true only once the client library is ready
 let SB=null,ME=null,LIVEAPP=[],LIVETK=null,DEVID=LS15('rwdev')||'';
-const DOCID=[1,2,3,4,5];          // UI doctor index → doctors.id (seed order)
+const DOCID=[1,2,3,4,5,6];         // UI doctor index → doctors.id (seed order)
 const docIdx=id=>DOCID.indexOf(id);
 const ERRM={
  NO_APPOINTMENT:['المراسلة متاحة بعد حجز موعد مع الطبيب.','Messaging opens after you book a session.'],
@@ -4074,29 +4105,46 @@ var VCH={on:1,code:'',res:null};
 const errT=e=>{const m=(e&&e.message)||String(e||'');const k=Object.keys(ERRM).find(x=>m.includes(x));return k?tr(ERRM[k][0],ERRM[k][1]):tr('تعذّر الاتصال بالخادم. حاول مرة أخرى.','Could not reach the server. Please try again.')};
 const iso16=d=>d||ISO(addD(today(),1));
 
-function loadLib(cb){if(window.supabase&&window.supabase.createClient)return cb();const s=document.createElement('script');s.src='lib/supabase.js';s.onload=cb;s.onerror=()=>{console.warn('rw: supabase lib missing — demo mode')};document.head.appendChild(s)}
-async function pullProfile(){const uid=ME&&ME.id;if(pend)return;if(!uid)return;
- const{data:p,error}=await SB.from('profiles').select('id,role,full_name,name_en,phone,email,dob,gender,city,em_name,em_phone,photo,wallet,pref_pm,pm_numbers,settings,invite_code,created_at').eq('id',uid).single();if(error||!p)return;
+function loadLib(cb){if(window.supabase&&window.supabase.createClient)return cb();const s=document.createElement('script');s.src='lib/supabase.js';s.onload=cb;s.onerror=()=>{console.warn('rw: supabase lib missing — demo mode');bootDone()};document.head.appendChild(s)}
+const sbTry=async q=>{try{return (await q)||{}}catch(e){return{error:e}}};
+/* repaint whatever is on screen and depends on server data */
+function repaint(){setR();if($('#p18.on')&&V17.v==='home'){V17.keep=1;R17()}if($('#p17.on')&&['inv','dev'].includes(SUB))keepScroll(sub15)}
+function bootDone(){if(!LD.boot)return;LD.boot=false;if(!window.RW_LIVE){D[L].D.forEach((n,i)=>{AV[i]={st:-1}});calR()}repaint()}
+async function reload16(){if(!window.RW_LIVE||!ME)return false;await Promise.all([pullProfile(),pullApps(),pullDevs()]);return LD.prof!==-1&&LD.apps!==-1&&LD.devs!==-1}
+async function pullProfile(){const uid=ME&&ME.id;if(pend)return;if(!uid)return;if(!ACC.live&&LD.prof!==1){LD.prof=1;repaint()}
+ const{data:p,error}=await sbTry(SB.from('profiles').select('id,role,full_name,name_en,phone,email,dob,gender,city,em_name,em_phone,photo,wallet,pref_pm,pm_numbers,settings,invite_code,created_at').eq('id',uid).single());if(!ME||ME.id!==uid||pend)return;if(error||!p){if(!ACC.live){LD.prof=-1;repaint()}return}
+ LD.prof=0;
  const st=p.settings||{};
  Object.assign(ACC,{name:p.full_name||ACC.name,ne:p.name_en||p.full_name||ACC.ne,phone:p.phone||ACC.phone,email:p.email||'',dob:p.dob||'',gender:p.gender||0,city:p.city||0,emn:p.em_name||'',emp:p.em_phone||'',photo:p.photo||'',pm:p.pref_pm??1,pmn:p.pm_numbers||{},wal:Number(p.wallet||0),code:p.invite_code||ACC.code,remH:st.remH||24,quiet:st.quiet|0,disc:st.disc|0,share:st.share|0,mkt:st.mkt|0,hide:st.hide|0,rate:st.rate|0,rtag:st.rtag||[],rtxt:st.rtxt||''});
- ACC.pass='';ACC.live=true;syncA();setR()}
-async function pullApps(){if(!SB||!ME)return;const{data}=await SB.from('appointments').select('id,patient_id,doctor_id,day,slot,session_type,status,fee,service_fee,payment_method,payment_status,invoice_no,created_at,patient_note,discount_code,discount_amount').order('day',{ascending:false}).limit(200);
- const stm={upcoming:3,completed:0,cancelled:1,no_show:2};
- LIVEAPP=(data||[]).map(a=>({id:a.id,d:a.day,doc:Math.max(0,docIdx(a.doctor_id)),u:0,type:a.session_type,dur:a.session_type?50:40,st:stm[a.status],slot:a.slot,pm:a.payment_method,inv:a.invoice_no,fee:Number(a.fee)}));
- if($('#p17.on')&&SUB==='inv')keepScroll(sub15);setR()}
-async function pullDevs(){if(!SB||!ME)return;const{data}=await SB.from('devices').select('id,user_id,label,city,last_seen').order('last_seen',{ascending:false}).limit(20);
- DEV=(data||[]).filter(d=>d.id!==DEVID).map(d=>({id:d.id,n:d.label,ne:d.label,c:d.city||'',ce:d.city||'',a:new Date(d.last_seen).toLocaleDateString(loc()),ae:new Date(d.last_seen).toLocaleDateString(loc()),ic:/iOS|Android|Mobile/.test(d.label)?'📱':'💻'}));
- if($('#p17.on')&&SUB==='dev')keepScroll(sub15)}
+ ACC.pass='';ACC.live=true;SRV=JSON.stringify(profPayload());syncA();repaint()}
+async function pullApps(){if(!SB||!ME)return;const uid=ME.id,first=!LD.appsOk;if(first&&LD.apps!==1){LD.apps=1;repaint()}const{data,error}=await sbTry(SB.from('appointments').select('id,patient_id,doctor_id,day,slot,session_type,status,fee,service_fee,payment_method,payment_status,invoice_no,created_at,patient_note,discount_code,discount_amount').order('day',{ascending:false}).limit(200));
+ if(!ME||ME.id!==uid)return;if(error||!data){LD.apps=first?-1:0;repaint();return}
+ LD.apps=0;LD.appsOk=1;const stm={upcoming:3,completed:0,cancelled:1,no_show:2};
+ LIVEAPP=data.map(a=>({id:a.id,d:a.day,doc:Math.max(0,docIdx(a.doctor_id)),u:0,type:a.session_type,dur:a.session_type?50:40,st:stm[a.status],slot:a.slot,pm:a.payment_method,inv:a.invoice_no,fee:Number(a.fee)}));
+ repaint();if(first&&step===11)xR11()}
+async function pullDevs(){if(!SB||!ME)return;const uid=ME.id,first=!LD.devsOk,n=DEVN;if(first&&LD.devs!==1){LD.devs=1;repaint()}const{data,error}=await sbTry(SB.from('devices').select('id,user_id,label,city,last_seen').order('last_seen',{ascending:false}).limit(20));
+ if(!ME||ME.id!==uid||DEVP)return;if(n!==DEVN){pullDevs();return}   // the list changed while this was on its way
+ if(error||!data){LD.devs=first?-1:0;repaint();return}
+ LD.devs=0;LD.devsOk=1;DEV=data.filter(d=>d.id!==DEVID).map(d=>({id:d.id,n:d.label,ne:d.label,c:d.city||'',ce:d.city||'',a:new Date(d.last_seen).toLocaleDateString(loc()),ae:new Date(d.last_seen).toLocaleDateString(loc()),ic:/iOS|Android|Mobile/.test(d.label)?'📱':'💻'}));
+ repaint()}
 async function regDevice(){if(!SB||!ME)return;const t=thisDev();
  if(DEVID){const{error}=await SB.from('devices').update({last_seen:new Date().toISOString(),label:t.n}).eq('id',DEVID);if(!error)return}
  const{data}=await SB.from('devices').insert({user_id:ME.id,label:t.n,city:cityN(ACC.city)}).select().single();if(data){DEVID=data.id;LS15('rwdev',DEVID)}}
-async function afterLogin(session){ME=session.user;guest=0;LGERR=0;try{localStorage.setItem('rw_act',String(Date.now()))}catch(_){}try{SB.functions.invoke('log-login',{body:{src:'app'}}).catch(()=>{})}catch(_){}await pullProfile();pay=ACC.pm;await Promise.all([pullApps(),regDevice()]);pullDevs()}
-function clearLocal(){ME=null;if(window.RW_BOT){const B=window.RW_BOT;B.tk=null;B.tid=null;B.ticket=null;B.h=[];B.lastQ='';B.human=0}try{SC.length=1;MYT.length=0}catch(_){}LIVEAPP=[];LIVETK=null;try{LC.msgs=[];LC.urls={};LC.sig='';LC.loaded=0;LC.err=0;LC.lim=60;lcStop()}catch(_){}DEV=[];NEWB.length=0;const k=ACC0();Object.keys(k).forEach(x=>ACC[x]=k[x]);Object.assign(ACC,{name:'مستخدم',ne:'User',phone:'',code:'—',wal:0,pm:1,pass:''});syncA()}
+async function afterLogin(session){ME=session.user;guest=0;LGERR=0;LD.appsOk=LD.devsOk=0;LD.apps=LD.devs=1;if(!ACC.live)LD.prof=1;LD.boot=false;repaint();try{localStorage.setItem('rw_act',String(Date.now()))}catch(_){}try{SB.functions.invoke('log-login',{body:{src:'app'}}).catch(()=>{})}catch(_){}await Promise.all([pullProfile().then(()=>{pay=ACC.pm}),pullApps(),sbTry(regDevice()).then(pullDevs)])}
+function clearLocal(){ME=null;SRV=null;saveN++;pend=0;clearTimeout(syncT);delete ACC.live;LD.prof=LD.apps=LD.devs=LD.tk=LD.appsOk=LD.devsOk=0;if(window.RW_BOT){const B=window.RW_BOT;B.tk=null;B.tid=null;B.ticket=null;B.h=[];B.lastQ='';B.human=0}try{SC.length=1;MYT.length=0}catch(_){}LIVEAPP=[];LIVETK=null;try{LC.msgs=[];LC.out=[];LC.urls={};LC.sig='';LC.loaded=0;LC.err=0;LC.lim=60;lcStop()}catch(_){}DEV=[];NEWB.length=0;const k=ACC0();Object.keys(k).forEach(x=>ACC[x]=k[x]);Object.assign(ACC,{name:'مستخدم',ne:'User',phone:'',code:'—',wal:0,pm:1,pass:''});syncA()}
 
 /* ---- server sync of profile edits ---- */
 function profPayload(){return{full_name:ACC.name,name_en:ACC.ne,email:ACC.email||null,dob:ACC.dob||null,gender:ACC.gender,city:ACC.city,em_name:ACC.emn||null,em_phone:ACC.emp||null,photo:ACC.photo||null,pref_pm:ACC.pm,pm_numbers:ACC.pmn,settings:{remH:ACC.remH,quiet:ACC.quiet,disc:ACC.disc,share:ACC.share,mkt:ACC.mkt,hide:ACC.hide,rate:ACC.rate,rtag:ACC.rtag,rtxt:ACC.rtxt}}}
-let syncT=null,pend=0;
-function hookSave(){const _s=saveA;saveA=function(){_s();if(!window.RW_LIVE||!ME)return;clearTimeout(syncT);const body=profPayload(),id=ME.id;pend=1;syncT=setTimeout(async()=>{const{error}=await SB.from('profiles').update(body).eq('id',id);pend=0;if(error)toast15(tr('تعذّر حفظ التغييرات على الخادم','Could not save changes to the server'),1)},400)}}
+let syncT=null,pend=0,saveN=0,SRV=null;   // SRV: last profile the server is known to have
+function applyProf(b){const t=b.settings||{};Object.assign(ACC,{name:b.full_name,ne:b.name_en,email:b.email||'',dob:b.dob||'',gender:b.gender,city:b.city,emn:b.em_name||'',emp:b.em_phone||'',photo:b.photo||'',pm:b.pref_pm,pmn:b.pm_numbers||{},remH:t.remH,quiet:t.quiet,disc:t.disc,share:t.share,mkt:t.mkt,hide:t.hide,rate:t.rate,rtag:t.rtag||[],rtxt:t.rtxt||''});syncA()}
+/* The screen has already changed when this runs. If the server refuses, go back to SRV and offer to try again. */
+function hookSave(){const _s=saveA;
+ const back=(why,tried)=>{if(SRV){applyProf(JSON.parse(SRV));_s()}repaint();
+  toast15(why,1,tried?{label:tr('إعادة','Retry'),fn:()=>{applyProf(tried);saveA();repaint()}}:null)};
+ saveA=function(){if(window.RW_LIVE&&ME&&!ACC.live){repaint();toast15(tr('لم تُحمّل بيانات حسابك بعد. حاول بعد لحظات.','Your account has not loaded yet. Try again in a moment.'),1);return}
+  _s();if(!window.RW_LIVE||!ME)return;clearTimeout(syncT);const js=JSON.stringify(profPayload()),body=JSON.parse(js),id=ME.id,n=++saveN;pend=1;
+  syncT=setTimeout(async()=>{const{error}=await sbTry(SB.from('profiles').update(body).eq('id',id));if(!ME||ME.id!==id)return;if(!error)SRV=js;
+   if(n!==saveN)return;pend=0;if(error)back(tr('لم يُحفظ التغيير، فأعدناه كما كان.','That change was not saved, so we put it back.'),body)},400)}}
 
 /* ---- screens that differ when live ---- */
 function hookUI(){
@@ -4135,11 +4183,12 @@ async function humanSend15(v,dup){const B=botS();if(!B||B.busy)return;if(!dup)SC
  B.busy=1;help15();
  try{await tkPost15(v);B.tk=null}catch(e){SC.push({f:'s',a:'تعذّر إرسال رسالتك. حاول مرة أخرى.',e:'Your message could not be sent. Please try again.'});try{toast15(errT(e),1)}catch(_){}}
  B.busy=0;help15()}
-async function loadTk15(){const B=botS();if(!B||!ME)return;const t=await SB.from('tickets').select('id,ref,subject,status,created_at').order('created_at',{ascending:false}).limit(20);if(t.error||!t.data)return;
- const ids=t.data.map(x=>x.id);let ms=[];if(ids.length){const m=await SB.from('ticket_messages').select('ticket_id,sender,body,created_at').in('ticket_id',ids).order('created_at');if(!m.error)ms=m.data||[]}
+async function loadTk15(){const B=botS();if(!B||!ME)return;if(!B.tk)LD.tk=1;const t=await sbTry(SB.from('tickets').select('id,ref,subject,status,created_at').order('created_at',{ascending:false}).limit(20));if(t.error||!t.data){LD.tk=B.tk?0:-1;return}LD.tk=0;
+ const ids=t.data.map(x=>x.id);let ms=[];if(ids.length){const m=await sbTry(SB.from('ticket_messages').select('ticket_id,sender,body,created_at').in('ticket_id',ids).order('created_at'));if(!m.error)ms=m.data||[]}
  B.tk=t.data.map(x=>Object.assign({},x,{msgs:ms.filter(m=>m.ticket_id===x.id)}));
  if(B.tid==null){const o=B.tk.find(x=>!x.status);if(o){B.tid=o.id;B.ticket=o.ref}}}
 const LIVEW={
+ async reld(){LD.prof=ACC.live?0:1;LD.apps=LD.devs=1;repaint();if(!await reload16())RWN.haptic('error')},
  hsend(){const B=botS(),i=$('[data-wf=hmsg]');if(!B||!i)return ORIG.hsend.call(this);const v=i.value.trim();if(!v)return;i.value='';B.human?humanSend15(v):botAsk15(v)},
  botq(t){const x=FQ[+t.dataset.i];if(x)botAsk15(tr(x[0],x[1]))},
  botok(){const B=botS();B.ok=1;B.human=0;try{localStorage.setItem('rw_botc','1')}catch(_){}help15()},
@@ -4148,36 +4197,43 @@ const LIVEW={
  bothuman(){botS().human=1;help15()},
  botback(){botS().human=0;help15()},
  bothand(){const B=botS();B.human=1;if(B.lastQ)humanSend15(B.lastQ,true);else help15()},
- htab(t){ORIG.htab.call(this,t);if(t.dataset.t==='tickets')loadTk15().then(()=>{if($('#p15.on'))help15()})},
+ htab(t){if(t.dataset.t==='tickets'&&ME&&!botS().tk)LD.tk=1;ORIG.htab.call(this,t);if(t.dataset.t==='tickets')loadTk15().then(()=>{if($('#p15.on'))help15()})},
  gosignup(){openSub('signup',10)},
  sgok(t){FD.ok=t.checked?1:0},
- async signup(){const n=(FD.name||'').trim(),ph=normPh(FD.ph),pw=FD.nw||'';
+ async signup(t){const n=(FD.name||'').trim(),ph=normPh(FD.ph),pw=FD.nw||'';
   if(n.length<3)ERR=tr('أدخل اسمك الكامل.','Enter your full name.');else if(!okPh(ph))ERR=tr('أدخل رقماً ليبياً صحيحاً (09XXXXXXXX).','Enter a valid Libyan number (09XXXXXXXX).');else if(pw.length<8||!/[A-Za-z]/.test(pw)||!/\d/.test(pw))ERR=tr('كلمة السر ضعيفة: 8 أحرف على الأقل مع حرف ورقم.','Password too weak: 8+ characters with a letter and a number.');else if(pw!==FD.con)ERR=tr('تأكيد كلمة السر غير مطابق.','The confirmation does not match.');else if(!FD.ok)ERR=tr('وافق على الشروط للمتابعة.','Accept the terms to continue.');else ERR='';
   if(ERR){keepScroll(sub15);return}
+  RWN.busy(t,tr('جارٍ إنشاء الحساب','Creating your account'));
   let sr=null,se=null;try{const r=await SB.functions.invoke('signup-phone',{body:{name:n,phone:ph,password:pw}});sr=r.data;se=r.error;if(se&&se.context&&se.context.json){try{sr=await se.context.json()}catch(_){}}}catch(e){se=e}
   const sc=sr&&sr.code;
   if(sc==='EXISTS'){ERR=tr('هذا الرقم مسجّل مسبقاً. سجّل الدخول.','This number is already registered. Sign in.');keepScroll(sub15);return}
   if(sc==='RATE'){ERR=tr('محاولات كثيرة. حاول بعد ساعة.','Too many attempts. Try again in an hour.');keepScroll(sub15);return}
   if(sc==='WEAK'||sc==='PHONE'||sc==='NAME'){ERR=tr('تحقق من البيانات المدخلة.','Please check the entered details.');keepScroll(sub15);return}
   if(!(sr&&sr.ok)){ERR=errT(se||{});keepScroll(sub15);return}
-  const{data,error}=await SB.auth.signInWithPassword({email:ph+'@users.rawwa.ly',password:pw});
-  if(error||!data.session){ERR=tr('تم إنشاء الحساب. سجّل الدخول الآن.','Account created. Please sign in now.');keepScroll(sub15);return}
-  await afterLogin(data.session);SUB='';BACK=8;go(1);toast15(tr('مرحباً بك في رواء','Welcome to Rawaa'))},
+  const{data,error}=await sbTry(SB.auth.signInWithPassword({email:ph+'@users.rawwa.ly',password:pw}));
+  if(error||!data||!data.session){ERR=tr('تم إنشاء الحساب. سجّل الدخول الآن.','Account created. Please sign in now.');keepScroll(sub15);return}
+  afterLogin(data.session);SUB='';BACK=8;go(1);toast15(tr('مرحباً بك في رواء','Welcome to Rawaa'))},
  phsupport(){SUB='';go(15);setTimeout(()=>{const i=$('[data-wf=hmsg]');if(i){i.value=tr('أرغب بتغيير رقم هاتف حسابي إلى: ','I would like to change my account phone number to: ');FD.hm=i.value}},50)},
  async savepass(t){if(!ME)return ORIG.savepass.call(this,t);const nw=FD.nw||'';
   if(nw.length<8||!/[A-Za-z]/.test(nw)||!/\d/.test(nw))ERR=tr('كلمة السر الجديدة ضعيفة: 8 أحرف على الأقل مع حرف ورقم.','New password is too weak: 8+ characters with a letter and a number.');else if(nw===FD.cur)ERR=tr('اختر كلمة سر مختلفة عن الحالية.','Choose a password different from the current one.');else if(nw!==FD.con)ERR=tr('تأكيد كلمة السر غير مطابق.','The confirmation does not match.');else ERR='';
   if(ERR){keepScroll(sub15);return}
+  RWN.busy(t,tr('جارٍ الحفظ','Saving'));
   const re=await SB.auth.signInWithPassword({email:normPh(ACC.phone)+'@users.rawwa.ly',password:FD.cur||''});
   if(re.error){ERR=tr('كلمة السر الحالية غير صحيحة.','The current password is not correct.');keepScroll(sub15);return}
   const up=await SB.auth.updateUser({password:nw});if(up.error){ERR=errT(up.error);keepScroll(sub15);return}
   if(FD.out){await SB.auth.signOut({scope:'others'});await SB.from('devices').delete().neq('id',DEVID||'00000000-0000-0000-0000-000000000000');pullDevs()}
   toast15(tr('تم تغيير كلمة السر','Password changed'));W.subback()},
  async topgo(t){if(!ME)return ORIG.topgo.call(this,t);
-  const{error}=await SB.rpc('request_topup',{p_amount:FD.amt,p_method:ACC.pm===0?1:ACC.pm,p_note:null});if(error){toast15(errT(error),1);return}
+  const done=RWN.busy(t,tr('جارٍ إرسال الطلب','Sending request')),{error}=await sbTry(SB.rpc('request_topup',{p_amount:FD.amt,p_method:ACC.pm===0?1:ACC.pm,p_note:null}));done();if(error){toast15(errT(error),1);return}
   FD.tab=0;toast15(tr('أُرسل طلب الشحن. يُضاف الرصيد بعد تأكيد المالية.','Top-up requested. Balance is added after finance confirms.'));keepScroll(sub15)},
- cancelA(t){const id=t.dataset.i;modal15({icon:'⚠',t:tr('إلغاء الحجز؟','Cancel this booking?'),msg:tr('إذا كان الدفع من المحفظة يُرجع المبلغ إليها (ضمن مهلة الإلغاء).','If paid by wallet the amount is refunded to it (within the cancellation window).'),ok:tr('نعم، إلغاء','Yes, cancel'),no:tr('تراجع','Keep it'),cls:'bad',act:async()=>{const{error}=await SB.rpc('cancel_session',{p_id:id});if(error){toast15(errT(error),1);return}toast15(tr('تم إلغاء الحجز','Booking cancelled'));await pullProfile();await pullApps();if($('#p17.on'))keepScroll(sub15)}})},
- devout(t){if(!ME)return ORIG.devout.call(this,t);const i=+t.dataset.i,d=DEV[i];if(d&&d.id)SB.from('devices').delete().eq('id',d.id);DEV.splice(i,1);toast15(tr('أُزيل الجهاز من القائمة','Device removed from the list'));keepScroll(sub15)},
- devall(){if(!ME)return ORIG.devall.call(this);modal15({icon:'📱',t:tr('الخروج من جميع الأجهزة الأخرى؟','Sign out of all other devices?'),msg:tr('سيُطلب تسجيل الدخول من جديد على تلك الأجهزة.','Those devices will have to sign in again.'),ok:tr('تسجيل الخروج','Sign out'),cls:'bad',act:async()=>{await SB.auth.signOut({scope:'others'});await SB.from('devices').delete().neq('id',DEVID||'00000000-0000-0000-0000-000000000000');DEV=[];toast15(tr('تم تسجيل الخروج من الأجهزة الأخرى','Signed out of other devices'));keepScroll(sub15)}})},
+ cancelA(t){const id=t.dataset.i;modal15({icon:'⚠',t:tr('إلغاء الحجز؟','Cancel this booking?'),msg:tr('إذا كان الدفع من المحفظة يُرجع المبلغ إليها (ضمن مهلة الإلغاء).','If paid by wallet the amount is refunded to it (within the cancellation window).'),ok:tr('نعم، إلغاء','Yes, cancel'),no:tr('تراجع','Keep it'),cls:'bad',act:async()=>{const set=st=>{const a=LIVEAPP.find(x=>String(x.id)===String(id));if(a)a.st=st;repaint()};
+  set(4);const{error}=await sbTry(SB.rpc('cancel_session',{p_id:id}));if(error){set(3);toast15(errT(error),1);return}
+  set(1);toast15(tr('تم إلغاء الحجز','Booking cancelled'));pullProfile();pullApps()}})},
+ async devout(t){if(!ME)return ORIG.devout.call(this,t);const i=+t.dataset.i,d=DEV[i];if(!d)return;DEV.splice(i,1);DEVN++;repaint();
+  const{error}=await sbTry(SB.from('devices').delete().eq('id',d.id));DEVN++;
+  if(error){if(ME&&!DEV.some(x=>x.id===d.id))DEV.splice(Math.min(i,DEV.length),0,d);repaint();toast15(errT(error),1);return}toast15(tr('أُزيل الجهاز من القائمة','Device removed from the list'))},
+ devall(){if(!ME)return ORIG.devall.call(this);modal15({icon:'📱',t:tr('الخروج من جميع الأجهزة الأخرى؟','Sign out of all other devices?'),msg:tr('سيُطلب تسجيل الدخول من جديد على تلك الأجهزة.','Those devices will have to sign in again.'),ok:tr('تسجيل الخروج','Sign out'),cls:'bad',act:async()=>{DEVP=1;repaint();const a=await sbTry(SB.auth.signOut({scope:'others'}));DEVP=0;if(a.error){repaint();toast15(errT(a.error),1);return}
+  DEV=[];repaint();toast15(tr('تم تسجيل الخروج من الأجهزة الأخرى','Signed out of other devices'));await sbTry(SB.from('devices').delete().neq('id',DEVID||'00000000-0000-0000-0000-000000000000'))}})},
  async delgo(){if(!ME)return ORIG.delgo.call(this);if(!FD.ok)ERR=tr('أكّد أنك تفهم أن الحذف نهائي.','Confirm that you understand deletion is permanent.');else ERR='';
   if(!ERR){const re=await SB.auth.signInWithPassword({email:normPh(ACC.phone)+'@users.rawwa.ly',password:FD.pw||''});if(re.error)ERR=tr('كلمة السر غير صحيحة.','The password is not correct.')}
   if(ERR){keepScroll(sub15);return}
@@ -4187,10 +4243,17 @@ const LIVEW={
   if(error){toast15(errT(error),1);return}
   try{await SB.auth.signOut({scope:'local'})}catch(e){}LS15('rwdev',null);DEVID='';clearLocal();LS15('rw15',null);un='';pw='';guest=0;LOCKED=false;SUB='deleted';BACK=0;go(17)},
  async dologout(){if(ME){try{await SB.auth.signOut({scope:'local'})}catch(e){}clearLocal()}return ORIG.dologout.call(this)},
- cfsend(){const snap={doc:CF.doc,cat:CF.cat,txt:CF.txt,anon:CF.anon,date:CF.date};ORIG.cfsend.call(this);
-  if(ME&&CF.sent){const id=DOCID[snap.doc];if(id)SB.rpc('submit_complaint',{p_doctor:id,p_cat:snap.cat,p_text:snap.txt,p_anon:!!snap.anon,p_date:snap.date||null}).then(r=>{if(r.error)toast15(errT(r.error),1);else if(r.data&&r.data.ref){CF.sent=r.data.ref;comp16()}})}},
- ctsend(){const cat=FD.cat,msg=(FD.msg||'').trim();ORIG.ctsend.call(this);
-  if(ME&&FD.sent&&msg.length>=5)SB.rpc('create_ticket',{p_subject:CATS15[cat][0],p_body:msg}).then(r=>{if(!r.error&&r.data){FD.sent=r.data.ref;keepScroll(sub15)}})}
+ /* a report or message only counts as received once the server returns its reference; until then the form is kept */
+ async cfsend(){if(CF.pend)return;if(CF.cat<0||CF.txt.trim().length<10){CF.err=tr('اختر نوع المشكلة واكتب وصفاً (10 أحرف على الأقل).','Choose an issue type and describe it (at least 10 characters).');RWN.haptic('error');comp16();return}
+  if(!ME){modal15({icon:'🔒',t:tr('سجّل الدخول لإرسال البلاغ','Sign in to send your report'),msg:tr('يحتاج البلاغ حساباً حتى نتابعه معك. يبقى ما كتبته هنا، ويمكنك إخفاء هويتك عن الطبيب.','A report needs an account so we can follow up. What you wrote stays here, and you can stay anonymous to the doctor.'),ok:tr('تسجيل الدخول','Sign in'),act:()=>go(10)});return}
+  CF.err='';CF.pend=1;comp16();
+  const id=DOCID[CF.doc],{data,error}=id?await sbTry(SB.rpc('submit_complaint',{p_doctor:id,p_cat:CF.cat,p_text:CF.txt,p_anon:!!CF.anon,p_date:CF.date||null})):{error:{message:'DOCTOR_UNAVAILABLE'}};
+  CF.pend=0;if(error||!data||!data.ref){CF.err=tr('لم يصل بلاغك. ما كتبته محفوظ هنا، حاول مرة أخرى.','Your report was not sent. What you wrote is still here, please try again.');RWN.haptic('error');if(step!==16)toast15(CF.err,1)}else{CF.sent=data.ref;RWN.haptic('success')}
+  comp16()},
+ async ctsend(){if(!ME)return ORIG.ctsend.call(this);const F=FD,msg=(F.msg||'').trim();if(F.pend)return;if(msg.length<5){ERR=tr('اكتب رسالتك (5 أحرف على الأقل).','Write your message (at least 5 characters).');RWN.haptic('error');keepScroll(sub15);return}
+  ERR='';F.pend=1;keepScroll(sub15);const{data,error}=await sbTry(SB.rpc('create_ticket',{p_subject:CATS15[F.cat][0],p_body:msg}));F.pend=0;
+  const bad=error||!data||!data.ref,here=FD===F&&step===17;if(bad){const m=tr('لم تصل رسالتك. حاول مرة أخرى.','Your message was not sent. Please try again.');if(here){ERR=m;RWN.haptic('error')}else toast15(m,1)}else{F.sent=data.ref;botS().tk=null;RWN.haptic('success')}
+  if(here)keepScroll(sub15)}
 };
 
 /* ---- booking through the server ---- */
@@ -4198,17 +4261,24 @@ async function bookLive(btn){
  if(guest||!ME){modal15({icon:'🔒',t:tr('سجّل الدخول لإتمام الحجز','Sign in to complete the booking'),msg:tr('الحجز المدفوع يحتاج حساباً حتى تحفظ الفاتورة وسجل الجلسات.','A paid booking needs an account so your invoice and history are saved.'),ok:tr('تسجيل الدخول','Sign in'),act:()=>go(10)});return}
  const id=DOCID[doc];if(!id){toast15(tr('هذا الطبيب غير متاح للحجز بعد','This doctor is not available for booking yet'),1);return}
  if(VCH.on&&parseFloat(($('#f3')||{}).textContent)>0&&(VCH.code||'').replace(/[^A-Za-z0-9]/g,'').length<8){toast15(tr('اكتب كود القسيمة.','Enter the voucher code.'),1);return}
- const old=btn.textContent;btn.textContent='…';btn.disabled=true;
- const{data,error}=await SB.rpc('book_session',{p_doctor:id,p_day:iso16(BK.date),p_slot:slot,p_type:typ,p_pm:VCH.on?14:pay,p_voucher:VCH.on?(VCH.code||'').toUpperCase().replace(/[^A-Z0-9]/g,''):null,p_discount:(typeof DC21!=='undefined'&&DC21.res&&DC21.res.ok)?(DC21.code||'').toUpperCase().replace(/[^A-Z0-9]/g,''):null});
- btn.disabled=false;
- if(error){btn.textContent=old;toast15(errT(error),1);if(/SLOT_TAKEN/.test(error.message)){await refreshTaken();go(4)}else if(/INSUFFICIENT|VOUCHER/.test(error.message)){VCH.res=null;fillPay()}return}
- await pullProfile();await pullApps();go(5)}
+ /* never shown as booked before the server says so */
+ const done=RWN.busy(btn,tr('جارٍ تأكيد الحجز','Confirming your booking'));
+ const{error}=await sbTry(SB.rpc('book_session',{p_doctor:id,p_day:iso16(BK.date),p_slot:slot,p_type:typ,p_pm:VCH.on?14:pay,p_voucher:VCH.on?(VCH.code||'').toUpperCase().replace(/[^A-Z0-9]/g,''):null,p_discount:(typeof DC21!=='undefined'&&DC21.res&&DC21.res.ok)?(DC21.code||'').toUpperCase().replace(/[^A-Z0-9]/g,''):null}));
+ done();
+ if(error){toast15(errT(error),1);if(/SLOT_TAKEN|DOCTOR_OFF|DOCTOR_UNAVAILABLE|PAST_DATE|TOO_FAR/.test(error.message)){const a=AV[doc];if(a&&a.ok&&/SLOT_TAKEN/.test(error.message))(a.taken[BK.date]=a.taken[BK.date]||new Set()).add(slot);go(4);loadAvail(1)}else if(/INSUFFICIENT|VOUCHER/.test(error.message)){VCH.res=null;fillPay()}return}
+ RWN.haptic('success');go(5);pullProfile();pullApps()}
 document.addEventListener('click',e=>{const t=e.target.closest('#paynow');if(!t||!window.RW_LIVE)return;e.stopImmediatePropagation();e.preventDefault();bookLive(t)},true);
 
-/* ---- taken slots: grey out what is already booked ---- */
-let TAKEN=new Set();
-async function refreshTaken(){if(!window.RW_LIVE)return;const id=DOCID[doc];TAKEN=new Set();if(id&&BK.date){const{data}=await SB.rpc('taken_slots',{p_doctor:id,p_from:BK.date,p_to:BK.date});(data||[]).forEach(r=>TAKEN.add(+r.slot))}paintTaken()}
-function paintTaken(){$$('#slots .slot').forEach((b,i)=>{const t=TAKEN.has(i);b.disabled=t;b.style.opacity=t?.35:'';b.title=t?tr('محجوز','Booked'):''})}
+/* ---- real availability: working days, days off and taken times (app + website bookings); no names come with it ---- */
+async function loadAvail(force){const i=doc,id=DOCID[i];if(!window.RW_LIVE||!SB)return;
+ const a=AV[i]||(AV[i]={st:1});if(a.busy&&!force)return a.busy;const n=a.n=(a.n||0)+1;if(!a.ok)a.st=1;calR();
+ return a.busy=(async()=>{const{data:v,error}=id?await sbTry(SB.rpc('web_availability',{p_doctor:id,p_from:ISO(today()),p_to:ISO(addD(today(),60))})):{error:{message:'DOCTOR_UNAVAILABLE'}};
+  if(n!==a.n)return;a.busy=null;
+  if(/DOCTOR_UNAVAILABLE/.test((error&&error.message)||'')){a.ok=0;a.st=-2}
+  else if(error||!v){if(!a.ok)a.st=-1}   // keep the last good answer; the server checks again when booking
+  else{a.work=(v.work_days||[]).map(Number);a.off=new Set(v.off||[]);a.taken={};(v.taken||[]).forEach(x=>(a.taken[x.day]=a.taken[x.day]||new Set()).add(+x.slot));a.ok=1;a.st=0}
+  if(doc===i)calR()})()}
+W.avre=()=>{if(window.RW_LIVE)loadAvail(1);else location.reload()};
 
 /* ---- history from the server ---- */
 function hookData(){const _m=myS;myS=()=>window.RW_LIVE&&ME?LIVEAPP:_m()}
@@ -4231,7 +4301,10 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-x="login"]
 function hookLogin(){const _x=xClick;xClick=function(t){
   if(window.RW_LIVE&&t.dataset.x==='login'){const ph=normPh(un);if(!un.trim()||!pw){lgMsg=1;xR10();return true}
    if(!okPh(ph)){LGERR=1;xR10();return true}
-   SB.auth.signInWithPassword({email:ph+'@users.rawwa.ly',password:pw}).then(async r=>{if(r.error||!r.data.session){LGERR=1;xR10();return}await afterLogin(r.data.session);go(1)});return true}
+   const done=RWN.busy(t.isConnected?t:null,tr('جارٍ الدخول','Signing in'));
+   sbTry(SB.auth.signInWithPassword({email:ph+'@users.rawwa.ly',password:pw})).then(r=>{done();
+    if(r.error||!r.data||!r.data.session){const e=r.error||{};if(/fetch|network|timeout/i.test(e.message||'')||e.status>=500){toast15(errT(e),1);return}LGERR=1;RWN.haptic('error');if(step===10)xR10();return}
+    afterLogin(r.data.session);RWN.haptic('success');go(1)});return true}
   return _x(t)}}
 
 /* ---- auto sign-out after 5 minutes without activity (live accounts only) ---- */
@@ -4247,7 +4320,7 @@ function hookLogin(){const _x=xClick;xClick=function(t){
 /* ---- wiring ---- */
 
 /* ---------- live doctor chat + attachments ---------- */
-const LC={msgs:[],urls:{},t:null,sig:'',busy:0,lim:60,loaded:0,err:0};
+const LC={msgs:[],out:[],urls:{},t:null,sig:'',busy:0,lim:60,loaded:0,err:0,seq:0};   // out: messages shown before the server has them
 const LCOK=['image/jpeg','image/png','image/webp','image/heic','image/heif','application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document','text/plain'];
 const LCEXT={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',heic:'image/heic',heif:'image/heif',pdf:'application/pdf',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',txt:'text/plain'};
 const lcE=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -4261,41 +4334,49 @@ function lcErr(e){const m=(e&&e.message)||'';
  const d=String((e&&e.message)||'').replace(/\s+/g,' ').slice(0,90);return d&&!/fetch|network/i.test(d)?tr('تعذّر الإرسال: ','Could not send: ')+d:errT(e)}
 async function lcSign(rows){const need=rows.filter(r=>r.file_path&&!LC.urls[r.file_path]).map(r=>r.file_path);if(!need.length)return;
  const{data}=await SB.storage.from('chat-files').createSignedUrls(need,3600);(data||[]).forEach(x=>{if(x.signedUrl)LC.urls[x.path]=x.signedUrl})}
-async function lcLoad(force){const id=lcDoc();if(!window.RW_LIVE||!ME||!id||!lcCan())return;
- const r=await SB.from('chat_messages').select('id,patient_id,doctor_id,sender,body,file_path,file_name,file_type,file_size,created_at,audio_secs').eq('doctor_id',id).eq('patient_id',ME.id).order('created_at',{ascending:false}).limit(LC.lim);
+async function lcLoad(force){const id=lcDoc(),n=++LC.seq,t0=performance.now();if(!window.RW_LIVE||!ME||!id||!lcCan())return;
+ const r=await sbTry(SB.from('chat_messages').select('id,patient_id,doctor_id,sender,body,file_path,file_name,file_type,file_size,created_at,audio_secs').eq('doctor_id',id).eq('patient_id',ME.id).order('created_at',{ascending:false}).limit(LC.lim));
+ if(n!==LC.seq||id!==lcDoc())return;
  if(r.error||!r.data){LC.err=1;if(!LC.loaded){LC.loaded=1;if(step===11)chatR()}return}LC.err=0;const data=r.data.slice().reverse();const sig=data.length+':'+(data.length?data[data.length-1].id:0);
- if(!force&&sig===LC.sig&&LC.loaded)return;LC.sig=sig;await lcSign(data);LC.msgs=data;LC.loaded=1;if(step===11)chatR()}
+ if(!force&&sig===LC.sig&&LC.loaded)return;LC.sig=sig;await lcSign(data);if(n!==LC.seq||id!==lcDoc())return;LC.out=LC.out.filter(x=>!(x.st==='d'&&x.doc===id&&x.dt<=t0));LC.msgs=data;LC.loaded=1;if(step===11)chatR()}
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-lcmore]');if(!b)return;const c=b.parentElement,off=c.scrollHeight-c.scrollTop;LC.lim+=60;await lcLoad(1);c.scrollTop=c.scrollHeight-off});
 function lcStop(){clearInterval(LC.t);LC.t=null;try{if(VR)vStop(0)}catch(_){}}
 function lcStart(){lcStop();LC.sig='';LC.msgs=[];LC.loaded=0;LC.err=0;LC.lim=60;lcLoad(1);LC.t=setInterval(()=>{if(step!==11||document.hidden){if(step!==11)lcStop();return}lcLoad()},5000)}
 function lcTime(iso){const d=new Date(iso);return pad(d.getHours())+':'+pad(d.getMinutes())}
-function lcBubble(m){const me=m.sender==='patient',u=m.file_path&&LC.urls[m.file_path];let body='';
+function lcBubble(m){const o=m.o,me=m.sender==='patient',u=m.file_path&&LC.urls[m.file_path];let body='';
  if(m.file_path){const img=/^image\//.test(m.file_type||''),aud=/^audio\//.test(m.file_type||'');
   if(aud)body+=u?`<audio controls preload="metadata" src="${u}" style="width:210px;max-width:100%"></audio>`+(m.audio_secs?`<div class="lcw">🎤 ${pad(Math.floor(m.audio_secs/60))}:${pad(m.audio_secs%60)}</div>`:''):'<div class="lcw">🎤</div>';
   else if(img&&u)body+=`<a href="${u}" target="_blank" rel="noopener"><img class="lci" src="${u}" alt="${lcE(m.file_name)}" loading="lazy"></a>`;
   else{const ext=((m.file_name||'').split('.').pop()||'FILE').slice(0,4).toUpperCase();body+=`<a class="flx" ${u?`href="${u}" target="_blank" rel="noopener"`:''}><span class="fix">${img?'IMG':lcE(ext)}</span><span><b>${lcE(m.file_name)}</b><small>${m.file_size?Math.max(1,Math.round(m.file_size/1024))+' KB':''}</small></span></a>`}}
  if(m.body)body+=`<div>${lcE(m.body)}</div>`;
- return `<div class="bb${me?' me':''}">${body}<div class="mt"><span>${lcTime(m.created_at)}</span>${me?'<span class="tk">✓</span>':''}</div></div>`}
+ return `<div class="bb${me?' me':''}${o?(o.st==='f'?' fail':'')+(o.seen?'':' nin'):''}">${body}<div class="mt"><span>${lcTime(m.created_at)}</span>${o&&o.st!=='d'?o.st==='s'?`<span class="clk" role="img" aria-label="${tr('جارٍ الإرسال','Sending')}"></span>`:'<b>!</b>':me?'<span class="tk">✓</span>':''}</div></div>`+(o&&o.st==='f'?`<div class="bbf"><span>${tr('لم تُرسل','Not sent')}</span><button type="button" data-lcr="${o.k}">${tr('إعادة المحاولة','Try again')}</button><button type="button" data-lcx="${o.k}">${tr('حذف','Delete')}</button></div>`:'')}
 async function lcPrep(f){let type=f.type||LCEXT[(f.name.split('.').pop()||'').toLowerCase()]||'';
  if(!LCOK.includes(type))throw{message:'BAD_FILE'};
  if(/^image\/(jpeg|png|webp)$/.test(type)&&f.size>600*1024){try{const bm=await createImageBitmap(f),k=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));if(b&&b.size<f.size){return{blob:b,type:'image/jpeg',name:f.name.replace(/\.\w+$/,'')+'.jpg'}}}catch(_){}}
  if(f.size>10*1024*1024)throw{message:'BAD_FILE'};
  return{blob:f,type,name:f.name}}
-async function lcSend(body,file,voice){if(LC.busy)return;const id=lcDoc();if(!lcCan()){toast15(lcErr({message:'NO_APPOINTMENT'}),1);return}
- LC.busy=1;let path=null;
- try{let p={p_doctor:id,p_patient:null,p_body:body||null,p_path:null,p_name:null,p_type:null,p_size:null,p_secs:null};
-  if(file||voice){toast15(voice?tr('جارٍ إرسال الرسالة الصوتية…','Sending voice message…'):tr('جارٍ رفع الملف…','Uploading…'));
-   const x=voice?{blob:voice.blob,type:voice.type,name:'voice.'+(voice.type.includes('mp4')?'m4a':voice.type.includes('ogg')?'ogg':'webm')}:await lcPrep(file);
-   if(voice&&voice.blob.size>5*1024*1024)throw{message:'BAD_FILE'};
-   path=ME.id+'/'+id+'/'+(crypto.randomUUID?crypto.randomUUID():Date.now()+''+Math.random().toString(36).slice(2))+'-'+(x.name.replace(/[^A-Za-z0-9._-]+/g,'_').slice(-60)||'file');
-   const up=await SB.storage.from('chat-files').upload(path,x.blob,{contentType:x.type,upsert:false});if(up.error){path=null;throw up.error}
-   Object.assign(p,{p_path:path,p_name:x.name.slice(0,200),p_type:x.type,p_size:x.blob.size,p_secs:voice?voice.secs:null})}
-  const{error}=await SB.rpc('send_chat_message',p);
-  if(error){if(path)SB.storage.from('chat-files').remove([path]);throw error}
-  await lcLoad(1)}
- catch(e){toast15(lcErr(e),1)}
- LC.busy=0}
+/* the bubble appears at once; lcPump then sends the queue one by one, in order */
+function lcSend(body,file,voice){if(!lcCan()){toast15(lcErr({message:'NO_APPOINTMENT'}),1);return}
+ const k='o'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),f=file||(voice&&voice.blob);
+ if(f)LC.urls[k]=URL.createObjectURL(f);
+ LC.out.push({k,doc:lcDoc(),st:'s',seen:0,body:body||'',file,voice,m:{sender:'patient',body:body||'',created_at:new Date().toISOString(),file_path:f?k:null,file_name:file?file.name:'',file_type:voice?voice.type:file?(file.type||LCEXT[(file.name.split('.').pop()||'').toLowerCase()]||''):'',file_size:f?f.size:0,audio_secs:voice?voice.secs:null}});
+ RWN.haptic('light');chatR();lcPump()}
+async function lcPump(){if(LC.busy||!ME)return;const x=LC.out.find(o=>o.st==='s');if(!x)return;LC.busy=1;const uid=ME.id;
+ try{await lcPush(x,uid);x.st='d';x.dt=performance.now();if(ME&&ME.id===uid&&step===11&&lcDoc()===x.doc)await lcLoad(1)}
+ catch(e){x.st='f';if(LC.out.includes(x))toast15(lcErr(e),1)}
+ LC.busy=0;if(step===11)chatR();lcPump()}
+async function lcPush(o,uid){const id=o.doc,file=o.file,voice=o.voice;let path=null;
+ const p={p_doctor:id,p_patient:null,p_body:o.body||null,p_path:null,p_name:null,p_type:null,p_size:null,p_secs:null};
+ if(file||voice){const x=voice?{blob:voice.blob,type:voice.type,name:'voice.'+(voice.type.includes('mp4')?'m4a':voice.type.includes('ogg')?'ogg':'webm')}:await lcPrep(file);
+  if(voice&&voice.blob.size>5*1024*1024)throw{message:'BAD_FILE'};
+  path=uid+'/'+id+'/'+(crypto.randomUUID?crypto.randomUUID():Date.now()+''+Math.random().toString(36).slice(2))+'-'+(x.name.replace(/[^A-Za-z0-9._-]+/g,'_').slice(-60)||'file');
+  const up=await SB.storage.from('chat-files').upload(path,x.blob,{contentType:x.type,upsert:false});if(up.error)throw up.error;
+  Object.assign(p,{p_path:path,p_name:x.name.slice(0,200),p_type:x.type,p_size:x.blob.size,p_secs:voice?voice.secs:null})}
+ const{error}=await sbTry(SB.rpc('send_chat_message',p));
+ if(error){if(path)sbTry(SB.storage.from('chat-files').remove([path]));throw error}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lcr],[data-lcx]');if(!b)return;const k=b.dataset.lcr||b.dataset.lcx,x=LC.out.find(o=>o.k===k);if(!x)return;
+ if(b.dataset.lcr){x.st='s';RWN.haptic('light');chatR();lcPump()}else{LC.out=LC.out.filter(o=>o!==x);if(LC.urls[k]){URL.revokeObjectURL(LC.urls[k]);delete LC.urls[k]}chatR()}});
 let VR=null;
 async function vStart(){if(VR)return;
  if(!navigator.mediaDevices||!window.MediaRecorder){toast15(tr('المتصفح لا يدعم التسجيل الصوتي.','This browser does not support voice recording.'),1);return}
@@ -4305,7 +4386,7 @@ async function vStart(){if(VR)return;
  const mr=mt?new MediaRecorder(st,{mimeType:mt}):new MediaRecorder(st),ch=[];
  mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
  VR={mr,st,ch,send:0,secs:0};mr.start();
- H.rec=1;H.recS=0;H.pop='';H.barR();
+ H.rec=1;H.recS=0;H.barR();
  H.CS.rt2=setInterval(()=>{H.recS++;const e=$('#recT');if(e)e.textContent=H.mm(H.recS);if(H.recS>=120)vStop(1)},1000)}
 function vStop(send){const H=window.RW_CH,v=VR;if(!v)return;VR=null;clearInterval(H.CS.rt2);const secs=Math.max(H.recS,1);H.rec=0;H.barR();
  v.mr.onstop=()=>{v.st.getTracks().forEach(t=>t.stop());if(!send||!v.ch.length)return;const type=((v.mr.mimeType||v.ch[0].type||'audio/webm').split(';')[0]);lcSend('',null,{blob:new Blob(v.ch,{type}),type,secs})};
@@ -4317,34 +4398,35 @@ async function lcPurge(){try{const b=SB.storage.from('chat-files'),{data:ds}=awa
 function hookChat(){
  const _x=xR11;xR11=function(){_x.apply(this,arguments);if(!window.RW_LIVE)return;
   const s=$('#chSt');if(s){s.className='';s.textContent=tr('محادثة آمنة','Secure chat')}
+  if(ME&&!lcCan()&&LD.apps===1){const b=$('#cbar'),c=$('#chatL'),q=$('.qr2');if(b)b.innerHTML='';if(q)q.style.display='none';if(c)c.innerHTML=RWN.sk.chat(ldT());return}   // bookings decide if chat is open
   if(!ME||!lcCan()){const b=$('#cbar');if(b)b.innerHTML=`<div class="lcn" style="flex:1">${ME?tr('المراسلة متاحة بعد حجز موعد مع الطبيب.','Messaging opens after you book a session with the doctor.'):tr('سجّل الدخول لمراسلة طبيبك.','Sign in to message your doctor.')}</div>`;const q=$('.qr2');if(q)q.style.display='none';return}
   lcStart()};
- chatR=function(){const c=$('#chatL');if(!c)return;
-  c.innerHTML=`<div class="sysm">🔒 ${tr('هذه المحادثة خاصة بينك وبين طبيبك.','This chat is private between you and your doctor.')}</div>`+(!LC.loaded?'<div role="status" aria-busy="true" aria-label="…"><span class="sk lcsk" style="width:62%"></span><span class="sk lcsk" style="width:48%;align-self:flex-end"></span><span class="sk lcsk" style="width:70%"></span></div>':LC.msgs.length?(LC.msgs.length>=LC.lim?`<button type="button" class="lcmore" data-lcmore>${tr('عرض الرسائل الأقدم','Show earlier messages')}</button>`:'')+LC.msgs.map(lcBubble).join(''):LC.err?`<div class="lcn">${tr('تعذّر تحميل الرسائل. سنحاول مجدداً تلقائياً.','Could not load messages. We will retry automatically.')}</div>`:`<div class="lcn">${tr('ابدأ المحادثة، يمكنك إرسال رسالة أو صورة أو ملف. يردّ الطبيب عند توفره وليست للحالات الطارئة.','Start the conversation: send a message, photo or file. The doctor replies when available; not for emergencies.')}</div>`);c.scrollTop=c.scrollHeight};
+ chatR=function(){const c=$('#chatL');if(!c)return;const mine=LC.out.filter(o=>o.doc===lcDoc());
+  c.innerHTML=`<div class="sysm">🔒 ${tr('هذه المحادثة خاصة بينك وبين طبيبك.','This chat is private between you and your doctor.')}</div>`+(!LC.loaded&&!mine.length?RWN.sk.chat(ldT()):LC.msgs.length||mine.length?(LC.msgs.length>=LC.lim?`<button type="button" class="lcmore" data-lcmore>${tr('عرض الرسائل الأقدم','Show earlier messages')}</button>`:'')+LC.msgs.map(lcBubble).join('')+mine.map(o=>lcBubble(Object.assign({o},o.m))).join(''):LC.err?`<div class="lcn">${tr('تعذّر تحميل الرسائل. سنحاول مجدداً تلقائياً.','Could not load messages. We will retry automatically.')}</div>`:`<div class="lcn">${tr('ابدأ المحادثة، يمكنك إرسال رسالة أو صورة أو ملف. يردّ الطبيب عند توفره وليست للحالات الطارئة.','Start the conversation: send a message, photo or file. The doctor replies when available; not for emergencies.')}</div>`);mine.forEach(o=>o.seen=1);c.scrollTop=c.scrollHeight};
  const H=window.RW_CH;
- sendChat=function(txt){const v=(txt||H.draft||'').trim();if(!v)return;if(!lcCan()){toast15(lcErr({message:'NO_APPOINTMENT'}),1);return}H.draft='';H.pop='';H.barR();lcSend(v.slice(0,4000))};
+ sendChat=function(txt){const v=(txt||H.draft||'').trim();if(!v)return;if(!lcCan()){toast15(lcErr({message:'NO_APPOINTMENT'}),1);return}H.draft='';H.barR();lcSend(v.slice(0,4000))};
  H.NX.csnd=()=>{if(H.rec){vStop(1);return}if(H.draft.trim()){sendChat();return}if(!lcCan()){toast15(lcErr({message:'NO_APPOINTMENT'}),1);return}vStart()};
  H.NX.crecx=()=>{vStop(0)};
- H.NX.cpho=()=>{H.pop='';H.barR();lcPick('image/*')};
- H.NX.cfile=()=>{H.pop='';H.barR();lcPick('.pdf,.doc,.docx,.txt,image/*')}}
+ H.NX.cpho=()=>{RWN.closeSheet('done');lcPick('image/*')};
+ H.NX.cfile=()=>{RWN.closeSheet('done');lcPick('.pdf,.doc,.docx,.txt,image/*')}}
 
 function hookGo(){const _g=go;go=function(n){
   if(n===10&&window.RW_LIVE&&ME&&!guest){return _g.call(this,1)}   // already signed in
   _g.apply(this,arguments);
-  if(window.RW_LIVE){if(n===4||n===3){refreshTaken()}if(n===8){pullProfile()}if(n===17&&SUB==='dev')pullDevs();if(n===17&&SUB==='inv')pullApps()}};
- const _cd=W.cald;W.cald=function(t){_cd.apply(this,arguments);if(window.RW_LIVE)setTimeout(refreshTaken,0)};
- const _rd=render;render=function(){_rd.apply(this,arguments);if(window.RW_LIVE)paintTaken()}}
+  if(window.RW_LIVE){if(n===4||n===3)loadAvail();if(n===8){pullProfile()}if(n===17&&SUB==='dev')pullDevs();if(n===17&&SUB==='inv')pullApps()}};
+}
 
 function startLive(){
  SB=window.supabase.createClient(CFG16.url,CFG16.key,{auth:{persistSession:true,autoRefreshToken:true}});
  window.RW_SB=SB;ORIG=Object.assign({},W);Object.assign(W,LIVEW);
  window.RW_BOT={ok:(()=>{try{return localStorage.getItem('rw_botc')==='1'}catch(_){return false}})(),human:0,busy:0,h:[],tk:null,tid:null,ticket:null,lastQ:''};
  document.body.classList.add('rwlive');window.RW_LIVE=true;hookSave();hookUI();hookData();hookLogin();hookGo();hookChat();
- ACC.pass='';
- SB.auth.getSession().then(async({data})=>{if(data&&data.session){await afterLogin(data.session)}else{clearLocal()}setR();if(step===10)xR10()});
+ ACC.pass='';if(step===3||step===4)loadAvail();
+ const slow=setTimeout(bootDone,8000);
+ sbTry(SB.auth.getSession()).then(({data})=>{clearTimeout(slow);if(data&&data.session)afterLogin(data.session);else{clearLocal();bootDone()}setR();if(step===10)xR10()});
  SB.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT'&&ME){clearLocal();setR()}});
 }
-window.RW_start=()=>{if(!LIVE16)return;loadLib(()=>{try{startLive()}catch(e){console.warn('rw live failed',e);window.RW_LIVE=false}})};
+window.RW_start=()=>{if(!LIVE16)return;loadLib(()=>{try{startLive()}catch(e){console.warn('rw live failed',e);window.RW_LIVE=false;bootDone()}})};
 
 window.RW_start();
 
@@ -4386,11 +4468,12 @@ function insights17(){const ks=Object.keys(S17.mood);if(ks.length<5)return '';co
  const arr=Object.keys(by).filter(t=>by[t].length>=3).map(t=>({t,a:by[t].reduce((x,y)=>x+y,0)/by[t].length}));if(arr.length<2)return '';arr.sort((a,b)=>b.a-a.a);const g=TAGS17.find(x=>x[0]===arr[0].t),b=TAGS17.find(x=>x[0]===arr[arr.length-1].t);
  return `<div class="c17 ins17"><b>💡 ${tr('ملاحظات من بياناتك','Insights from your data')}</b><p>${tr('أيامك أفضل عندما يرتبط يومك بـ','Your better days tend to involve')} <em>${g[1]} ${tr(g[2],g[3])}</em>${tr('، وأصعبها مع','; the harder days with')} <em>${b[1]} ${tr(b[2],b[3])}</em>.</p><small>${tr('ملاحظة إحصائية بسيطة وليست تشخيصاً.','A simple statistical note, not a diagnosis.')}</small></div>`}
 function home17(){const A=ACC,ar=L==='ar',first=(A.name||'').split(' ')[0]||tr('صديقي','friend'),h=new Date().getHours(),gr=h<12?tr('صباح الخير','Good morning'):h<18?tr('مساء الخير','Good afternoon'):tr('مساء الخير','Good evening'),td=mood17(ymd()),st=streak17(),u=up17();
+ const lp=!guest&&ldOn('prof'),la=!guest&&ldOn('apps');
  const moodRow=td?`<div class="c17 done17"><span class="big17">${mm(td.v).e}</span><div><b>${tr('سجّلتَ مزاجك اليوم','Mood logged today')}</b><small>${tr(mm(td.v).a,mm(td.v).en)}</small></div><button class="lk15" data-h="mood">${tr('تعديل','Edit')}</button></div>`:`<div class="c17"><b>${tr('كيف تشعر الآن؟','How are you feeling right now?')}</b><div class="mrow17">${MOODS17.map(m=>`<button class="mb17" data-h="qm" data-v="${m.v}" aria-label="${tr(m.a,m.en)}"><span>${m.e}</span><small>${tr(m.a,m.en)}</small></button>`).join('')}</div></div>`;
- const sess=u?`<button class="c17 nx17" data-go="13"><span class="nxi">📅</span><span class="sl"><small>${tr('جلستك القادمة','Your next session')}</small><b>${nm(u.doc)}</b><small>${fmtD(u.d,{weekday:'long',day:'numeric',month:'long'})} · ${slotTxt(u.slot)}</small></span><span class="cv17">${ar?'‹':'›'}</span></button>`:`<button class="c17 nx17 cta" data-go="2"><span class="nxi">🧑‍⚕️</span><span class="sl"><b>${tr('احجز جلستك مع مختص','Book a session with a specialist')}</b><small>${tr('4 مختصين مرخّصين · مكالمة صوتية أو فيديو','4 licensed specialists · voice or video')}</small></span><span class="cv17">${ar?'‹':'›'}</span></button>`;
+ const sess=la?RWN.sk.card(ldT()):!guest&&LD.apps===-1&&!u?ldErr():u?`<button class="c17 nx17" data-go="13"><span class="nxi">📅</span><span class="sl"><small>${tr('جلستك القادمة','Your next session')}</small><b>${nm(u.doc)}</b><small>${fmtD(u.d,{weekday:'long',day:'numeric',month:'long'})} · ${slotTxt(u.slot)}</small></span><span class="cv17">${ar?'‹':'›'}</span></button>`:`<button class="c17 nx17 cta" data-go="2"><span class="nxi">🧑‍⚕️</span><span class="sl"><b>${tr('احجز جلستك مع مختص','Book a session with a specialist')}</b><small>${tr('4 مختصين مرخّصين · مكالمة صوتية أو فيديو','4 licensed specialists · voice or video')}</small></span><span class="cv17">${ar?'‹':'›'}</span></button>`;
  const tools=[["breathe","🌬️",tr('تنفّس','Breathe'),tr('3 دقائق','3 min')],['ground','🖐',tr('تأريض','Grounding'),'<bdi dir="ltr">5-4-3-2-1</bdi>'],['journal','📓',tr('يومياتي','Journal'),S17.jr.length?S17.jr.length+' '+tr('مدخلة','entries'):tr('اكتب','Write')],['thought','🧠',tr('سجل الأفكار','Thought record'),tr('أسلوب CBT','CBT skill')],['progress','📈',tr('تقدّمي','Progress'),tr('المزاج والملخص','Mood & summary')],['plan','🛟',tr('خطة الأمان','Safety plan'),tr('للأوقات الصعبة','For hard times')]];
  const tip=TIPS17[(Math.floor(Date.now()/864e5))%TIPS17.length];
- return `<div class="h17"><div class="hh17"><div><small>${gr}</small><h2>${esc14(first)} 👋</h2></div><div class="stk17" title="${tr('أيام متتالية','Day streak')}">🔥 <b>${st}</b></div></div>${moodRow}${sess}<button class="c17 nx17" data-h="qr"><span class="nxi">🪪</span><span class="sl"><b>${tr('بطاقتي للعيادة (QR)','My clinic card (QR)')}</b><small>${tr('اعرضه عند الاستقبال ليستخرج الطبيب ملفك','Show at reception so your doctor can open your file')}</small></span><span class="cv17">${ar?'‹':'›'}</span></button>
+ return `<div class="h17"><div class="hh17"><div><small>${gr}</small><h2>${lp?RWN.sk.line(120,22):!guest&&LD.prof===-1?'':esc14(first)} 👋</h2></div><div class="stk17" title="${tr('أيام متتالية','Day streak')}">🔥 <b>${st}</b></div></div>${moodRow}${sess}<button class="c17 nx17" data-h="qr"><span class="nxi">🪪</span><span class="sl"><b>${tr('بطاقتي للعيادة (QR)','My clinic card (QR)')}</b><small>${tr('اعرضه عند الاستقبال ليستخرج الطبيب ملفك','Show at reception so your doctor can open your file')}</small></span><span class="cv17">${ar?'‹':'›'}</span></button>
  <div class="sh">${tr('أدواتي','My tools')}</div><div class="g17">${tools.map(t=>`<button class="t17" data-h="${t[0]}"><span>${t[1]}</span><b>${t[2]}</b><small>${t[3]}</small></button>`).join('')}</div>
  <div class="sh">${tr('أسبوعي','My week')}</div><div class="c17 wk17">${week17()}</div>
  <div class="c17 tip17"><small>${tr('فكرة اليوم','Thought of the day')}</small><p>${tr(tip[0],tip[1])}</p></div>
@@ -4419,7 +4502,7 @@ const gdist=v=>v<=2?'😌':v<=4?'🙂':v<=6?'😟':v<=8?'😰':'😖';
 const gsl=(id,v,l)=>`<div class="c17 ds17"><b>${l}</b><div class="dv17"><span id="${id}e">${gdist(v)}</span><b id="${id}v">${v}</b>/10</div><input type="range" id="${id}" min="0" max="10" value="${v}" aria-label="${l}"><div class="dr17"><small>${tr('هادئ تماماً','Calm')}</small><small>${tr('أشد ضيق','Worst')}</small></div></div>`;
 const gstart17=k=>{const G={v:'pre',k,pre:6,post:4};GD17=G};
 const gsteps17=()=>{const G=GD17;return G.k==='senses'?5:G.k==='body'?5:G.cats.length};
-function gtimer17(){clearTimeout(TM17);const G=GD17;if(!G||G.k!=='body'||G.v!=='run')return;G.t=20;const tick=()=>{const e=$('#gt17');if(!e||G.v!=='run'||G.k!=='body')return;G.t--;if(G.t>0){e.textContent=G.t;TM17=setTimeout(tick,1000)}else{e.textContent='✓';const nb=$('#gnx');if(nb)nb.disabled=false;try{navigator.vibrate&&navigator.vibrate(30)}catch(x){}}};TM17=setTimeout(tick,1000)}
+function gtimer17(){clearTimeout(TM17);const G=GD17;if(!G||G.k!=='body'||G.v!=='run')return;G.t=20;const tick=()=>{const e=$('#gt17');if(!e||G.v!=='run'||G.k!=='body')return;G.t--;if(G.t>0){e.textContent=G.t;TM17=setTimeout(tick,1000)}else{e.textContent='✓';const nb=$('#gnx');if(nb)nb.disabled=false;RWN.haptic('success')}};TM17=setTimeout(tick,1000)}
 function ground17(){const G=GD17||(GD17={v:'hub'}),top=back17(tr('التأريض النفسي','Grounding')),bk=`<button class="lk15 red" data-h="gquit" style="align-self:center">${tr('إنهاء الآن','End now')}</button>`;
  if(G.v==='hub'){const rec=G.rec,hist=(S17.gl||[]).slice(-3).reverse();return `<div class="h17">${top}<p class="sub">${tr('التأريض يعيدك إلى اللحظة الحاضرة حين تشتد المشاعر. اختر ما يناسب حالتك الآن.','Grounding brings you back to the present when feelings run high. Pick what fits how you feel now.')}</p>
   <div class="sh" style="margin-top:0">${tr('ماذا تشعر الآن؟','What are you feeling?')}</div><div class="tg17">${FEEL17.map(f=>`<button class="${G.feel===f[0]?'on':''}" data-h="gfeel" data-k="${f[0]}">${f[1]} ${tr(f[2],f[3])}</button>`).join('')}</div>
@@ -4463,7 +4546,7 @@ function match17(){const ln=L==='ar'?0:1;return `<div class="h17">${back17(tr('�
 function bdone17v(){return `<div class="h17">${back17(tr('أحسنت','Well done'))}<div class="c17 okc"><div class="bigemo">🌬️</div><h3>${tr('أنهيتَ التمرين','Exercise complete')}</h3><p class="sub">${tr('لاحظ الفرق في جسدك وأنفاسك. كرّر التمرين متى احتجت.','Notice the difference in your body and breath. Repeat whenever you need.')}</p></div><button class="btn" data-h="home">${tr('تم','Done')}</button></div>`}
 const VW17={home:home17,mood:mood17v,breathe:breathe17,ground:ground17,journal:journal17,thought:thought17,progress:progress17,plan:plan17,match:match17,bdone:bdone17v};
 function R17(){const el=$('#p18');if(!el)return;const y=el.scrollTop,v=V17.v;el.innerHTML=(VW17[v]||home17)();if(v==='home'||V17.keep)el.scrollTop=y;else el.scrollTop=0;V17.keep=0}
-function to17(v,o){clr17();if(v!==V17.v){V17.sub=null}Object.assign(V17,o||{});V17.v=v;if(v==='ground')GD17={v:'hub'};R17()}
+function to17(v,o){clr17();if(v!==V17.v){V17.sub=null}Object.assign(V17,o||{});const pv=V17.v;V17.v=v;if(v==='ground')GD17={v:'hub'};R17();RWN.enter($('#p18>*'),v===pv?'tab':v==='home'?'pop':'push')}
 $('#p17').insertAdjacentHTML('afterend','<div class="pg" id="p18"></div>');
 {const _g=go;go=function(n){if(n===1)n=18;if(n!==18)clr17();_g(n);const nv=$('#nav');if(nv){const m={18:0,2:1,3:1,4:1,13:2,8:3,17:3};const ix=m[n];$$('#nav button').forEach((b,i)=>b.classList.toggle('on',ix===undefined?false:i===ix))}if(n===18){if(V17.v!=='home')V17.v='home';R17()}}}
 {const _r=render;render=function(){_r.apply(this,arguments);if($('#p18.on'))R17();navI17()}}
@@ -4481,7 +4564,7 @@ const H17={
  breathe:()=>to17('breathe'),bsel:b=>{V17.bk=b.dataset.k;V17.keep=1;R17()},bgo:()=>{clr17();V17.v='breathe';BS17={};R17();bstart17()},bstop:()=>{if(BS17&&BS17.t0&&Date.now()-BS17.t0>20000)bdone17();else{clr17();to17('breathe')}},
  ground:()=>to17('ground'),gfeel:b=>{const f=FEEL17.find(x=>x[0]===b.dataset.k);GD17.feel=f[0];GD17.rec=f[4];V17.keep=1;R17()},gtech:b=>{gstart17(b.dataset.k);V17.keep=0;R17()},gtop:()=>{GD17={v:'hub'};R17()},
  gstart:()=>{const G=GD17;G.v='run';G.s=0;G.items=[];G.t=20;if(G.k==='mind'){G.cats=CAT17.slice().sort(()=>Math.random()-.5).slice(0,3)}R17();gtimer17()},
- gadd:b=>{const G=GD17,i=$('#gi17'),v=((i&&i.value)||'').trim();if(b.dataset.req&&!v)return toast15(tr('اكتب كلمة أولاً','Type a word first'),1);(G.items[G.s]=G.items[G.s]||[]).push(v||'✓');try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}V17.keep=1;R17();const n=$('#gi17');if(n)n.focus()},
+ gadd:b=>{const G=GD17,i=$('#gi17'),v=((i&&i.value)||'').trim();if(b.dataset.req&&!v)return toast15(tr('اكتب كلمة أولاً','Type a word first'),1);(G.items[G.s]=G.items[G.s]||[]).push(v||'✓');RWN.haptic('light');V17.keep=1;R17();const n=$('#gi17');if(n)n.focus()},
  gnext:()=>{const G=GD17;G.s++;if(G.s>=gsteps17()){clr17();G.v='post'}else G.t=20;R17();if(G.v==='run')gtimer17()},
  gquit:()=>{clr17();GD17.v='post';R17()},
  gfin:()=>{const G=GD17;(S17.gl=S17.gl||[]).push({t:Date.now(),k:G.k,pre:G.pre,post:G.post});S17.gr++;ping17('ground');save17();G.v='done';R17()},
@@ -4505,7 +4588,7 @@ S17.fav=S17.fav||[];S17.pre=S17.pre||'';let FAV17=0;
 {const _d=docsR;docsR=function(){_d.apply(this,arguments);const fc=$('#fchips');if(fc&&!fc.querySelector('[data-f17]'))fc.insertAdjacentHTML('afterbegin',`<button class="fc fv" data-f17="1">♥ ${tr('المفضلة','Favorites')}</button>`);const fb=fc&&fc.querySelector('[data-f17]');if(fb){fb.classList.toggle('on',!!FAV17);fb.lastChild.textContent=' '+tr('المفضلة','Favorites')}
  $$('#docs .doc').forEach(b=>{const i=+b.dataset.doc,on=S17.fav.includes(i);if(FAV17&&!on){b.remove();return}b.insertAdjacentHTML('beforeend',`<span class="fv17${on?' on':''}" data-fv="${i}" role="button" aria-label="${tr('مفضلة','Favorite')}">${on?'♥':'♡'}</span>`)});
  if(FAV17&&!$('#docs .doc'))$('#docs').innerHTML=`<p class="sub" style="text-align:center;margin-top:20px">${tr('لم تضف مختصين إلى المفضلة بعد. اضغط ♡ على بطاقة المختص.','No favorites yet. Tap ♡ on a specialist card.')}</p>`}}
-document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const h=t.closest('[data-fv]');if(h){e.stopPropagation();e.preventDefault();const i=+h.dataset.fv,k=S17.fav.indexOf(i);k<0?S17.fav.push(i):S17.fav.splice(k,1);save17();docsR();toast15(k<0?tr('أُضيف إلى المفضلة','Added to favorites'):tr('أُزيل من المفضلة','Removed from favorites'));return}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const h=t.closest('[data-fv]');if(h){e.stopPropagation();e.preventDefault();const i=+h.dataset.fv,k=S17.fav.indexOf(i);k<0?S17.fav.push(i):S17.fav.splice(k,1);save17();docsR();if(k<0)RWN.anim($('[data-fv="'+i+'"]'),[{transform:'scale(.5)'},{transform:'none'}],'bouncy');toast15(k<0?tr('أُضيف إلى المفضلة','Added to favorites'):tr('أُزيل من المفضلة','Removed from favorites'));return}
  const f=t.closest('[data-f17]');if(f){e.stopPropagation();e.preventDefault();FAV17=FAV17?0:1;if(FAV17)fp=-1;docsR();return}
  if(t.closest('.fc[data-fp]')&&FAV17)FAV17=0},true);
 {const _r3=render;render=function(){_r3.apply(this,arguments);preC17()}}
@@ -4689,7 +4772,7 @@ const bioErr19=e=>{const n=e&&e.name;return n==='NotAllowedError'?tr('أُلغي
   return r}}
 async function signinBio19(){BIOMSG19='';try{await bioAuth19()}catch(e){BIOMSG19=bioErr19(e);xR10();return}
  const sv=getC19();
- if(window.RW_LIVE&&typeof SB!=='undefined'){try{const{data}=await SB.auth.getSession();if(data&&data.session){await afterLogin(data.session);go(1);return}}catch(e){}BIOMSG19=tr('انتهت الجلسة. سجّل الدخول بكلمة السر مرة واحدة ثم استخدم البصمة.','Session expired. Sign in with your password once, then use fingerprint.');xR10();return}
+ if(window.RW_LIVE&&typeof SB!=='undefined'){try{const{data}=await SB.auth.getSession();if(data&&data.session){afterLogin(data.session);RWN.haptic('success');go(1);return}}catch(e){}BIOMSG19=tr('انتهت الجلسة. سجّل الدخول بكلمة السر مرة واحدة ثم استخدم البصمة.','Session expired. Sign in with your password once, then use fingerprint.');xR10();return}
  if(sv&&sv.u&&sv.p){un=sv.u;pw=dec19(sv.p);xClick({dataset:{x:'login'}});return}
  BIOMSG19=tr('سجّل الدخول بكلمة السر مرة واحدة مع تفعيل «تذكّر» ثم استخدم البصمة.','Sign in with your password once with “Remember” on, then use fingerprint.');xR10()}
 
@@ -4710,7 +4793,7 @@ Object.assign(H19,{
  forget:()=>{try{localStorage.removeItem(RK19)}catch(e){}REM19=false;toast15(tr('حُذفت البيانات المحفوظة','Saved sign-in deleted'));openSub('bio19',8)},
  lockbio:async()=>{try{await bioAuth19();LOCKED=false;FD.lk='';lockUI()}catch(e){FD.lkerr=bioErr19(e);lockUI()}}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-h19]');if(!b)return;const f=H19[b.dataset.h19];if(f){e.preventDefault();e.stopPropagation();f(b)}},true);
-Object.assign(H19,{cprm:async b=>{const u=callUrl19(b.dataset.r,'patient');try{await navigator.clipboard.writeText(u);toast15(tr('تم نسخ الرابط','Link copied'))}catch(e){prompt(tr('انسخ الرابط','Copy the link'),u)}}});
+Object.assign(H19,{cprm:async b=>{const u=callUrl19(b.dataset.r,'patient');try{await navigator.clipboard.writeText(u);toast15(tr('تم نسخ الرابط','Link copied'))}catch(e){modal15({icon:'🔗',t:tr('انسخ الرابط','Copy the link'),msg:`<bdi dir="ltr" style="user-select:all;-webkit-user-select:all">${esc14(u)}</bdi>`,ok:tr('تم','Done'),no:tr('إغلاق','Close'),act:()=>{}})}}});
 if(location.protocol==='file:'||/[?&]rwtest/.test(location.search))window.RWT=s=>eval(s);
 /* deep link from the website: ?book=1 opens the specialists list (start of the booking flow) */
 if(/[?&]book=1/.test(location.search)){setTimeout(()=>{try{guest=1;const m=/[?&]doc=(\d+)/.exec(location.search),i=m?+m[1]-1:-1;if(i>=0&&i<D.ar.D.length&&!gone[i]){doc=i;go(3)}else go(2)}catch(e){}},350)}
@@ -4726,11 +4809,11 @@ const DEMOD21={WELCOME20:20,RAWAA10:10,FREE100:100};
 const demoDisc21=c=>{const x=(JSON.parse(LS15('rwdc')||'{}'))[c]||(DEMOD21[c]?{pct:DEMOD21[c]}:null);const td=new Date().toISOString().slice(0,10);return x&&x.on!==false&&(!x.max||(x.used||0)<x.max)&&(!x.exp||x.exp>=td)?x:null};
 const tot21=()=>{const e=$('#f3');return e?parseFloat(e.textContent)||0:0};
 {const _f=fillPay;fillPay=function(){_f.apply(this,arguments);const box=$('#pays');if(!box)return;
- const d=D[L],list=M.map((m,i)=>i).filter(i=>!CS.pm||CS.pm[i]),r=VCH.res;const base=tot21(),pct=DC21.res&&DC21.res.ok?DC21.res.pct:0,dsc=Math.round(base*pct)/100,t=Math.round((base-dsc)*100)/100;
+ const d=D[L],r=VCH.res;const base=tot21(),pct=DC21.res&&DC21.res.ok?DC21.res.pct:0,dsc=Math.round(base*pct)/100,t=Math.round((base-dsc)*100)/100;
  if(pct){$('#f3').textContent=t+' '+d.cur;if(!$('#fd21'))$('#f3').parentElement.insertAdjacentHTML('beforebegin',`<div class="row" id="fd21" style="display:flex;justify-content:space-between"><span>${tr('خصم','Discount')} ${pct}%</span><b>-${dsc} ${d.cur}</b></div>`)}else{const x=$('#fd21');if(x)x.remove()}
- const dr=DC21.res;box.innerHTML=`<div class="vbox21" style="margin:0 0 12px"><label>${tr('كود خصم (اختياري)','Discount code (optional)')}</label><div class="vrow21"><input id="dcode21" dir="ltr" value="${(DC21.code||'').replace(/"/g,'')}" placeholder="WELCOME20" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" id="dchk21">${tr('تطبيق','Apply')}</button></div>${dr&&dr.busy?'<p class="vm21">…</p>':dr&&dr.ok?`<p class="vm21 ok">✓ ${tr('خصم','Discount')} ${dr.pct}%</p>`:dr&&dr.ok===false?`<p class="vm21 bad">${dr.err?tr('محاولات كثيرة. حاول لاحقاً.','Too many attempts. Try later.'):tr('كود الخصم غير صحيح أو منتهي.','Discount code is invalid or expired.')}</p>`:''}${window.RW_LIVE?'':`<p class="vm21">${tr('وضع التجربة: جرّب WELCOME20','Demo mode: try WELCOME20')}</p>`}</div><select id="pmsel21" class="pmsel21" aria-label="${tr('طريقة الدفع','Payment method')}"><option value="v" ${VCH.on?'selected':''}>🎟️ ${tr('قسيمة دفع (كود)','Voucher code')}</option><optgroup label="${tr('طرق دفع أخرى','Other payment methods')}">${list.map(i=>`<option value="${i}" ${!VCH.on&&i===pay?'selected':''}>${L==='ar'?M[i][1]:M[i][2]}</option>`).join('')}</optgroup></select>`
+ const dr=DC21.res;box.innerHTML=`<div class="vbox21" style="margin:0 0 12px"><label>${tr('كود خصم (اختياري)','Discount code (optional)')}</label><div class="vrow21"><input id="dcode21" dir="ltr" value="${(DC21.code||'').replace(/"/g,'')}" placeholder="WELCOME20" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" id="dchk21">${tr('تطبيق','Apply')}</button></div>${dr&&dr.busy?`<p class="vm21">${RWN.sk.line(120)}</p>`:dr&&dr.ok?`<p class="vm21 ok">✓ ${tr('خصم','Discount')} ${dr.pct}%</p>`:dr&&dr.ok===false?`<p class="vm21 bad">${dr.err?tr('محاولات كثيرة. حاول لاحقاً.','Too many attempts. Try later.'):tr('كود الخصم غير صحيح أو منتهي.','Discount code is invalid or expired.')}</p>`:''}${window.RW_LIVE?'':`<p class="vm21">${tr('وضع التجربة: جرّب WELCOME20','Demo mode: try WELCOME20')}</p>`}</div><button type="button" id="pmsel21" class="pmsel21 pkb" data-w="pmsheet" aria-haspopup="listbox" aria-label="${tr('طريقة الدفع','Payment method')}"><span>${VCH.on?'🎟️ '+tr('قسيمة دفع (كود)','Voucher code'):L==='ar'?M[pay][1]:M[pay][2]}</span></button>`
   +(VCH.on?`<div class="vbox21"><label>${tr('كود القسيمة','Voucher code')}</label><div class="vrow21"><input id="vcode21" dir="ltr" value="${(VCH.code||'').replace(/"/g,'')}" placeholder="RW-XXXX-XXXX-XXXX" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" id="vchk21">${tr('تحقق','Check')}</button></div>`
-   +(r&&r.busy?`<p class="vm21">…</p>`:r&&r.ok?`<p class="vm21 ok">✓ ${tr('القسيمة صالحة. الرصيد','Valid voucher. Balance')}: ${MONEY(r.bal)} ${d.cur}${r.bal<t?` — <b>${tr('الرصيد لا يغطي الإجمالي','Balance does not cover the total')}</b>`:''}</p>`:r&&r.ok===false?`<p class="vm21 bad">${r.err?tr('محاولات كثيرة. حاول لاحقاً.','Too many attempts. Try later.'):tr('الكود غير صحيح أو منتهي أو رصيده صفر.','Code is invalid, expired or has no balance.')}</p>`:'')
+   +(r&&r.busy?`<p class="vm21">${RWN.sk.line(170)}</p>`:r&&r.ok?`<p class="vm21 ok">✓ ${tr('القسيمة صالحة. الرصيد','Valid voucher. Balance')}: ${MONEY(r.bal)} ${d.cur}${r.bal<t?` — <b>${tr('الرصيد لا يغطي الإجمالي','Balance does not cover the total')}</b>`:''}</p>`:r&&r.ok===false?`<p class="vm21 bad">${r.err?tr('محاولات كثيرة. حاول لاحقاً.','Too many attempts. Try later.'):tr('الكود غير صحيح أو منتهي أو رصيده صفر.','Code is invalid, expired or has no balance.')}</p>`:'')
    +(window.RW_LIVE?'':`<p class="vm21">${tr('وضع التجربة: جرّب RWDEMO0100','Demo mode: try RWDEMO0100')}</p>`)+`</div>`
    :`<p class="vm21">${tr('لاستخدام قسيمة اختر «قسيمة دفع» من القائمة.','To use a voucher, choose "Voucher code" in the list.')}</p>`);
  const pn=$('#paynow');if(pn&&VCH.on)pn.textContent=d.payBtn+' '+t+' '+d.cur}}
@@ -4739,7 +4822,8 @@ async function vchk21(){const c=VN21(VCH.code);if(c.length<8){VCH.res={ok:false}
   else{const u=JSON.parse(LS15('rwv')||'{}'),b=c in u?u[c]:DEMOV21[c];VCH.res=b>0?{ok:true,bal:b}:{ok:false}}}
  catch(e){VCH.res={ok:false,err:/TOO_MANY/.test(String((e&&e.message)||e))}}
  fillPay()}
-document.addEventListener('change',e=>{if(e.target.id!=='pmsel21')return;const v=e.target.value;if(v==='v')VCH.on=1;else{VCH.on=0;pay=+v}VCH.res=null;fillPay()});
+W.pmsheet=()=>RWN.pick({title:tr('طريقة الدفع','Payment method'),items:[{v:'v',icon:'🎟️',label:tr('قسيمة دفع (كود)','Voucher code'),on:!!VCH.on},{group:tr('طرق دفع أخرى','Other payment methods')}].concat(M.map((m,i)=>i).filter(i=>!CS.pm||CS.pm[i]).map(i=>{const n=L==='ar'?M[i][1]:M[i][2];return{v:i,icon:n[0],color:M[i][0],label:n,sub:i===0?tr('الرصيد','Balance')+': '+MONEY(ACC.wal)+' '+D[L].cur:'',on:!VCH.on&&i===pay}})),
+ onPick:v=>{if(v==='v')VCH.on=1;else{VCH.on=0;pay=v}VCH.res=null;fillPay()}});
 document.addEventListener('input',e=>{if(e.target.id==='vcode21'){VCH.code=e.target.value;VCH.res=null}});
 document.addEventListener('click',e=>{if(e.target.closest('#vchk21')){e.preventDefault();vchk21()}});
 /* demo mode: check + spend the voucher before the booking goes through */
@@ -4817,29 +4901,42 @@ async function load22(){try{if(window.RW_LIVE&&ME){const{data,error}=await SB.rp
 const stale22=()=>MYD22===null||Date.now()-AT22>20000;
 const card22=()=>{const L22=MYD22||[],ST={valid:[tr('صالح','Valid'),'#1f9d55'],used:[tr('مستخدم','Used'),'#8a94a6'],expired:[tr('منتهي','Expired'),'#d64545']};
  return `<div class="dcbox22"><p class="sh" style="margin-top:14px">${tr('أكواد الخصم','Discount codes')}</p><div class="vrow21"><input id="dc22" dir="ltr" placeholder="${tr('أدخل كود الخصم','Enter discount code')}" maxlength="24" autocomplete="off" autocapitalize="characters"><button type="button" data-h22="claim">${tr('تطبيق','Apply')}</button></div><p class="vm21">${tr('يُحفظ الكود في حسابك ويُستخدم مرة واحدة عند الحجز.','The code is saved to your account and can be used once when booking.')}</p>`
- +(L22.length?L22.map(x=>`<div class="cr dcr22"><span><b dir="ltr">${esc14(x.code)}</b> · ${x.percent}%<small>${x.expires_at?tr('ينتهي','Expires')+' '+esc14(String(x.expires_at).slice(0,10)):tr('بلا تاريخ انتهاء','No expiry')}</small></span><b style="color:${ST[x.status][1]}">${ST[x.status][0]}</b></div>`).join(''):`<p class="sub" style="font-size:12px">${tr('لا توجد أكواد محفوظة بعد.','No saved codes yet.')}</p>`)+`</div>`};
+ +(MYD22===null?RWN.sk.rows(ldT(),1):L22.length?L22.map(x=>`<div class="cr dcr22"><span><b dir="ltr">${esc14(x.code)}</b> · ${x.percent}%<small>${x.expires_at?tr('ينتهي','Expires')+' '+esc14(String(x.expires_at).slice(0,10)):tr('بلا تاريخ انتهاء','No expiry')}</small></span><b style="color:${ST[x.status][1]}">${ST[x.status][0]}</b></div>`).join(''):`<p class="sub" style="font-size:12px">${tr('لا توجد أكواد محفوظة بعد.','No saved codes yet.')}</p>`)+`</div>`};
 {const _p=SUBS.pay;SUBS.pay=()=>{const h=_p();if(stale22()&&!LOADING22){LOADING22=1;load22().then(()=>{LOADING22=0;try{keepScroll(sub15)}catch(e){}})}
  const i=h.indexOf('<p class="sh">');return i<0?h+card22():h.slice(0,i)+card22()+h.slice(i)}}
 {const _f=fillPay;fillPay=function(){_f.apply(this,arguments);const box=$('#pays');if(!box)return;
+ if(MYD22===null)box.insertAdjacentHTML('afterbegin',`<div class="dcl22">${RWN.sk.chips(ldT(),2)}</div>`);
  if(stale22()){if(!LOADING22){LOADING22=1;load22().then(()=>{LOADING22=0;try{fillPay()}catch(e){}})}return}
  const vs=MYD22.filter(x=>x.status==='valid');if(vs.length)box.insertAdjacentHTML('afterbegin',`<div class="dcl22"><small>${tr('أكوادك المحفوظة','Your saved codes')}</small><div>${vs.map(x=>`<button type="button" class="dcc22${VN21(DC21.code)===VN21(x.code)?' on':''}" data-h22="use" data-c="${esc14(x.code)}">${esc14(x.code)} · ${x.percent}%</button>`).join('')}</div></div>`)}}
 if(typeof ERRM==='object'){ERRM.DISCOUNT_USED=['استخدمت هذا الكود من قبل.','You have already used this code.']}
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-h22]');if(!b)return;e.preventDefault();e.stopPropagation();
  if(b.dataset.h22==='use'){DC21.code=b.dataset.c;DC21.res=null;dchk21();return}
- if(b.dataset.h22==='claim'){const c=VN21(($('#dc22')||{}).value);if(c.length<4){toast15(tr('أدخل كود الخصم.','Enter the discount code.'));return}
+ if(b.dataset.h22==='claim'){const c=VN21(($('#dc22')||{}).value);if(c.length<4){toast15(tr('أدخل كود الخصم.','Enter the discount code.'),1);return}
+  RWN.busy(b);
   try{if(window.RW_LIVE&&ME){const{error}=await SB.rpc('claim_discount',{p_code:c});if(error)throw error}
    else{if(!demoDisc21(c))throw new Error('DISCOUNT_INVALID');const a=JSON.parse(LS15('rwmd')||'[]');if(!a.includes(c)){a.push(c);LS15('rwmd',JSON.stringify(a))}}
-   toast15(tr('تم حفظ الكود في حسابك.','Code saved to your account.'))}catch(err){toast15(errT(err))}
-  MYD22=null;await load22();try{keepScroll(sub15)}catch(x){}}},true);
+   toast15(tr('تم حفظ الكود في حسابك.','Code saved to your account.'))}catch(err){toast15(errT(err),1)}
+  await load22();try{keepScroll(sub15)}catch(x){}}},true);
 
+/* pull to refresh: screens whose content comes from the server */
+{const live=()=>!!(window.RW_LIVE&&ME)&&!RWN.sheetOpen();
+ RWN.ptr($('#p18'),{can:()=>live()&&V17.v==='home',refresh:reload16});
+ RWN.ptr($('#p8'),{can:live,refresh:reload16});
+ RWN.ptr($('#p17'),{can:()=>live()&&['inv','dev'].includes(SUB),refresh:reload16});
+ RWN.ptr($('#p15'),{can:()=>live()&&H15.tab==='tickets',refresh:async()=>{await loadTk15();if($('#p15.on'))help15();return LD.tk!==-1}})}
 
 }
 }
 
 {const _g=go;let cur=0;
-go=function(n){_g(n);if(n!==cur){cur=n;try{history.pushState({p:n},'')}catch(e){}}};
+/* how deep a screen is: going deeper slides in, coming back slides out, tabs cross-fade */
+const LV={0:0,10:1,1:1,18:1,2:1,13:1,8:1,3:2,11:2,14:2,15:2,17:2,16:3,4:3,6:4,5:5,12:5,7:6},TABS=[1,18,2,13,8];
+const kind=(a,b)=>a===b||b===7||b===0?'none':b===9?'up':a===9?'tab':TABS.includes(a)&&TABS.includes(b)?'tab':(LV[b]||0)<(LV[a]||0)?'pop':'push';
+const show=(a,b)=>RWN.enter($('.pg.on'),kind(a,b));
+go=function(n){RWN.closeSheet();const was=cur;_g(n);if(n!==cur){cur=n;try{history.pushState({p:n},'')}catch(e){}}show(was,n)};
 try{history.replaceState({p:0},'')}catch(e){}
-window.addEventListener('popstate',e=>{const p=(e.state&&e.state.p!==undefined)?e.state.p:0;cur=p;_g(p)})}
+window.addEventListener('popstate',e=>{if(RWN.sheetOpen()){RWN.closeSheet('dismiss');try{history.pushState({p:cur},'')}catch(x){}return}   // Back closes the sheet first
+ const p=(e.state&&e.state.p!==undefined)?e.state.p:0,was=cur;cur=p;_g(p);show(was,p)})}
 
 render();
 (function(){const re=/(^|[^\d.])0(?= (?:د\.ل|LYD))/g;let busy=0;function fix(n){if(n.nodeType===3){if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'$10.00')}re.lastIndex=0}else if(n.nodeType===1&&!/^(SCRIPT|STYLE)$/.test(n.tagName))n.childNodes.forEach(fix)}

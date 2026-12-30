@@ -5,7 +5,7 @@
   "description": "رواء: عقول أفضل. حياة أكثر إشراقاً. جلسات نفسية بالصوت والفيديو والدردشة مع مختصين — rawwa.ly",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "/?source=pwa",
+  "start_url": "/app/?source=pwa",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
@@ -18,8 +18,8 @@
     {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ],
   "shortcuts": [
-    {"name": "احجز جلسة", "short_name": "احجز", "url": "/?go=2", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
-    {"name": "المساعدة والدعم", "short_name": "الدعم", "url": "/?go=15", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
-    {"name": "طوارئ SOS", "short_name": "SOS", "url": "/?go=9", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+    {"name": "احجز جلسة", "short_name": "احجز", "url": "/app/?go=2", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "المساعدة والدعم", "short_name": "الدعم", "url": "/app/?go=15", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "طوارئ SOS", "short_name": "SOS", "url": "/app/?go=9", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
   ]
 }
