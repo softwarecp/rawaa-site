@@ -82,26 +82,40 @@ h1,h2,h3,.top b{font-family:'Rawaa Icons','Alexandria','IBM Plex Sans Arabic',sy
 <script>
 const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),C=window.RW_SITE||{};
 let L=Q.get('l')||localStorage.getItem('rwl')||'ar';const T=(a,e)=>L==='ar'?a:e;
-const room=(Q.get('r')||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,64),role=Q.get('role')==='doctor'?'doctor':'patient',polite=role==='patient';
+const room=(Q.get('r')||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,64),role=Q.get('role')==='doctor'?'doctor':'patient',voice=Q.get('t')==='0';
 const me=Math.random().toString(36).slice(2,10);
-let pend=[],chain=Promise.resolve(),lastOffer=0,local=null,pc=null,sig=null,dc=null,peer=false,making=false,ignore=false,started=0,tmr=null,sharing=false,micOn=true,camOn=true,connected=false,hb=null,ended=0;
-function lang(l){L=l;localStorage.setItem('rwl',l);document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.querySelectorAll('[data-a]').forEach(n=>n.textContent=n.dataset[l==='ar'?'a':'e']);document.querySelectorAll('[data-pa]').forEach(n=>n.placeholder=n.dataset[l==='ar'?'pa':'pe']);$('#lang').textContent=l==='ar'?'English':'العربية';$('#who').textContent=role==='doctor'?T('أنت تدخل كطبيب. سيدخل المريض عبر الرابط الخاص به.','You are joining as the doctor. The patient joins with their own link.'):T('أنت تدخل كمريض. سيبدأ الطبيب الجلسة عند دخوله.','You are joining as the patient. The doctor starts the session when they arrive.');setSt(connected?'ok':(local&&$('#call').style.display==='block'?'wait':'idle'));$('#wt').textContent=role==='doctor'?T('بانتظار المريض...','Waiting for the patient...'):T('بانتظار الطبيب...','Waiting for the doctor...');$('#ws').textContent=T('الجلسة ستبدأ تلقائياً فور دخول الطرف الآخر.','The session starts automatically when the other side joins.')}
+let pend=[],chain=Promise.resolve(),lastOffer=0,offerNo=0,local=null,pc=null,sig=null,dc=null,pid=null,left=false,shareTrack=null,started=0,tmr=null,sharing=false,micOn=true,camOn=true,connected=false,hb=null,ended=0;
+function lang(l){L=l;localStorage.setItem('rwl',l);document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.querySelectorAll('[data-a]').forEach(n=>n.textContent=n.dataset[l==='ar'?'a':'e']);document.querySelectorAll('[data-pa]').forEach(n=>n.placeholder=n.dataset[l==='ar'?'pa':'pe']);$('#lang').textContent=l==='ar'?'English':'العربية';$('#who').textContent=role==='doctor'?T('أنت تدخل كطبيب. سيدخل المريض عبر الرابط الخاص به.','You are joining as the doctor. The patient joins with their own link.'):T('أنت تدخل كمريض. سيبدأ الطبيب الجلسة عند دخوله.','You are joining as the patient. The doctor starts the session when they arrive.');setSt(connected?'ok':(local&&$('#call').style.display==='block'?'wait':'idle'));waitTxt()}
 $('#lang').onclick=()=>lang(L==='ar'?'en':'ar');
 function setSt(s){const d=$('#dot');d.className='dot '+(s==='ok'?'ok':s==='wait'?'wait':s==='bad'?'bad':'');$('#st').textContent={ok:T('متصل','Connected'),wait:T('بانتظار الطرف الآخر','Waiting for the other side'),bad:T('انقطع الاتصال، نحاول مجدداً','Connection lost, retrying'),idle:T('غير متصل','Not connected'),conn:T('جارٍ الاتصال','Connecting')}[s]||''}
 function err(t){$('#er').textContent=t}
+function waitTxt(){const dr=role==='doctor';
+ if(connected){$('#wt').textContent=T('مكالمة صوتية','Voice call');$('#ws').textContent=T('الطرف الآخر متصل والكاميرا متوقفة.','The other side is connected with the camera off.');return}
+ $('#wt').textContent=dr?T('بانتظار المريض...','Waiting for the patient...'):T('بانتظار الطبيب...','Waiting for the doctor...');
+ $('#ws').textContent=left?T('خرج الطرف الآخر من الصفحة. ستستمر الجلسة تلقائياً عند عودته.','The other side left the page. The session continues when they return.'):started?T('انقطع الاتصال ونعيده الآن. لا تغلق الصفحة.','The connection dropped and is being restored. Keep this page open.'):T('الجلسة ستبدأ تلقائياً فور دخول الطرف الآخر.','The session starts automatically when the other side joins.')}
+/* the waiting panel covers the screen while there is no picture from the other side */
+function cover(){const v=$('#remote'),t=v.srcObject&&v.srcObject.getVideoTracks()[0];$('#wait').style.display=connected&&t&&!t.muted?'none':'';waitTxt()}
 /* ---------- local media ---------- */
-async function media(){try{local=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720},facingMode:'user'},audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){try{local=await navigator.mediaDevices.getUserMedia({audio:true});camOn=false}catch(e2){local=null}}
+const CAM={width:{ideal:1280},height:{ideal:720},facingMode:'user'},MIC={echoCancellation:true,noiseSuppression:true};
+async function media(){try{local=await navigator.mediaDevices.getUserMedia({video:voice?false:CAM,audio:MIC})}catch(e){try{local=await navigator.mediaDevices.getUserMedia({audio:true});camOn=false}catch(e2){local=null}}
  if(local){$('#pvv').srcObject=local;if(!local.getVideoTracks().length){camOn=false}}paint()}
 function paint(){$('#pv').classList.toggle('noc',!camOn);for(const id of['lm','bm'])$('#'+id).classList.toggle('off',!micOn);for(const id of['lc','bc'])$('#'+id).classList.toggle('off',!camOn);$('#lm').textContent=$('#bm').textContent=micOn?'':'';$('#lc').textContent=$('#bc').textContent=camOn?'':''}
-function tgl(kind){if(!local)return;if(kind==='a'){micOn=!micOn;local.getAudioTracks().forEach(t=>t.enabled=micOn)}else{camOn=!camOn;local.getVideoTracks().forEach(t=>t.enabled=camOn)}paint()}
+async function tgl(kind){if(!local)return;
+ if(kind==='a'){micOn=!micOn;local.getAudioTracks().forEach(t=>t.enabled=micOn)}
+ else if(!local.getVideoTracks().length){   // voice session, or the camera was not allowed at first
+  try{const v=(await navigator.mediaDevices.getUserMedia({video:CAM})).getVideoTracks()[0];local.addTrack(v);camOn=true;$('#pvv').srcObject=local;const lv=$('#local');lv.srcObject=local;lv.style.display='';await sendTracks()}
+  catch(e){camOn=false;const t=T('تعذّر تشغيل الكاميرا. اسمح بها من إعدادات المتصفح.','Could not turn the camera on. Allow it in the browser settings.');if($('#call').style.display==='block')alert(t);else err(t)}}
+ else{camOn=!camOn;local.getVideoTracks().forEach(t=>t.enabled=camOn)}paint()}
 $('#lm').onclick=$('#bm').onclick=()=>tgl('a');$('#lc').onclick=$('#bc').onclick=()=>tgl('v');
 /* ---------- signaling: Supabase Realtime (live) or BroadcastChannel (same-browser demo) ---------- */
-function openSig(onmsg){return new Promise(res=>{
+function openSig(onmsg){return new Promise((res,rej)=>{
  const url=C.supabaseUrl,key=C.supabaseKey;
- if(url&&key){const s=document.createElement('script');s.src='lib/supabase.js';s.onload=()=>{const sb=window.supabase.createClient(url,key),ch=sb.channel('rawaa-call-'+room,{config:{broadcast:{self:false}}});ch.on('broadcast',{event:'sig'},({payload})=>onmsg(payload)).subscribe(st=>{if(st==='SUBSCRIBED')res({send:m=>ch.send({type:'broadcast',event:'sig',payload:m}),close:()=>{try{sb.removeChannel(ch)}catch(e){}},live:true})})};s.onerror=()=>res(local_sig(onmsg));document.head.appendChild(s)}
+ if(url&&key){const s=document.createElement('script');s.src='lib/supabase.js';s.onload=()=>{const giveUp=setTimeout(()=>{try{sb.removeAllChannels()}catch(e){}rej(new Error('SIGNAL_TIMEOUT'))},15000),sb=window.supabase.createClient(url,key),ch=sb.channel('rawaa-call-'+room,{config:{broadcast:{self:false}}});ch.on('broadcast',{event:'sig'},({payload})=>onmsg(payload)).subscribe(st=>{if(st==='SUBSCRIBED'){clearTimeout(giveUp);res({send:m=>{try{Promise.resolve(ch.send({type:'broadcast',event:'sig',payload:m})).catch(()=>{})}catch(e){}},close:()=>{try{sb.removeChannel(ch)}catch(e){}},live:true})}})};s.onerror=()=>rej(new Error('SIGNAL_LOAD'));document.head.appendChild(s)}
  else res(local_sig(onmsg))})}
 function local_sig(onmsg){const bc=new BroadcastChannel('rawaa-call-'+room);bc.onmessage=e=>onmsg(e.data);return{send:m=>bc.postMessage(m),close:()=>bc.close(),live:false}}
-/* ---------- WebRTC (perfect negotiation) ---------- */
+/* ---------- WebRTC ----------
+   Only the doctor's page makes offers. Every page load has its own id: when the other side
+   refreshes or comes back, its new id makes this side start a fresh connection. */
 let ICE=Q.get('ice')==='0'?[]:C.iceServers||[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}];
 /* TURN: short-lived credentials from edge function turn-creds (Cloudflare). Falls back to STUN only if unavailable. */
 async function loadTurn(){
@@ -109,25 +123,46 @@ async function loadTurn(){
  try{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),4000);
   const r=await fetch(C.supabaseUrl+'/functions/v1/turn-creds',{method:'POST',headers:{apikey:C.supabaseKey,Authorization:'Bearer '+C.supabaseKey,'Content-Type':'application/json'},body:'{}',signal:ac.signal});clearTimeout(t);
   const d=await r.json();if(d&&Array.isArray(d.iceServers)&&d.iceServers.length)ICE=d.iceServers.concat(ICE.filter(x=>JSON.stringify(x.urls).indexOf('google')>-1))}catch(e){}}
+const say=m=>{if(sig)sig.send({f:me,r:role,...m})};
+const mine=k=>k==='audio'?local&&local.getAudioTracks()[0]||null:shareTrack||local&&local.getVideoTracks()[0]||null;
+/* both directions stay open for sound and picture, so a camera or a shared screen can start at any time */
+async function sendTracks(){if(!pc)return;for(const t of pc.getTransceivers()){if(t.stopped)continue;if(t.direction!=='sendrecv')t.direction='sendrecv';const k=mine(t.receiver.track.kind);if(t.sender.track!==k)await t.sender.replaceTrack(k)}}
 function newPC(){
- pc=new RTCPeerConnection({iceServers:ICE});window.__pc=pc;connected=false;
- if(local)local.getTracks().forEach(t=>pc.addTrack(t,local));
- else{pc.addTransceiver('audio',{direction:'recvonly'});pc.addTransceiver('video',{direction:'recvonly'})}
- pc.ontrack=e=>{const r=$('#remote');if(r.srcObject!==e.streams[0])r.srcObject=e.streams[0]};
- pc.onicecandidate=e=>{if(e.candidate)sig.send({f:me,t:'cand',c:e.candidate.toJSON()})};
- pc.onnegotiationneeded=async()=>{if(role!=='doctor')return;try{making=true;await pc.setLocalDescription();sig.send({f:me,t:'desc',d:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}})}catch(e){}finally{making=false}};
- pc.oniceconnectionstatechange=()=>{const s=pc.iceConnectionState;if(s==='connected'||s==='completed'){onUp()}else if(s==='disconnected'){connected=false;setSt('bad')}else if(s==='failed'){connected=false;setSt('bad');if(role==='doctor'&&pc.restartIce)pc.restartIce()}};
- pc.ondatachannel=e=>setDC(e.channel);
- if(role==='doctor')setDC(pc.createDataChannel('chat'));
+ if(pc){pc.onicecandidate=pc.ontrack=pc.oniceconnectionstatechange=pc.ondatachannel=null;try{pc.close()}catch(e){}}
+ const p=pc=new RTCPeerConnection({iceServers:ICE}),rs=new MediaStream();window.__pc=pc;connected=false;pend=[];dc=null;lastOffer=0;$('#remote').srcObject=rs;$('#rbadge').style.display='none';
+ p.ontrack=e=>{rs.addTrack(e.track);e.track.onmute=e.track.onunmute=cover;cover()};
+ p.onicecandidate=e=>{if(e.candidate)say({t:'cand',to:pid,c:e.candidate.toJSON()})};
+ p.oniceconnectionstatechange=()=>{const s=p.iceConnectionState;if(s==='connected'||s==='completed')onUp();else if(s==='disconnected'||s==='failed')onDown()};
+ p.ondatachannel=e=>setDC(e.channel);
+ if(role==='doctor'){for(const k of['audio','video'])p.addTransceiver(mine(k)||k,{direction:'sendrecv'});setDC(p.createDataChannel('chat'))}
 }
-function onUp(){if(connected)return;connected=true;setSt('ok');$('#wait').style.display='none';clearInterval(hb);if(!started){started=Date.now();$('#tm').style.display='flex';tmr=setInterval(()=>{const s=Math.floor((Date.now()-started)/1000);$('#tm').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000)}}
+async function offer(){const again=started&&/disconnected|failed/.test(pc.iceConnectionState);if(Date.now()-lastOffer<(again?6000:2500))return;lastOffer=Date.now();const p=pc;
+ await p.setLocalDescription(await p.createOffer({iceRestart:!!again}));if(p!==pc)return;say({t:'desc',to:pid,n:++offerNo,d:{type:'offer',sdp:p.localDescription.sdp}})}
+function onUp(){if(connected)return;connected=true;left=false;setSt('ok');cover();tune();if(!started){started=Date.now();$('#tm').style.display='flex';tmr=setInterval(()=>{const s=Math.floor((Date.now()-started)/1000);$('#tm').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000)}}
+function onDown(){connected=false;setSt('bad');waitTxt()}
+/* on weak networks keep the voice clear and let the picture give way */
+async function tune(){for(const s of pc.getSenders()){if(!s.track)continue;try{const p=s.getParameters();if(!p.encodings||!p.encodings.length)continue;if(s.track.kind==='audio'){p.encodings[0].priority='high';p.encodings[0].networkPriority='high'}else p.encodings[0].maxBitrate=1200000;await s.setParameters(p)}catch(e){}}}
 function setDC(c){dc=c;c.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.k==='chat')addMsg(m.x,0);if(m.k==='end'){finish(T('أنهى الطرف الآخر الجلسة.','The other side ended the session.'),1)}if(m.k==='st'){$('#rbadge').style.display=m.v?'block':'none';$('#rbadge').textContent=m.v}}catch(x){}}}
-async function onmsg(m){if(!m||m.f===me||ended)return;
- if(m.t==='hello'){if(!peer){peer=true}sig.send({f:me,t:'hi'});if(role==='doctor'&&!connected&&Date.now()-lastOffer>2500&&pc.signalingState!=='have-remote-offer'){lastOffer=Date.now();try{making=true;await pc.setLocalDescription(await pc.createOffer());sig.send({f:me,t:'desc',d:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}})}catch(e){}finally{making=false}}return}
- if(m.t==='hi'){peer=true;return}
- if(m.t==='bye'){finish(T('أنهى الطرف الآخر الجلسة.','The other side ended the session.'),1);return}
- try{if(m.t==='desc'){const d=m.d,coll=d.type==='offer'&&(making||pc.signalingState!=='stable');ignore=!polite&&coll;if(ignore)return;await pc.setRemoteDescription(d);while(pend.length){try{await pc.addIceCandidate(pend.shift())}catch(e){}}if(d.type==='offer'){await pc.setLocalDescription();sig.send({f:me,t:'desc',d:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}})}}
-  else if(m.t==='cand'){if(!pc.remoteDescription){pend.push(m.c)}else{try{await pc.addIceCandidate(m.c)}catch(e){if(!ignore)throw e}}}}catch(e){console.warn(e)}}
+/* every 1.5 s while not connected: look for the other side, and let the doctor's page (re)connect */
+function beat(){if(ended||connected)return;say({t:'hello',lost:!!started});if(role==='doctor'&&pid&&started)chain=chain.then(()=>{if(!ended&&!connected)return offer()}).catch(e=>console.warn(e))}
+async function onmsg(m){if(!m||m.f===me||ended||m.r===role||(m.to&&m.to!==me))return;
+ if(m.t==='bye'){if(!pid||m.f===pid)finish(T('أنهى الطرف الآخر الجلسة.','The other side ended the session.'),1);return}
+ if(m.t==='moved'){finish(T('فُتحت هذه الجلسة في نافذة أو جهاز آخر.','This session was opened in another window or device.'),1);return}
+ if(m.t==='gone'){if(m.f===pid){pid=null;left=true;newPC();setSt('wait');cover()}return}
+ if(m.t==='cand'){if(m.f!==pid)return;if(!pc.remoteDescription)pend.push(m.c);else try{await pc.addIceCandidate(m.c)}catch(e){}return}
+ if(m.f!==pid){if(pid){say({t:'moved',to:pid});newPC();cover()}pid=m.f}
+ if(m.t==='hello'){say({t:'hi',to:pid});if(role==='doctor'&&(!connected||m.lost))await offer();return}
+ if(m.t==='desc'){
+  if(m.d.type==='answer'){if(m.n!==offerNo||pc.signalingState!=='have-local-offer')return}
+  else if(role!=='patient')return;
+  await pc.setRemoteDescription(m.d);
+  for(const c of pend.splice(0)){try{await pc.addIceCandidate(c)}catch(e){}}
+  if(m.d.type==='offer'){await sendTracks();await pc.setLocalDescription();say({t:'desc',to:pid,n:m.n,d:{type:'answer',sdp:pc.localDescription.sdp}})}}}
+/* keep the phone screen awake, and take the microphone and camera back if the phone took them away */
+let wl=null;async function awake(){try{wl=await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',async()=>{if(document.hidden||!sig||ended)return;awake();if(!local)return;
+ for(const t of local.getTracks())if(t.readyState==='ended'){const v=t.kind==='video';try{const n=(await navigator.mediaDevices.getUserMedia(v?{video:CAM}:{audio:MIC})).getTracks()[0];n.enabled=v?camOn:micOn;local.removeTrack(t);local.addTrack(n)}catch(e){}}
+ await sendTracks().catch(()=>{})});
 /* ---------- flow ---------- */
 $('#join').onclick=async()=>{
  if(!room){err(T('رابط الجلسة غير صحيح (لا يوجد رمز غرفة).','Invalid session link (no room code).'));return}
@@ -144,24 +179,27 @@ $('#join').onclick=async()=>{
  if(!local&&!confirm(T('لم نتمكن من الوصول للميكروفون. هل تريد الانضمام للاستماع فقط؟','Microphone is unavailable. Join as listen-only?')))return;
  const n=$('#nm').value.trim()||(role==='doctor'?T('الطبيب','Doctor'):T('المريض','Patient'));err('');
  $('#join').disabled=true;sessionStorage.setItem('rwn',n);
- await loadTurn();sig=await openSig(m=>{chain=chain.then(()=>onmsg(m)).catch(()=>{})});newPC();
+ await loadTurn();
+ try{sig=await openSig(m=>{chain=chain.then(()=>onmsg(m)).catch(e=>console.warn(e))})}catch(e){$('#join').disabled=false;err(T('تعذّر الاتصال بخدمة المكالمات. تحقق من الإنترنت وحاول مجدداً.','Could not reach the call service. Check your internet and try again.'));return}
+ newPC();awake();
  $('#lobby').style.display='none';$('#call').style.display='block';const lv=$('#local');lv.srcObject=local;if(!local||!local.getVideoTracks().length)lv.style.display='none';setSt('wait');lang(L);
- hb=setInterval(()=>{if(!connected)sig.send({f:me,t:'hello',r:role})},1500);sig.send({f:me,t:'hello',r:role});
+ hb=setInterval(beat,1500);beat();
  if(!sig.live)$('#ws').textContent+=' '+T('(وضع التجربة: الطرفان في نفس المتصفح فقط. لربط جهازين فعّل Supabase في config.js.)','(Demo mode: both sides must be in the same browser. Enable Supabase in config.js to connect two devices.)');
- window.addEventListener('beforeunload',()=>{try{sig.send({f:me,t:'bye'})}catch(e){}})};
-$('#be').onclick=()=>{try{dc&&dc.readyState==='open'&&dc.send(JSON.stringify({k:'end'}));sig.send({f:me,t:'bye'})}catch(e){}finish(T('تم إنهاء الجلسة.','The session has ended.'))};
-function finish(txt,remote){if(ended)return;ended=1;clearInterval(tmr);clearInterval(hb);try{pc.close()}catch(e){}try{local&&local.getTracks().forEach(t=>t.stop())}catch(e){}try{sig.close()}catch(e){}
+ window.addEventListener('pagehide',()=>{if(!ended)say({t:'gone'})});   // a refresh is not the end of the session
+ window.addEventListener('pageshow',e=>{if(e.persisted&&!ended)location.reload()})};
+$('#be').onclick=()=>{try{dc&&dc.readyState==='open'&&dc.send(JSON.stringify({k:'end'}));say({t:'bye'})}catch(e){}finish(T('تم إنهاء الجلسة.','The session has ended.'))};
+function finish(txt,remote){if(ended)return;ended=1;clearInterval(tmr);clearInterval(hb);setTimeout(()=>{try{pc.close()}catch(e){}},300);try{local&&local.getTracks().forEach(t=>t.stop());shareTrack&&shareTrack.stop();wl&&wl.release()}catch(e){}setTimeout(()=>{try{sig.close()}catch(e){}},500);
  const s=started?Math.floor((Date.now()-started)/1000):0;$('#call').style.display='none';$('#end').style.display='grid';$('#ep').textContent=txt+(s?' '+T('المدة: ','Duration: ')+Math.floor(s/60)+T(' دقيقة ',' min ')+(s%60)+T(' ثانية',' s'):'')}
 /* chat */
 function addMsg(x,me){const d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=x;$('#msgs').appendChild(d);$('#msgs').scrollTop=1e9;if(!me&&!$('#chat').classList.contains('on'))$('#bt').textContent=''}
 $('#bt').onclick=()=>{$('#chat').classList.toggle('on');$('#bt').textContent=''};$('#cx').onclick=()=>$('#chat').classList.remove('on');
 $('#cf').onsubmit=e=>{e.preventDefault();const x=$('#ci').value.trim();if(!x)return;if(!dc||dc.readyState!=='open'){addMsg(T('لا يمكن الإرسال قبل اكتمال الاتصال.','Cannot send until connected.'),0);return}dc.send(JSON.stringify({k:'chat',x}));addMsg(x,1);$('#ci').value=''};
 /* screen share */
-$('#bs').onclick=async()=>{if(!pc)return;const snd=pc.getSenders().find(s=>s.track&&s.track.kind==='video');
+$('#bs').onclick=async()=>{if(!pc)return;
  if(sharing){await stopShare();return}
  if(!navigator.mediaDevices.getDisplayMedia){alert(T('مشاركة الشاشة غير مدعومة في هذا المتصفح.','Screen sharing is not supported in this browser.'));return}
- try{const ss=await navigator.mediaDevices.getDisplayMedia({video:true});const tr=ss.getVideoTracks()[0];if(snd)await snd.replaceTrack(tr);else pc.addTrack(tr,ss);sharing=true;$('#bs').classList.add('on');$('#local').classList.add('share');$('#local').srcObject=ss;dc&&dc.readyState==='open'&&dc.send(JSON.stringify({k:'st',v:T('يشارك شاشته','Sharing screen')}));tr.onended=stopShare}catch(e){}};
-async function stopShare(){sharing=false;$('#bs').classList.remove('on');$('#local').classList.remove('share');$('#local').srcObject=local;const cam=local&&local.getVideoTracks()[0],snd=pc.getSenders().find(s=>s.track&&s.track.kind==='video');if(snd&&cam)await snd.replaceTrack(cam);dc&&dc.readyState==='open'&&dc.send(JSON.stringify({k:'st',v:''}))}
+ try{const ss=await navigator.mediaDevices.getDisplayMedia({video:true});const tr=ss.getVideoTracks()[0];shareTrack=tr;await sendTracks();sharing=true;$('#local').style.display='';$('#bs').classList.add('on');$('#local').classList.add('share');$('#local').srcObject=ss;dc&&dc.readyState==='open'&&dc.send(JSON.stringify({k:'st',v:T('يشارك شاشته','Sharing screen')}));tr.onended=stopShare}catch(e){}};
+async function stopShare(){sharing=false;$('#bs').classList.remove('on');$('#local').classList.remove('share');$('#local').srcObject=local;if(!mine('video')||shareTrack&&!local.getVideoTracks().length)$('#local').style.display='none';if(shareTrack){shareTrack.onended=null;shareTrack.stop();shareTrack=null}await sendTracks();dc&&dc.readyState==='open'&&dc.send(JSON.stringify({k:'st',v:''}))}
 $('#bl').onclick=async()=>{const u=new URL(location.href);u.searchParams.set('role',role==='doctor'?'patient':'doctor');u.searchParams.delete('l');try{await navigator.clipboard.writeText(u.toString());$('#bl').textContent='';setTimeout(()=>$('#bl').textContent='',1500)}catch(e){prompt(T('انسخ الرابط','Copy the link'),u.toString())}};
 $('#nm').value=sessionStorage.getItem('rwn')||'';lang(L);
 (async()=>{if(!room||!C.supabaseUrl||!C.supabaseKey)return;try{const r=await fetch(C.supabaseUrl+'/rest/v1/rpc/room_people',{method:'POST',headers:{apikey:C.supabaseKey,Authorization:'Bearer '+C.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify({p_room:room})});const j=await r.json(),w=Array.isArray(j)?j[0]:null;if(!w)return;const nm=(role==='doctor'?w.doctor_name:w.patient_name)||'';if(nm&&!$('#nm').value.trim())$('#nm').value=nm.slice(0,40)}catch(e){}})();media().then(()=>{lang(L)});
