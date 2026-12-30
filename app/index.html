@@ -4213,6 +4213,20 @@ function paintTaken(){$$('#slots .slot').forEach((b,i)=>{const t=TAKEN.has(i);b.
 /* ---- history from the server ---- */
 function hookData(){const _m=myS;myS=()=>window.RW_LIVE&&ME?LIVEAPP:_m()}
 
+/* ---- one sign-in for everybody: staff who sign in here go to the portal (same saved session) ---- */
+const toPortal=()=>{try{localStorage.setItem('rwp_act',String(Date.now()))}catch(e){}location.replace('../portal/');return new Promise(()=>{})};
+async function isStaff(id){try{const{data}=await SB.from('profiles').select('role').eq('id',id).single();return!!data&&['doctor','admin','finance','support'].includes(data.role)}catch(e){return false}}
+{const _al=afterLogin;afterLogin=async function(s){const u=s.user,phone=/@users\.rawwa\.ly$/.test(u.email||'');
+  if(!phone&&await isStaff(u.id))return toPortal();
+  if(phone)isStaff(u.id).then(y=>{if(y)toPortal()});
+  const r=await _al(s);if(ME&&step===0)go(1);return r}} /* already signed in: skip the welcome screen */
+/* an email address instead of a phone number */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-x="login"]');if(!t||!window.RW_LIVE||!un.includes('@')||!pw)return;
+ e.stopImmediatePropagation();e.preventDefault();if(t.disabled)return;t.disabled=true;
+ SB.auth.signInWithPassword({email:un.trim().toLowerCase(),password:pw}).then(async r=>{
+  if(r.error||!r.data.session){t.disabled=false;const x=r.error||{};if(/fetch|network|timeout/i.test(x.message||'')||x.status>=500){toast15(tr('تعذّر الاتصال. حاول مرة أخرى.','Could not connect. Please try again.'),1);return}LGERR=1;xR10();return}
+  await afterLogin(r.data.session);go(1)}).catch(()=>{t.disabled=false})},true);
+
 /* ---- sign-in against the server ---- */
 function hookLogin(){const _x=xClick;xClick=function(t){
   if(window.RW_LIVE&&t.dataset.x==='login'){const ph=normPh(un);if(!un.trim()||!pw){lgMsg=1;xR10();return true}

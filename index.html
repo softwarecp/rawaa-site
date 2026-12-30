@@ -327,7 +327,7 @@ syncDocs();
 const LG={role:'patient'},normPh=s=>{let d=String(s||'').replace(/[\s\-()]/g,'');if(d.startsWith('+218'))d='0'+d.slice(4);else if(d.startsWith('00218'))d='0'+d.slice(5);else if(d.startsWith('218'))d='0'+d.slice(3);else if(/^9\d{8}$/.test(d))d='0'+d;return d};
 const LGU=['رقم الهاتف أو البريد الإلكتروني','Phone number or email'],LGPH={patient:LGU,doctor:LGU,admin:LGU};
 const appBase=()=>{let b=String(C.appBase||'').trim();if(b&&!/\/$/.test(b))b+='/';return b};
-function lgDest(u){const b=appBase();return LG.role==='patient'?b+'app/?login=1&u='+encodeURIComponent(u):LG.role==='doctor'?b+'portal/?view=dr':b+'portal/?view=cp'}
+function lgDest(u){const b=appBase();return LG.role==='patient'?(live()?b+'app/':b+'app/?login=1&u='+encodeURIComponent(u)):LG.role==='doctor'?b+'portal/?view=dr':b+'portal/?view=cp'}
 function lgMsg(t,k){const m=$('#lm');m.textContent=t||'';m.className='lmsg'+(t?' '+(k||'err'):'')}
 function lgSync(){const r=LG.role;document.querySelectorAll('.rt button').forEach(b=>{const on=b.dataset.r===r;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
  const p=LGPH[r][L==='ar'?0:1];$('#lu').placeholder=p;$('#lul').textContent=p;$('#lu').setAttribute('inputmode','text');
@@ -349,8 +349,8 @@ $('#lc').onsubmit=async e=>{e.preventDefault();const u=$('#lu').value.trim(),p=$
   const role=pr[0]&&pr[0].role;
   if(!role){fetch(base+'/auth/v1/logout?scope=local',{method:'POST',headers:H}).catch(()=>{});lgMsg(T('تعذّر تحديد نوع الحساب. حاول مرة أخرى.','Could not determine the account type. Try again.'));return}
   LG.role=role==='doctor'?'doctor':role==='patient'?'patient':['admin','finance','support'].includes(role)?'admin':'patient';lgSync();
-  const staff=LG.role!=='patient';
-  if(staff){try{localStorage.setItem('rwp_act',String(Date.now()))}catch(_){}try{localStorage.setItem('sb-'+new URL(base).hostname.split('.')[0]+'-auth-token',JSON.stringify(s))}catch(_){}}else fetch(base+'/auth/v1/logout?scope=local',{method:'POST',headers:H}).catch(()=>{});
+  /* one sign-in for everybody: the app and the portal read the same session, so nobody types a password twice */
+  {try{localStorage.setItem(LG.role==='patient'?'rw_act':'rwp_act',String(Date.now()))}catch(_){}try{localStorage.setItem('sb-'+new URL(base).hostname.split('.')[0]+'-auth-token',JSON.stringify(s))}catch(_){}}
   fetch(base+'/functions/v1/log-login',{method:'POST',keepalive:true,headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({src:'site'})}).catch(()=>{});
   location.href=lgDest(u)}
  catch(x){lgMsg(T('تعذّر الاتصال. حاول مرة أخرى.','Could not connect. Please try again.'))}
