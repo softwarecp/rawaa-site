@@ -65,7 +65,8 @@ main{max-width:1100px;margin:0 auto;padding:24px 20px 48px}
 .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
 .slot{border:1px solid #d6dee9;border-radius:12px;padding:10px 0;font-size:13px;font-weight:700}
 .slot.on{background:var(--or);color:#fff;border-color:var(--or)}
-.ok{width:72px;height:72px;border-radius:50%;background:#e6f6ec;color:var(--ok);display:grid;place-items:center;font-size:36px;margin:30px auto 10px}
+.ok.wait{background:#fff1d6!important;color:#8a5600!important}.ok.off{background:#fde4e4!important;color:#b13a3a!important}
+.ok{flex:none;width:72px;height:72px;border-radius:50%;background:#e6f6ec;color:var(--ok);display:grid;place-items:center;font-size:36px;margin:30px auto 10px}
 .nav{display:flex;justify-content:space-around;border-top:1px solid #eceef2;padding:8px 0 12px;font-size:11px;color:#64748b}
 .nav button{flex:1 1 0;min-width:0}.nav button.on{color:var(--or);font-weight:800}
 /* panel */
@@ -328,7 +329,7 @@ select.fi15{appearance:auto}
 .kp15{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;flex:none}.kp15>div{background:#f3f6fa;border:1px solid #e2e8f0;border-radius:12px;padding:8px 10px}.kp15 small{display:block;color:#64748b;font-size:11px}.kp15 b{font-size:17px}
 .iv15{display:flex;justify-content:space-between;gap:8px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:10px 12px;margin-bottom:7px;flex:none}.iv15 small{display:block;color:#64748b;font-size:11.5px;line-height:1.6}.iv15>div:first-child{min-width:0}.iv15 b{font-size:14px}
 .iv15r{text-align:end;display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}
-.st15{font-style:normal;font-size:11px;font-weight:800;border-radius:10px;padding:2px 8px}.st15.s0{background:#e6f6ec;color:#14703b}.st15.s1{background:#fde4e4;color:#b13a3a}.st15.s2{background:#eef1f6;color:#64748b}.st15.s3{background:#e5eefc;color:#1d4fb8}
+.st15{font-style:normal;font-size:11px;font-weight:800;border-radius:10px;padding:2px 8px}.st15.s0{background:#e6f6ec;color:#14703b}.st15.s1{background:#fde4e4;color:#b13a3a}.st15.s2{background:#eef1f6;color:#64748b}.st15.s3{background:#e5eefc;color:#1d4fb8}.st15.pd{background:#fff1d6;color:#8a5600}
 .dv15{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:10px 12px;margin-bottom:7px;flex:none}.dv15.me{border-color:var(--or)}.dv15 .di{font-size:22px}.dv15 small{display:block;color:#64748b;font-size:12px}
 .ct-grid15{display:flex;flex-direction:column;margin-bottom:8px;flex:none}
 .ct15{display:flex;align-items:center;gap:12px;width:100%;padding:11px;background:#f3f6fa;border:1px solid #eceef2;border-radius:14px;margin-bottom:6px;text-decoration:none;color:inherit;font-size:14px;font-weight:500;flex:none}.ct15 small{display:block;color:#64748b;font-size:12px;font-weight:400}
@@ -3688,7 +3689,8 @@ function comp16(){const el=$('#p16');if(!el)return;const ar=L==='ar',d=D[L],vis=
  if(CF.pend){el.innerHTML=hd+sendBox(tr('جارٍ إرسال بلاغك…','Sending your report…'));return}
  if(CF.sent){el.innerHTML=hd+`<div class="okc14"><div class="ok">✓</div><h2>${tr('وصلت شكواك','Complaint received')}</h2><p class="sub">${tr('رقم المرجع','Reference')}: <b>${CF.sent}</b><br>${tr('سيراجعها فريق الجودة خلال 48 ساعة، ولن يُكشف اسمك للطبيب.','Our quality team will review it within 48 hours. Your name is never shared with the doctor.')}</p><button class="btn" data-w="cfdone">${tr('تم','Done')}</button></div>`;return}
  el.innerHTML=hd+`<p class="sub">${tr('نأخذ كل بلاغ بجدية. بياناتك محمية ويمكنك إخفاء هويتك.','We take every report seriously. Your data is protected and you can stay anonymous.')}</p><p class="sh">${tr('الطبيب','Doctor')}</p><div class="chips14 wrap">${vis.map(i=>`<button class="${CF.doc===i?'on':''}" data-w="cfdoc" data-i="${i}">${nm(i)}</button>`).join('')}</div><p class="sh">${tr('نوع المشكلة','Issue type')}</p><div class="chips14 wrap">${CATS.map((c,i)=>`<button class="${CF.cat===i?'on':''}" data-w="cfcat" data-i="${i}">${tr(c[0],c[1])}</button>`).join('')}</div><p class="sh">${tr('تاريخ الجلسة','Session date')}</p><input class="in14s" type="date" data-wf="cf-date" value="${CF.date}" max="${ISO(today())}"><p class="sh">${tr('ماذا حدث؟','What happened?')}</p><textarea class="in14s" rows="4" data-wf="cf-txt" placeholder="${tr('اشرح باختصار ما حدث…','Briefly describe what happened…')}">${esc14(CF.txt)}</textarea><div class="sr" style="margin-top:8px"><span class="sl">${tr('إخفاء هويتي عن الطبيب','Hide my identity from the doctor')}</span><button class="sws${CF.anon?' on':''}" data-w="cfanon" aria-label="anon"></button></div>${CF.err?`<p style="color:var(--bad);font-size:13px;margin:6px 2px">${CF.err}</p>`:''}<div class="warn14">${tr('إن كنت في خطر الآن فاضغط SOS ولا تنتظر الرد.','If you are in danger right now, press SOS instead of waiting for a reply.')} <button data-go="9">SOS</button></div><button class="btn" data-w="cfsend" style="margin-top:12px">${tr('إرسال الشكوى','Submit complaint')}</button>`}
-function invDoc(){const d=D[L],cur=d.cur,f=fee(doc),sv=SVC,dt=BK.date?parse(BK.date):today(),ref='RW-INV-'+ISO(today()).replace(/-/g,'')+'-'+(100+doc);
+function invDoc(){if(window.RW_LIVE&&PAYB){const s=payRow();return invOneDoc(s,s.inv)}
+ const d=D[L],cur=d.cur,f=fee(doc),sv=SVC,dt=BK.date?parse(BK.date):today(),ref='RW-INV-'+ISO(today()).replace(/-/g,'')+'-'+(100+doc);
  const rows=[[tr('الطبيب','Doctor'),nm(doc)],[tr('التاريخ والوقت','Date & time'),fmtD(dt)+' · '+slotTxt(slot)],[tr('نوع الجلسة','Session type'),typ?d.ty2:d.ty1],[tr('طريقة الدفع','Payment method'),L==='ar'?M[pay][1]:M[pay][2]],[tr('المريض','Patient'),guest?tr('مستخدم مجهول — لا تُجمع بيانات شخصية','Anonymous user — no personal data collected'):d.U[0]]];
  return sheet(tr('فاتورة جلسة','Session invoice'),ref,`<table class="t14 kv">${rows.map(r=>`<tr><th>${r[0]}</th><td>${esc14(r[1])}</td></tr>`).join('')}</table><table class="t14" style="margin-top:14px"><thead><tr><th>${tr('البند','Item')}</th><th>${tr('المبلغ','Amount')}</th></tr></thead><tbody><tr><td>${tr('سعر الجلسة','Session fee')}</td><td>${f} ${cur}</td></tr><tr><td>${tr('رسوم الخدمة','Service fee')}</td><td>${sv} ${cur}</td></tr><tr class="ft"><td>${tr('الإجمالي','Total')}</td><td>${f+sv} ${cur}</td></tr></tbody></table><p class="paid14">✓ ${tr('تم الدفع','Paid')}</p>`)}
 /* ---- actions ---- */
@@ -3841,7 +3843,7 @@ setR=function(){const ln=L==='ar'?0:1,T=(a,b)=>ln?b:a,F=FONTS[S.font],fn=F.id?T(
 let myS=()=>SESS.filter(s=>s.u===0&&(s.slot===0||s.slot===3)&&s.doc%2===0&&s.d<=ISO(today())).sort((a,b)=>a.d<b.d?1:-1);
 const stLbl=s=>[tr('مكتملة','Completed'),tr('ملغاة','Cancelled'),tr('لم تُحضر','No-show'),tr('قادمة','Upcoming'),tr('جارٍ الإلغاء…','Cancelling…')][s];
 const pmName=i=>{if(+i===14)return tr('قسيمة دفع','Voucher');const m=M[(+i||0)%M.length];return L==='ar'?m[1]:m[2]};
-const priceOf=s=>s.fee!=null?s.fee+(s.svc||0):fee(s.doc)+0;
+const priceOf=s=>s.tot!=null?s.tot:fee(s.doc)+0;
 
 /* ---- sub-page registry ---- */
 const SUBS={};
@@ -3895,17 +3897,17 @@ SUBS.pay=()=>{const ar=L==='ar',en=M.map((m,i)=>i).filter(i=>!CS.pm||CS.pm[i]);
 /* invoices & session history */
 const invFilter=()=>{const r=FD.rng,lim=r==='all'?'0000-00-00':ISO(addD(today(),-(+r)));return myS().filter(s=>s.d>=lim)};
 SUBS.inv=()=>{if(window.RW_LIVE&&ME||LD.boot){if(ldOn('apps'))return RWN.sk.tiles(ldT())+RWN.sk.invoices(ldT(),4);if(LD.apps===-1)return ldErr()}
- const all=invFilter(),up=NEWB,ok=all.filter(s=>s.st===0),paid=ok.reduce((a,s)=>a+priceOf(s),0)+0,hrs=ok.reduce((a,s)=>a+s.dur,0)/60;
- const row=(s,i,kind)=>`<div class="iv15"><div><b>${nm(s.doc)}</b><small>${fmtD(s.d,{weekday:'short',day:'numeric',month:'short'})} · ${slotTxt(s.slot)} · ${s.type?D[L].ty2:D[L].ty1}</small><small>${pmName(s.pm)}</small></div><div class="iv15r"><b>${priceOf(s)} ${D[L].cur}</b><em class="st15 s${s.st}">${stLbl(s.st)}</em><button class="lk15" data-w="invone" data-i="${i}" data-k="${kind}">⁨⁩ ${tr('فاتورة','Invoice')}</button>${s.id&&s.st===3?`<button class="lk15 red" data-w="cancelA" data-i="${s.id}">${tr('إلغاء الحجز','Cancel booking')}</button>`:''}</div></div>`;
+ const all=invFilter(),up=NEWB,ok=all.filter(s=>s.st===0),paid=ok.filter(s=>!unpaid(s)).reduce((a,s)=>a+priceOf(s),0)+0,hrs=ok.reduce((a,s)=>a+s.dur,0)/60;
+ const row=(s,i,kind)=>`<div class="iv15"><div><b>${nm(s.doc)}</b><small>${fmtD(s.d,{weekday:'short',day:'numeric',month:'short'})} · ${slotTxt(s.slot)} · ${s.type?D[L].ty2:D[L].ty1}</small><small>${pmName(s.pm)}</small></div><div class="iv15r"><b>${priceOf(s)} ${D[L].cur}</b><em class="st15 ${unpaid(s)?'pd':'s'+s.st}">${unpaid(s)?tr('بانتظار الدفع','Payment due'):stLbl(s.st)}</em>${unpaid(s)&&s.st===3&&PAYGW.has(s.pm)?`<button class="lk15" data-w="paygo" data-i="${s.id}">${tr('ادفع الآن','Pay now')}</button>`:''}<button class="lk15" data-w="invone" data-i="${i}" data-k="${kind}">⁨⁩ ${tr('فاتورة','Invoice')}</button>${s.id&&s.st===3?`<button class="lk15 red" data-w="cancelA" data-i="${s.id}">${tr('إلغاء الحجز','Cancel booking')}</button>`:''}</div></div>`;
  return `<div class="kp15"><div><small>${tr('جلسات','Sessions')}</small><b>${all.length+up.length}</b></div><div><small>${tr('المدفوع','Paid')}</small><b>${paid+up.reduce((a,s)=>a+priceOf(s),0)}</b></div><div><small>${tr('ساعات','Hours')}</small><b>${hrs.toFixed(1)}</b></div></div>`
  +`<div class="chips14">${[['30',tr('30 يوماً','30 days')],['90',tr('90 يوماً','90 days')],['all',tr('الكل','All')]].map(x=>`<button class="${FD.rng===x[0]?'on':''}" data-w="rng" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`
  +`<button class="btn alt" data-w="invpdf" style="margin:0 0 8px">⁨⁩ ${tr('تصدير كشف الحساب (PDF)','Export statement (PDF)')}</button>`
  +(up.length?`<p class="sh">${tr('الحجوزات الجديدة','New bookings')}</p>`+up.map((s,i)=>row(s,i,'n')).join(''):'')
  +`<p class="sh">${tr('السجل','History')}</p>`+(all.length?all.slice(0,FD.cnt).map((s,i)=>row(s,i,'h')).join(''):`<p class="sub">${tr('لا توجد جلسات في هذه الفترة.','No sessions in this period.')}</p>`)
  +(all.length>FD.cnt?`<button class="btn alt" data-w="more" style="margin-top:6px">${tr('عرض المزيد','Show more')} (${all.length-FD.cnt})</button>`:'')};
-function invOneDoc(s,ref){const cur=D[L].cur,f=s.fee!=null?s.fee:fee(s.doc),sv=s.svc||0;
+function invOneDoc(s,ref){const cur=D[L].cur,f=s.fee!=null?s.fee:fee(s.doc),sv=s.svc||0,tt=s.tot!=null?s.tot:f+sv,ds=Math.round((f+sv-tt)*100)/100;
  const rows=[[tr('رقم الفاتورة','Invoice no.'),ref],[tr('المريض','Patient'),accName()],[tr('الطبيب','Doctor'),nm(s.doc)],[tr('التاريخ والوقت','Date & time'),fmtD(s.d)+' · '+slotTxt(s.slot)],[tr('نوع الجلسة','Session type'),s.type?D[L].ty2:D[L].ty1],[tr('طريقة الدفع','Payment method'),pmName(s.pm)],[tr('الحالة','Status'),stLbl(s.st)]];
- return sheet(tr('فاتورة جلسة','Session invoice'),ref,`<table class="t14 kv">${rows.map(r=>`<tr><th>${r[0]}</th><td>${esc14(r[1])}</td></tr>`).join('')}</table><table class="t14" style="margin-top:14px"><thead><tr><th>${tr('البند','Item')}</th><th>${tr('المبلغ','Amount')}</th></tr></thead><tbody><tr><td>${tr('سعر الجلسة','Session fee')}</td><td>${f} ${cur}</td></tr><tr><td>${tr('رسوم الخدمة','Service fee')}</td><td>${sv} ${cur}</td></tr><tr class="ft"><td>${tr('الإجمالي','Total')}</td><td>${f+sv} ${cur}</td></tr></tbody></table><p class="paid14">${s.st===1?tr('مسترجع','Refunded'):s.st===2?tr('لم تُحضر','No-show'):'✓ '+tr('تم الدفع','Paid')}</p>`)}
+ return sheet(tr('فاتورة جلسة','Session invoice'),ref,`<table class="t14 kv">${rows.map(r=>`<tr><th>${r[0]}</th><td>${esc14(r[1])}</td></tr>`).join('')}</table><table class="t14" style="margin-top:14px"><thead><tr><th>${tr('البند','Item')}</th><th>${tr('المبلغ','Amount')}</th></tr></thead><tbody><tr><td>${tr('سعر الجلسة','Session fee')}</td><td>${f} ${cur}</td></tr><tr><td>${tr('رسوم الخدمة','Service fee')}</td><td>${sv} ${cur}</td></tr>${ds>0?`<tr><td>${tr('خصم','Discount')}</td><td>-${ds} ${cur}</td></tr>`:''}<tr class="ft"><td>${tr('الإجمالي','Total')}</td><td>${tt} ${cur}</td></tr></tbody></table><p class="paid14"${unpaid(s)?' style="border-color:#9a6200;color:#9a6200"':''}>${unpaid(s)?tr('لم يُدفع بعد','Not paid yet'):s.st===1?(s.pay==='pending'?tr('ملغاة','Cancelled'):tr('مسترجع','Refunded')):s.st===2?tr('لم تُحضر','No-show'):'✓ '+tr('تم الدفع','Paid')}</p>`)}
 
 /* PIN */
 SUBS.pin=()=>{if(ACC.pin)return `<div class="card15"><small>${tr('الحالة','Status')}</small><b>⁨⁩ ${tr('مفعّل','On')}</b></div><p class="sub">${tr('يُطلب الرمز عند فتح التطبيق وعند الضغط على «قفل التطبيق الآن».','The code is asked when you open the app and when you tap “Lock now”.')}</p><p class="sh">${tr('تغيير الرمز','Change PIN')}</p>`+fld('cur',tr('الرمز الحالي','Current PIN'),{type:'password',im:'numeric',max:4})+fld('p1',tr('الرمز الجديد (4 أرقام)','New PIN (4 digits)'),{type:'password',im:'numeric',max:4})+fld('p2',tr('تأكيد الرمز الجديد','Confirm new PIN'),{type:'password',im:'numeric',max:4})+errBox()+`<button class="btn" data-w="pinsave" style="margin-top:10px">${tr('تغيير الرمز','Change PIN')}</button><button class="btn alt" data-w="pinoff" style="color:var(--bad)">${tr('إيقاف الرمز','Turn off PIN')}</button>`;
@@ -3917,7 +3919,7 @@ SUBS.data=()=>{const t=(k,a,b,sub)=>`<div class="sr"><span class="sl">${tr(a,b)}
  +`<p class="sh">${tr('بياناتك','Your data')}</p><button class="sr" data-w="mydata"><span class="si"></span><span class="sl">${tr('تنزيل نسخة من بياناتي (PDF)','Download a copy of my data (PDF)')}</span><span class="ch">${chev()}</span></button><button class="sr" data-w="clrchat"><span class="si"></span><span class="sl">${tr('حذف سجل المحادثات','Clear chat history')}<small>${tr('يحذف رسائلك مع الأطباء من هذا الجهاز','Removes your doctor chats from this device')}</small></span><span class="ch">${chev()}</span></button><button class="sr" data-go="9" style="display:none"></button>`
  +`<p class="sh">${tr('سجل الموافقات','Consent log')}</p><div class="cr"><span>${tr('الشروط والأحكام','Terms & conditions')}<small>${fmtD(addD(today(),-200))}</small></span><b style="color:#1f9d55">✓</b></div><div class="cr"><span>${tr('سياسة الخصوصية','Privacy policy')}<small>${fmtD(addD(today(),-200))}</small></span><b style="color:#1f9d55">✓</b></div>`
  +`<p class="sub" style="font-size:12px;margin-top:10px">${tr('هذه نسخة تجريبية: لا تُرسل أي بيانات إلى خوادم، وتُحفظ في متصفحك فقط.','This is a demo: nothing is sent to a server. Data stays in your browser only.')}</p>`};
-function myDataDoc(){const h=myS(),tot=h.filter(s=>s.st===0).reduce((a,s)=>a+priceOf(s),0);
+function myDataDoc(){const h=myS(),tot=h.filter(s=>s.st===0&&!unpaid(s)).reduce((a,s)=>a+priceOf(s),0);
  const rows=[[tr('الاسم','Name'),accName()],[tr('الهاتف','Phone'),ACC.phone],[tr('البريد','Email'),ACC.email||'—'],[tr('تاريخ الميلاد','Date of birth'),ACC.dob||'—'],[tr('المدينة','City'),cityN(ACC.city)],[tr('جهة الطوارئ','Emergency contact'),ACC.emn?ACC.emn+' · '+ACC.emp:'—'],[tr('الجلسات','Sessions'),h.length+NEWB.length],[tr('إجمالي المدفوع','Total paid'),tot+' '+D[L].cur],[tr('طريقة الدفع المفضّلة','Preferred payment'),pmName(ACC.pm)]];
  return sheet(tr('نسخة من بياناتي','My data export'),accName()+' · '+ACC.phone,`<table class="t14 kv">${rows.map(r=>`<tr><th>${r[0]}</th><td>${esc14(r[1])}</td></tr>`).join('')}</table>`+tblH([tr('التاريخ','Date'),tr('الطبيب','Doctor'),tr('النوع','Type'),tr('المبلغ','Amount'),tr('الحالة','Status')],h.slice(0,30).map(s=>[fmtD(s.d,{day:'numeric',month:'short',year:'numeric'}),nm(s.doc),s.type?D[L].ty2:D[L].ty1,priceOf(s)+' '+D[L].cur,stLbl(s.st)])))}
 
@@ -3988,7 +3990,7 @@ Object.assign(W,{
  topgo(){ACC.wal+=FD.amt;ACC.tx.unshift({d:ISO(today()),v:FD.amt,a:'شحن المحفظة',e:'Wallet top-up'});saveA();FD.tab=0;toast15(tr('تم شحن '+FD.amt+' د.ل','Topped up '+FD.amt+' LYD'));keepScroll(sub15)},
  rng(t){FD.rng=t.dataset.v;FD.cnt=8;keepScroll(sub15)},more(){FD.cnt+=8;keepScroll(sub15)},
  invone(t){const i=iv(t),s=t.dataset.k==='n'?NEWB[i]:invFilter()[i];if(!s)return;openDoc(tr('فاتورة','Invoice'),invOneDoc(s,s.inv||('RW-'+s.d.replace(/-/g,'')+'-'+(1000+i+(t.dataset.k==='n'?0:7)))))},
- invpdf(){const l=invFilter(),all=[...NEWB,...l],ok=all.filter(s=>s.st===0||s.st===3),tot=ok.reduce((a,s)=>a+priceOf(s),0),cur=D[L].cur;
+ invpdf(){const l=invFilter(),all=[...NEWB,...l],ok=all.filter(s=>(s.st===0||s.st===3)&&!unpaid(s)),tot=ok.reduce((a,s)=>a+priceOf(s),0),cur=D[L].cur;
   const r=FD.rng==='all'?tr('كل الفترات','All time'):tr('آخر '+FD.rng+' يوماً','Last '+FD.rng+' days');
   openDoc(tr('كشف حساب','Account statement'),sheet(tr('كشف الجلسات والمدفوعات','Sessions & payments statement'),accName()+' · '+r,kpiH([[tr('الجلسات','Sessions'),all.length],[tr('المدفوع','Paid'),tot+' '+cur],[tr('ملغاة','Cancelled'),all.filter(s=>s.st===1).length]])+tblH([tr('التاريخ','Date'),tr('الطبيب','Doctor'),tr('النوع','Type'),tr('الدفع','Payment'),tr('المبلغ','Amount'),tr('الحالة','Status')],all.map(s=>[fmtD(s.d,{day:'numeric',month:'short',year:'numeric'}),nm(s.doc),s.type?D[L].ty2:D[L].ty1,pmName(s.pm),priceOf(s)+' '+cur,stLbl(s.st)]),['','','','',tot+' '+cur,tr('الإجمالي','Total')])))},
  pinsave(){const p1=FD.p1||'',p2=FD.p2||'';if(ACC.pin&&FD.cur!==ACC.pin)ERR=tr('الرمز الحالي غير صحيح.','The current PIN is not correct.');else if(!/^\d{4}$/.test(p1))ERR=tr('الرمز يجب أن يكون 4 أرقام.','The PIN must be exactly 4 digits.');else if(p1!==p2)ERR=tr('تأكيد الرمز غير مطابق.','The confirmation does not match.');else ERR='';
@@ -4116,7 +4118,7 @@ const iso16=d=>d||ISO(addD(today(),1));
 function loadLib(cb){if(window.supabase&&window.supabase.createClient)return cb();const s=document.createElement('script');s.src='lib/supabase.js';s.onload=cb;s.onerror=()=>{console.warn('rw: supabase lib missing — demo mode');bootDone()};document.head.appendChild(s)}
 const sbTry=async q=>{try{return (await q)||{}}catch(e){return{error:e}}};
 /* repaint whatever is on screen and depends on server data */
-function repaint(){setR();if($('#p18.on')&&V17.v==='home'){V17.keep=1;R17()}if($('#p17.on')&&['inv','dev'].includes(SUB))keepScroll(sub15)}
+function repaint(){setR();if(step===5)payR();if($('#p18.on')&&V17.v==='home'){V17.keep=1;R17()}if($('#p17.on')&&['inv','dev'].includes(SUB))keepScroll(sub15)}
 function bootDone(){if(!LD.boot)return;LD.boot=false;if(!window.RW_LIVE){D[L].D.forEach((n,i)=>{AV[i]={st:-1}});calR()}repaint()}
 async function reload16(){if(!window.RW_LIVE||!ME)return false;await Promise.all([pullProfile(),pullApps(),pullDevs()]);return LD.prof!==-1&&LD.apps!==-1&&LD.devs!==-1}
 async function pullProfile(){const uid=ME&&ME.id;if(pend)return;if(!uid)return;if(!ACC.live&&LD.prof!==1){LD.prof=1;repaint()}
@@ -4125,11 +4127,13 @@ async function pullProfile(){const uid=ME&&ME.id;if(pend)return;if(!uid)return;i
  const st=p.settings||{};
  Object.assign(ACC,{name:p.full_name||ACC.name,ne:p.name_en||p.full_name||ACC.ne,phone:p.phone||ACC.phone,email:p.email||'',dob:p.dob||'',gender:p.gender||0,city:p.city||0,emn:p.em_name||'',emp:p.em_phone||'',photo:p.photo||'',pm:p.pref_pm??1,pmn:p.pm_numbers||{},wal:Number(p.wallet||0),code:p.invite_code||ACC.code,remH:st.remH||24,quiet:st.quiet|0,disc:st.disc|0,share:st.share|0,mkt:st.mkt|0,hide:st.hide|0,rate:st.rate|0,rtag:st.rtag||[],rtxt:st.rtxt||''});
  ACC.pass='';ACC.live=true;SRV=JSON.stringify(profPayload());syncA();repaint()}
+const LIVEST={upcoming:3,completed:0,cancelled:1,no_show:2};
+const liveRow=a=>({id:a.id,d:a.day,doc:Math.max(0,docIdx(a.doctor_id)),u:0,type:a.session_type,dur:a.session_type?50:40,st:LIVEST[a.status],slot:a.slot,pm:a.payment_method,inv:a.invoice_no,fee:Number(a.fee),svc:Number(a.service_fee)||0,pay:a.payment_status,tot:Math.round((Number(a.fee)+Number(a.service_fee||0)-Number(a.discount_amount||0))*100)/100});
 async function pullApps(){if(!SB||!ME)return;const uid=ME.id,first=!LD.appsOk;if(first&&LD.apps!==1){LD.apps=1;repaint()}const{data,error}=await sbTry(SB.from('appointments').select('id,patient_id,doctor_id,day,slot,session_type,status,fee,service_fee,payment_method,payment_status,invoice_no,created_at,patient_note,discount_code,discount_amount').eq('patient_id',uid).order('day',{ascending:false}).limit(200));
  if(!ME||ME.id!==uid)return;if(error||!data){LD.apps=first?-1:0;repaint();return}
- LD.apps=0;LD.appsOk=1;const stm={upcoming:3,completed:0,cancelled:1,no_show:2};
- LIVEAPP=data.map(a=>({id:a.id,d:a.day,doc:Math.max(0,docIdx(a.doctor_id)),u:0,type:a.session_type,dur:a.session_type?50:40,st:stm[a.status],slot:a.slot,pm:a.payment_method,inv:a.invoice_no,fee:Number(a.fee),svc:Number(a.service_fee)||0}));
- repaint();if(first&&step===11)xR11()}
+ LD.apps=0;LD.appsOk=1;
+ LIVEAPP=data.map(liveRow);
+ repaint();if(first&&step===11)xR11();if(PAYRET)payReturn()}
 async function pullDevs(){if(!SB||!ME)return;const uid=ME.id,first=!LD.devsOk,n=DEVN;if(first&&LD.devs!==1){LD.devs=1;repaint()}const{data,error}=await sbTry(SB.from('devices').select('id,user_id,label,city,last_seen').order('last_seen',{ascending:false}).limit(20));
  if(!ME||ME.id!==uid||DEVP)return;if(n!==DEVN){pullDevs();return}   // the list changed while this was on its way
  if(error||!data){LD.devs=first?-1:0;repaint();return}
@@ -4139,7 +4143,7 @@ async function regDevice(){if(!SB||!ME)return;const t=thisDev();
  if(DEVID){const{error}=await SB.from('devices').update({last_seen:new Date().toISOString(),label:t.n}).eq('id',DEVID);if(!error)return}
  const{data}=await SB.from('devices').insert({user_id:ME.id,label:t.n,city:cityN(ACC.city)}).select().single();if(data){DEVID=data.id;LS15('rwdev',DEVID)}}
 async function afterLogin(session){ME=session.user;guest=0;LGERR=0;LD.appsOk=LD.devsOk=0;LD.apps=LD.devs=1;if(!ACC.live)LD.prof=1;LD.boot=false;repaint();try{localStorage.setItem('rw_act',String(Date.now()))}catch(_){}try{SB.functions.invoke('log-login',{body:{src:'app'}}).catch(()=>{})}catch(_){}await Promise.all([pullProfile().then(()=>{pay=ACC.pm}),pullApps(),sbTry(regDevice()).then(pullDevs)])}
-function clearLocal(){ME=null;SRV=null;saveN++;pend=0;clearTimeout(syncT);delete ACC.live;LD.prof=LD.apps=LD.devs=LD.tk=LD.appsOk=LD.devsOk=0;if(window.RW_BOT){const B=window.RW_BOT;B.tk=null;B.tid=null;B.ticket=null;B.h=[];B.lastQ='';B.human=0}try{SC.length=1;MYT.length=0}catch(_){}LIVEAPP=[];LIVETK=null;try{LC.msgs=[];LC.out=[];LC.urls={};LC.sig='';LC.loaded=0;LC.err=0;LC.lim=60;lcStop()}catch(_){}DEV=[];NEWB.length=0;const k=ACC0();Object.keys(k).forEach(x=>ACC[x]=k[x]);Object.assign(ACC,{name:'مستخدم',ne:'User',phone:'',code:'—',wal:0,pm:1,pass:''});syncA()}
+function clearLocal(){ME=null;SRV=null;saveN++;pend=0;clearTimeout(syncT);delete ACC.live;LD.prof=LD.apps=LD.devs=LD.tk=LD.appsOk=LD.devsOk=0;if(window.RW_BOT){const B=window.RW_BOT;B.tk=null;B.tid=null;B.ticket=null;B.h=[];B.lastQ='';B.human=0}try{SC.length=1;MYT.length=0}catch(_){}LIVEAPP=[];LIVETK=null;PAYB=null;try{LC.msgs=[];LC.out=[];LC.urls={};LC.sig='';LC.loaded=0;LC.err=0;LC.lim=60;lcStop()}catch(_){}DEV=[];NEWB.length=0;const k=ACC0();Object.keys(k).forEach(x=>ACC[x]=k[x]);Object.assign(ACC,{name:'مستخدم',ne:'User',phone:'',code:'—',wal:0,pm:1,pass:''});syncA()}
 
 /* ---- server sync of profile edits ---- */
 function profPayload(){return{full_name:ACC.name,name_en:ACC.ne,email:ACC.email||null,dob:ACC.dob||null,gender:ACC.gender,city:ACC.city,em_name:ACC.emn||null,em_phone:ACC.emp||null,photo:ACC.photo||null,pref_pm:ACC.pm,pm_numbers:ACC.pmn,settings:{remH:ACC.remH,quiet:ACC.quiet,disc:ACC.disc,share:ACC.share,mkt:ACC.mkt,hide:ACC.hide,rate:ACC.rate,rtag:ACC.rtag,rtxt:ACC.rtxt}}}
@@ -4156,6 +4160,7 @@ function hookSave(){const _s=saveA;
 
 /* ---- screens that differ when live ---- */
 function hookUI(){
+ const _p5=p5R;p5R=function(){_p5();payR()};
  // sign-up page
  subT.signup=['إنشاء حساب','Create account'];
  SUBS.signup=()=>fld('name',tr('الاسم الكامل','Full name'),{ac:'name'})+fld('ph',tr('رقم الهاتف (سيكون اسم المستخدم)','Phone number (your username)'),{dir:'ltr',im:'tel',ph:'09XXXXXXXX'})+fld('nw',tr('كلمة السر','Password'),{type:'password',ac:'new-password'})+`<div id="str15">${strHtml(FD.nw)}</div>`+fld('con',tr('تأكيد كلمة السر','Confirm password'),{type:'password',ac:'new-password'})+`<label class="chk15"><input type="checkbox" data-w="sgok"${FD.ok?' checked':''}> ${tr('أوافق على الشروط والأحكام وسياسة الخصوصية','I accept the terms and privacy policy')}</label>`+errBox()+`<button class="btn" data-w="signup" style="margin-top:10px">${tr('إنشاء الحساب','Create account')}</button>`;
@@ -4234,6 +4239,8 @@ const LIVEW={
  async topgo(t){if(!ME)return ORIG.topgo.call(this,t);
   const done=RWN.busy(t,tr('جارٍ إرسال الطلب','Sending request')),{error}=await sbTry(SB.rpc('request_topup',{p_amount:FD.amt,p_method:ACC.pm===0?1:ACC.pm,p_note:null}));done();if(error){toast15(errT(error),1);return}
   FD.tab=0;toast15(tr('أُرسل طلب الشحن. يُضاف الرصيد بعد تأكيد المالية.','Top-up requested. Balance is added after finance confirms.'));keepScroll(sub15)},
+ payopen(){openPay()},
+ paygo(t){const s=LIVEAPP.find(x=>String(x.id)===t.dataset.i);if(!s)return;payShow(s);openPay()},
  cancelA(t){const id=t.dataset.i;modal15({icon:'',t:tr('إلغاء الحجز؟','Cancel this booking?'),msg:tr('إذا كان الدفع من المحفظة يُرجع المبلغ إليها (ضمن مهلة الإلغاء).','If paid by wallet the amount is refunded to it (within the cancellation window).'),ok:tr('نعم، إلغاء','Yes, cancel'),no:tr('تراجع','Keep it'),cls:'bad',act:async()=>{const set=st=>{const a=LIVEAPP.find(x=>String(x.id)===String(id));if(a)a.st=st;repaint()};
   set(4);const{error}=await sbTry(SB.rpc('cancel_session',{p_id:id}));if(error){set(3);toast15(errT(error),1);return}
   set(1);toast15(tr('تم إلغاء الحجز','Booking cancelled'));pullProfile();pullApps()}})},
@@ -4271,10 +4278,45 @@ async function bookLive(btn){
  if(VCH.on&&parseFloat(($('#f3')||{}).textContent)>0&&(VCH.code||'').replace(/[^A-Za-z0-9]/g,'').length<8){toast15(tr('اكتب كود القسيمة.','Enter the voucher code.'),1);return}
  /* never shown as booked before the server says so */
  const done=RWN.busy(btn,tr('جارٍ تأكيد الحجز','Confirming your booking'));
- const{error}=await sbTry(SB.rpc('book_session',{p_doctor:id,p_day:iso16(BK.date),p_slot:slot,p_type:typ,p_pm:VCH.on?14:pay,p_voucher:VCH.on?(VCH.code||'').toUpperCase().replace(/[^A-Z0-9]/g,''):null,p_discount:(typeof DC21!=='undefined'&&DC21.res&&DC21.res.ok)?(DC21.code||'').toUpperCase().replace(/[^A-Z0-9]/g,''):null}));
+ const{data:bk,error}=await sbTry(SB.rpc('book_session',{p_doctor:id,p_day:iso16(BK.date),p_slot:slot,p_type:typ,p_pm:VCH.on?14:pay,p_voucher:VCH.on?(VCH.code||'').toUpperCase().replace(/[^A-Z0-9]/g,''):null,p_discount:(typeof DC21!=='undefined'&&DC21.res&&DC21.res.ok)?(DC21.code||'').toUpperCase().replace(/[^A-Z0-9]/g,''):null}));
+ if(error){done();toast15(errT(error),1);if(/SLOT_TAKEN|DOCTOR_OFF|DOCTOR_UNAVAILABLE|PAST_DATE|TOO_FAR/.test(error.message)){const a=AV[doc];if(a&&a.ok&&/SLOT_TAKEN/.test(error.message))(a.taken[BK.date]=a.taken[BK.date]||new Set()).add(slot);go(4);loadAvail(1)}else if(/INSUFFICIENT|VOUCHER/.test(error.message)){VCH.res=null;fillPay()}return}
+ const a=Array.isArray(bk)?bk[0]:bk;PAYB=a&&a.invoice_no?liveRow(a):null;
+ const nt=BN19.trim();if(PAYB&&nt){BN19='';await sbTry(SB.rpc('set_appointment_note',{p_appt:PAYB.id,p_note:nt}))}   // saved before leaving for the payment page
  done();
- if(error){toast15(errT(error),1);if(/SLOT_TAKEN|DOCTOR_OFF|DOCTOR_UNAVAILABLE|PAST_DATE|TOO_FAR/.test(error.message)){const a=AV[doc];if(a&&a.ok&&/SLOT_TAKEN/.test(error.message))(a.taken[BK.date]=a.taken[BK.date]||new Set()).add(slot);go(4);loadAvail(1)}else if(/INSUFFICIENT|VOUCHER/.test(error.message)){VCH.res=null;fillPay()}return}
+ if(unpaid(PAYB)&&PAYGW.has(PAYB.pm)){go(5);pullApps();openPay();return}
  RWN.haptic('success');go(5);pullProfile();pullApps()}
+
+/* ---- payment: a booking counts as confirmed only when the server says it is paid ---- */
+const PAYGW=new Set([2,3,4,5,6,7,10]);   // methods with an online payment page (same list as the website and pay-create)
+const unpaid=s=>!!s&&s.pay==='pending'&&s.st!==1&&s.st!==4&&s.tot>0;
+let PAYB=null,PAYF={};                    // the booking on the "done" screen, and what is happening to its payment
+let PAYRET=(()=>{const q=new URLSearchParams(location.search),inv=q.get('pay')||q.get('paycancel');if(!inv)return null;const cancel=!q.get('pay');q.delete('pay');q.delete('paycancel');try{history.replaceState(null,'',location.pathname+(String(q)?'?'+q:''))}catch(_){}return{inv,cancel}})();
+const payRow=()=>PAYB&&(LIVEAPP.find(x=>x.inv===PAYB.inv)||PAYB);
+function payShow(s){PAYB=s;PAYF={};doc=s.doc;typ=s.type;slot=s.slot;BK.date=s.d;go(5)}
+async function openPay(){const b=PAYB;if(!b||PAYF.busy)return;const f=PAYF={busy:1};payR();
+ let j=null;try{const{data,error}=await SB.functions.invoke('pay-create',{body:{invoice:b.inv,src:'app'}});j=data;if(error&&error.context&&error.context.json)j=await error.context.json()}catch(_){}
+ if(PAYB!==b||PAYF!==f)return;
+ if(j&&j.paid){PAYF={};await pullApps();payR();return}
+ if(j&&/^https:\/\//.test(j.payment_url||'')){setTimeout(()=>{if(PAYF===f){PAYF={};payR()}},8000);location.href=j.payment_url;return}
+ PAYF={err:j&&j.code==='BAD_PHONE'?tr('رقم الهاتف في حسابك غير صالح للدفع. تواصل مع الدعم لتصحيحه.','The phone number on your account cannot be used for payment. Contact support to correct it.'):tr('تعذّر فتح صفحة الدفع الآن. لم يُخصم أي مبلغ. حاول مرة أخرى بعد قليل.','The payment page could not be opened. Nothing was charged. Please try again shortly.')};RWN.haptic('error');payR()}
+/* back from the payment page: show that booking, then wait for the payment notice */
+function payReturn(){const q=PAYRET,s=LIVEAPP.find(x=>x.inv===q.inv);if(LD.apps===-1)return;PAYRET=null;if(!s)return;
+ payShow(s);if(!unpaid(s))return;if(q.cancel){PAYF={err:tr('أُلغي الدفع. يمكنك المحاولة مرة أخرى.','Payment was cancelled. You can try again.')};payR();return}
+ const f=PAYF={chk:1};payR();let n=0;const t=setInterval(async()=>{if(PAYB!==s||PAYF!==f){clearInterval(t);return}n++;await pullApps();if(PAYF!==f)return;
+  if(!unpaid(payRow())||n>=15){clearInterval(t);PAYF={};if(!unpaid(payRow())){RWN.haptic('success');pullProfile()}payR()}},3000)}
+const payAgain=()=>{if(PAYB&&unpaid(payRow())){if(PAYF.busy)PAYF={};pullApps();payR()}};
+addEventListener('pageshow',e=>{if(e.persisted)payAgain()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&step===5)payAgain()});
+/* the "done" screen for a live booking: paid, waiting for payment, or cancelled */
+function payR(){if(!window.RW_LIVE||!PAYB||step!==5)return;const s=payRow(),cur=D[L].cur,off=s.st===1||s.st===4,wait=unpaid(s),gw=PAYGW.has(s.pm),site=wait&&s.pm===13;
+ const ic=$('#p5 .ok'),h=$('#p5 h2'),x=$('#p5x');if(!ic||!h||!x)return;
+ ic.classList.toggle('wait',wait&&!site);ic.classList.toggle('off',off);
+ ic.innerHTML=off?'✕':wait&&!site?'<svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>':'✓';
+ h.textContent=off?(s.st===4?stLbl(4):tr('أُلغي الحجز','Booking cancelled')):site?tr('تم حجز موعدك','Your time is booked'):wait?(PAYF.chk?tr('جارٍ التحقق من الدفع','Checking your payment'):tr('موعدك محجوز وبانتظار الدفع','Your time is held, payment needed')):D[L].done;
+ $('#doneTxt').textContent=nm(s.doc)+' · '+fmtD(s.d,{weekday:'long',day:'numeric',month:'long'})+' · '+slotTxt(s.slot)+' · '+(s.type?D[L].ty2:D[L].ty1);
+ const note=site?tr('تدفع بعد الجلسة مباشرة.','You pay right after the session.'):PAYF.chk?tr('قد يستغرق وصول تأكيد الدفع أقل من دقيقة. لا تدفع مرة أخرى.','The payment confirmation can take up to a minute. Please do not pay again.'):gw?tr('لا يتأكد الحجز إلا بعد إتمام الدفع.','The booking is confirmed only after payment is complete.'):tr('هذه الطريقة ليس لها صفحة دفع في التطبيق. سيتواصل معك فريق رواء لإتمام الدفع، ثم يتأكد الحجز.','This method has no payment page in the app. The Rawaa team will contact you to complete the payment, then the booking is confirmed.');
+ x.innerHTML=(wait?`<div class="card2" role="status" style="text-align:start"><b>${tr('المبلغ المطلوب','Amount due')}: ${s.tot.toFixed(2)} ${cur} · ${pmName(s.pm)}</b>${note}</div>${PAYF.err?`<p class="polmsg" role="alert" style="margin:10px 0 0;font-size:13px;line-height:1.6">${PAYF.err}</p>`:''}${gw&&!PAYF.chk?`<button class="btn" data-w="payopen" ${PAYF.busy?'disabled aria-busy="true"':''} style="margin:10px 0 14px">${PAYF.busy?tr('جارٍ فتح صفحة الدفع','Opening the payment page')+' '+RWN.dots:tr('ادفع الآن','Pay now')}</button>`:''}`:'')
+  +(off?'':`${wait?'':`<button class="hwr${remOn?' on':''}" data-x="rem" style="margin-top:6px"><i>✓</i>${tr('ذكّرني قبل الموعد بيوم وبساعة','Remind me 1 day and 1 hour before')}</button>`}<div class="card2" style="text-align:start"><b>${tr('سياسة الإلغاء','Cancellation policy')}</b>${tr('إلغاء مجاني حتى 6 ساعات قبل الموعد.','Free cancellation up to 6 hours before the appointment.')}</div>${s.id&&s.st===3&&!PAYF.busy&&!PAYF.chk?`<button class="btn alt" data-w="cancelA" data-i="${s.id}" style="margin-top:0">${tr('إلغاء الحجز','Cancel booking')}</button>`:''}`);
+ const rb=$('#rb19'),room=!off&&(!wait||site);if(rb&&!room)rb.remove();else if(!rb&&room&&s.id)roomBox19(s.id)}
 document.addEventListener('click',e=>{const t=e.target.closest('#paynow');if(!t||!window.RW_LIVE)return;e.stopImmediatePropagation();e.preventDefault();bookLive(t)},true);
 
 /* ---- real availability: working days, days off and taken times (app + website bookings); no names come with it ---- */
@@ -4431,7 +4473,7 @@ function hookGo(){const _g=go;go=function(n){
   if(n===7&&window.RW_LIVE){joinLive();return}
   if(n===10&&window.RW_LIVE&&ME&&!guest){return _g.call(this,1)}   // already signed in
   _g.apply(this,arguments);
-  if(window.RW_LIVE){if(n===4||n===3)loadAvail();if(n===8){pullProfile()}if(n===17&&SUB==='dev')pullDevs();if(n===17&&SUB==='inv')pullApps()}};
+  if(window.RW_LIVE){if(n===4||n===3)loadAvail();if(n===8){pullProfile()}if(n===17&&SUB==='dev')pullDevs();if(n===17&&SUB==='inv')pullApps();if(n===5)payR()}};
 }
 
 function startLive(){
@@ -4441,7 +4483,7 @@ function startLive(){
  document.body.classList.add('rwlive');window.RW_LIVE=true;hookSave();hookUI();hookData();hookLogin();hookGo();hookChat();
  ACC.pass='';if(step===3||step===4)loadAvail();
  const slow=setTimeout(bootDone,8000);
- sbTry(SB.auth.getSession()).then(({data})=>{clearTimeout(slow);if(data&&data.session)afterLogin(data.session);else{clearLocal();bootDone()}setR();if(step===10)xR10()});
+ sbTry(SB.auth.getSession()).then(({data})=>{clearTimeout(slow);if(data&&data.session)afterLogin(data.session);else{clearLocal();bootDone();if(PAYRET){go(10);toast15(tr('سجّل الدخول لمتابعة حالة الدفع.','Sign in to see your payment status.'))}}setR();if(step===10)xR10()});
  SB.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT'&&ME){clearLocal();setR()}});
 }
 window.RW_start=()=>{if(!LIVE16)return;loadLib(()=>{try{startLive()}catch(e){console.warn('rw live failed',e);window.RW_LIVE=false;bootDone()}})};
@@ -4734,7 +4776,7 @@ document.addEventListener('input',e=>{if(e.target&&e.target.id==='bnT19')BN19=e.
 {const _g=go;go=function(n){const prev=step;_g.apply(this,arguments);
   if(n===6)bnBox19();
   if(n===5&&prev===6){const txt=BN19.trim();BN19='';const liveOn=window.RW_LIVE&&typeof SB!=='undefined'&&ME;
-   if(liveOn){(async()=>{try{const r=await SB.from('appointments').select('id').order('created_at',{ascending:false}).limit(1);const id=r.data&&r.data[0]&&r.data[0].id;if(id){roomBox19(id);if(txt)await SB.rpc('set_appointment_note',{p_appt:id,p_note:txt})}}catch(e){}})()}
+   if(liveOn){(async()=>{try{if(!PAYB){const r=await SB.from('appointments').select('id').order('created_at',{ascending:false}).limit(1);const id=r.data&&r.data[0]&&r.data[0].id;if(id){roomBox19(id);if(txt)await SB.rpc('set_appointment_note',{p_appt:id,p_note:txt})}}}catch(e){}})()}
    else{const rm=mkRoom19();if(NEWB[0]){if(!NEWB[0].room)NEWB[0].room=rm;if(txt&&!NEWB[0].note)NEWB[0].note=txt;try{saveA()}catch(e){}}roomBox19(NEWB[0]?NEWB[0].room:rm)}}}}
 
 
