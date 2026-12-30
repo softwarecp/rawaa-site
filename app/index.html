@@ -4129,7 +4129,7 @@ async function pullProfile(){const uid=ME&&ME.id;if(pend)return;if(!uid)return;i
  ACC.pass='';ACC.live=true;SRV=JSON.stringify(profPayload());syncA();repaint()}
 const LIVEST={upcoming:3,completed:0,cancelled:1,no_show:2};
 const liveRow=a=>({id:a.id,d:a.day,doc:Math.max(0,docIdx(a.doctor_id)),u:0,type:a.session_type,dur:a.session_type?50:40,st:LIVEST[a.status],slot:a.slot,pm:a.payment_method,inv:a.invoice_no,fee:Number(a.fee),svc:Number(a.service_fee)||0,pay:a.payment_status,tot:Math.round((Number(a.fee)+Number(a.service_fee||0)-Number(a.discount_amount||0))*100)/100});
-async function pullApps(){if(!SB||!ME)return;const uid=ME.id,first=!LD.appsOk;if(first&&LD.apps!==1){LD.apps=1;repaint()}const{data,error}=await sbTry(SB.from('appointments').select('id,patient_id,doctor_id,day,slot,session_type,status,fee,service_fee,payment_method,payment_status,invoice_no,created_at,patient_note,discount_code,discount_amount').order('day',{ascending:false}).limit(200));
+async function pullApps(){if(!SB||!ME)return;const uid=ME.id,first=!LD.appsOk;if(first&&LD.apps!==1){LD.apps=1;repaint()}const{data,error}=await sbTry(SB.from('appointments').select('id,patient_id,doctor_id,day,slot,session_type,status,fee,service_fee,payment_method,payment_status,invoice_no,created_at,patient_note,discount_code,discount_amount').eq('patient_id',uid).order('day',{ascending:false}).limit(200));
  if(!ME||ME.id!==uid)return;if(error||!data){LD.apps=first?-1:0;repaint();return}
  LD.apps=0;LD.appsOk=1;
  LIVEAPP=data.map(liveRow);
@@ -4370,7 +4370,7 @@ function hookLogin(){const _x=xClick;xClick=function(t){
 /* ---- wiring ---- */
 
 /* ---------- live doctor chat + attachments ---------- */
-const LC={msgs:[],out:[],urls:{},t:null,sig:'',busy:0,lim:60,loaded:0,err:0,seq:0};   // out: messages shown before the server has them
+const LC={msgs:[],out:[],urls:{},t:null,idle:0,sig:'',busy:0,lim:60,loaded:0,err:0,seq:0};   // out: messages shown before the server has them
 const LCOK=['image/jpeg','image/png','image/webp','image/heic','image/heif','application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document','text/plain'];
 const LCEXT={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',heic:'image/heic',heif:'image/heif',pdf:'application/pdf',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',txt:'text/plain'};
 const lcE=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -4388,10 +4388,11 @@ async function lcLoad(force){const id=lcDoc(),n=++LC.seq,t0=performance.now();if
  const r=await sbTry(SB.from('chat_messages').select('id,patient_id,doctor_id,sender,body,file_path,file_name,file_type,file_size,created_at,audio_secs').eq('doctor_id',id).eq('patient_id',ME.id).order('created_at',{ascending:false}).limit(LC.lim));
  if(n!==LC.seq||id!==lcDoc())return;
  if(r.error||!r.data){LC.err=1;if(!LC.loaded){LC.loaded=1;if(step===11)chatR()}return}LC.err=0;const data=r.data.slice().reverse();const sig=data.length+':'+(data.length?data[data.length-1].id:0);
- if(!force&&sig===LC.sig&&LC.loaded)return;LC.sig=sig;await lcSign(data);if(n!==LC.seq||id!==lcDoc())return;LC.out=LC.out.filter(x=>!(x.st==='d'&&x.doc===id&&x.dt<=t0));LC.msgs=data;LC.loaded=1;if(step===11)chatR()}
+ if(!force&&sig===LC.sig&&LC.loaded){LC.idle++;return}LC.sig=sig;LC.idle=0;await lcSign(data);if(n!==LC.seq||id!==lcDoc())return;LC.out=LC.out.filter(x=>!(x.st==='d'&&x.doc===id&&x.dt<=t0));LC.msgs=data;LC.loaded=1;if(step===11)chatR()}
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-lcmore]');if(!b)return;const c=b.parentElement,off=c.scrollHeight-c.scrollTop;LC.lim+=60;await lcLoad(1);c.scrollTop=c.scrollHeight-off});
 function lcStop(){clearInterval(LC.t);LC.t=null;try{if(VR)vStop(0)}catch(_){}}
-function lcStart(){lcStop();LC.sig='';LC.msgs=[];LC.loaded=0;LC.err=0;LC.lim=60;lcLoad(1);LC.t=setInterval(()=>{if(step!==11||document.hidden){if(step!==11)lcStop();return}lcLoad()},5000)}
+function lcStart(){lcStop();LC.sig='';LC.msgs=[];LC.loaded=0;LC.err=0;LC.lim=60;LC.idle=0;lcLoad(1);let n=0;   // every 5 s while people are writing, every 15 s after a quiet minute
+ LC.t=setInterval(()=>{n++;if(step!==11||document.hidden){if(step!==11)lcStop();return}if(LC.idle>=12&&n%3)return;lcLoad()},5000)}
 function lcTime(iso){const d=new Date(iso);return pad(d.getHours())+':'+pad(d.getMinutes())}
 function lcBubble(m){const o=m.o,me=m.sender==='patient',u=m.file_path&&LC.urls[m.file_path];let body='';
  if(m.file_path){const img=/^image\//.test(m.file_type||''),aud=/^audio\//.test(m.file_type||'');
